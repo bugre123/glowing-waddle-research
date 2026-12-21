@@ -53,13 +53,13 @@ body:has(#plainHome) .benchmark-dock,body:has(#plainHome) .click-guide{display:n
 @media(max-width:680px){#plainHome .portfolio{grid-template-columns:1fr;gap:7px}#plainHome .portfolio>div{display:grid;grid-template-columns:1fr 1.25fr;padding:10px;gap:3px}#plainHome .portfolio strong{text-align:right;grid-area:1/2/3/3;align-self:center}#plainHome .portfolio b{margin:0}#plainHome .portfolio .rail{grid-column:1/-1;margin:4px 0;height:6px}#plainHome .portfolio small:last-child{text-align:right}}
 </style>
 <div id="plainHome">
-<div class="readerTop"><span class="readerTag">Earnings simulator · Historical</span><a href="#forward">Paper results ↓</a></div>
+<div class="readerTop"><span class="readerTag">Earnings simulator · Historical</span><a href="#promotedPaper">Paper results ↓</a></div>
 <h1>What would your investment be worth?</h1>
 <div class="readerTop" style="margin-top:14px"><div class="readerChoices"><button data-span="20" aria-pressed="true">20 years</button><button data-span="10" aria-pressed="false">10 years</button></div><small id="readerFunding"></small></div>
 <div id="funds"></div>
 <div class="readerTop"><label>Latest batch <select id="homePick"></select></label><button id="fundReset">Reset amounts</button></div>
 <div class="portfolio" id="readerCards"></div>
-<p id="readerHeadline" aria-live="polite"></p>
+<p id="readerHeadline" aria-live="polite"></p><ul id="modelPoints" style="line-height:1.6;padding-left:1.3rem;color:#bfd0e7"></ul>
 <small>Custom amounts estimate past results after costs. Biggest drop uses the original funding. <a href="tests.html#recentLab">Full comparison →</a></small>
 </div>
 <script>
@@ -108,11 +108,81 @@ function draw(){
  return '<div class="'+(top?'gold':'')+'"><span class="label" style="color:'+(top?'#ffd26a':color)+'">'+(top?'★ ':'')+label+'</span><b>'+x.name+'</b><strong>'+money(x.value)+'</strong><div class="rail"><i style="width:'+(max?100*x.value/max:0)+'%;background:'+color+'"></i></div><small>'+money(x.value-paid)+(x.value<paid?' loss':' gain')+'</small><small>'+x.dd.toFixed(2)+'% biggest drop</small></div>';
  }).join('');
  const gap=best.value-spy.value;
+ id('modelPoints').replaceChildren(...cards.map(x=>{
+ const li=document.createElement('li');
+ const role=x===spy?'tracks large US companies and reinvests dividends':x===best?'finished with the most money among the models shown':'is the alternative for this comparison';
+ li.textContent=x.name+' '+role+'. Its biggest fall from a peak was '+x.dd.toFixed(2)+'%.';
+ return li;
+ }));
+ id('modelPoints').hidden=!paid;
  id('readerHeadline').textContent=!paid?'Enter a starting amount or a monthly contribution.':best.name+' led this comparison of recent models and finished '+(gap?money(Math.abs(gap))+(gap>0?' ahead of SPY.':' behind SPY.'):'level with SPY.');
 }
 id('homePick').onchange=draw;
 document.querySelectorAll('#plainHome button[data-span]').forEach(b=>b.onclick=()=>{years=+b.dataset.span;document.querySelectorAll('#plainHome button[data-span]').forEach(c=>c.setAttribute('aria-pressed',String(c===b)));draw()});
 draw();
+})();
+</script>
+<style>
+#promotedPaper{margin:1.4rem 0;padding:clamp(14px,2vw,24px);background:#101d33;border:1px solid #324967;border-radius:18px;color:#edf5ff}
+#promotedPaper [hidden]{display:none}
+#promotedPaper select{max-width:100%;padding:7px;margin:4px;background:#182d4b;color:inherit;border:1px solid #48638a;border-radius:8px}
+#promotedPaper p,#promotedPaper details{font-size:.93rem;color:#bfd0e7}
+#promoGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:9px;margin:14px 0}
+#promoGrid div{padding:12px;border-radius:12px;border:1px solid #365573}
+#promoGrid strong,#promoGrid small{display:block;margin-top:6px}
+#promoGrid small{color:#bfcee5}
+#promoGrid div.lead{border-color:#ffcf67;color:#ffdb89}
+#promoGrid div:first-child{background:#192f50}
+#promotedPaper summary{color:#99ccff;cursor:pointer}
+</style>
+<section id="promotedPaper" hidden>
+<span class="tag">Paper trading · No real money</span>
+<h2>New models vs SPY</h2>
+<p id="originalClock"></p>
+<label>Group start <select id="promoDate"></select></label>
+<label>Results <select id="promoMode"><option value="paper">Forward test</option><option value="replay">January 2026 replay</option></select></label>
+<p id="promoClock"></p><div id="promoGrid"></div>
+<details><summary>How models join and when trades count</summary>
+<p>We add models that pass our historical stress checks and improve growth, reduce losses or lower trading costs. Each group starts fresh alongside SPY with $10,000 and adds $500 monthly. Past results help select models, so the January replay is separate from the forward score.</p>
+<p>Each signal waits five trading sessions. New groups use daily opening prices and simulated costs of 0.75% per side. The original group uses minute bars. Daily and total returns exclude deposits. The biggest drop measures the fall from a previous peak.</p>
+<p id="promoCoverage"></p></details></section>
+<script>
+(()=>{
+const el=k=>document.getElementById(k),dates=el('promoDate'),mode=el('promoMode'),grid=el('promoGrid');
+let feed;
+function show(){
+ const f=feed.promotions,g=f.groups.find(x=>x.start===dates.value),past=mode.value==='replay',n=feed.sessions??feed.count;
+ el('originalClock').textContent='Original group · Through '+feed.through+' · '+n+' completed session'+(n===1?'':'s')+(n<=5?' · '+Math.max(0,5-n)+' of 5 wait sessions left · Earliest fill Dec 29, 2026':'')+(feed.paused?' · Updates paused':feed.next?' · Next signal date '+feed.next:'');
+ el('promoClock').textContent=(past?'Historical replay · Includes data used to choose models':'Forward only · '+g.count+' completed sessions'+(g.count<=5?' · '+g.remaining+' of 5 wait sessions left · Earliest fill '+g.first:''))+' · Data through '+f.through;
+ el('promoCoverage').textContent=(f.total-f.missing)+' of '+f.total+' stock quotes available · '+f.covered+' stocks screened · '+(feed.missing??'Unknown')+' missing minute bars in original execution windows.';
+ grid.replaceChildren();
+ const score=a=>a[mode.value],max=Math.max(...g.accounts.map(a=>score(a)?.[0]??-Infinity));
+ for(const a of g.accounts){
+ const box=document.createElement('div'),v=score(a),add=(tag,t)=>{const z=document.createElement(tag);z.textContent=t;box.append(z)};
+ add('b',a.name);
+ if(v&&(past||g.count>5)){
+ if(v[0]===max&&g.accounts.some(b=>score(b)&&score(b)[0]<max)){box.className='lead';add('small','★ Highest balance')}
+ add('strong',v[0].toLocaleString('en-US',{style:'currency',currency:'USD'}));
+ add('small','Last session '+v[2].toFixed(2)+'%');
+ add('small','Total return '+v[1].toFixed(2)+'%');
+ add('small','Biggest drop '+v[3].toFixed(2)+'%');
+ add('small','$'+v[4].toFixed(2)+' costs');
+ }else add('small',g.count?'Awaiting fills':'Awaiting first session');
+ if(a.missed&&!past)add('small','Signal missing');
+ grid.append(box);
+ }
+}
+async function refresh(){
+ const r=await fetch('forward.json',{cache:'no-store'});if(!r.ok)return;
+ const data=await r.json(),groups=data.promotions?.groups;if(!groups?.length)return;
+ const old=dates.value,latest=dates.selectedIndex<=0;
+ feed=data;dates.replaceChildren(...groups.slice().sort((a,b)=>b.start.localeCompare(a.start)).map(g=>new Option(g.start,g.start)));
+ if(!latest&&groups.some(g=>g.start===old))dates.value=old;
+ show();el('promotedPaper').hidden=false;
+}
+dates.onchange=mode.onchange=show;
+const load=()=>refresh().catch(()=>console.warn('Paper update unavailable'));
+load();setInterval(load,300000)
 })();
 </script>
 <style>
@@ -174,7 +244,7 @@ return {compare,show,title};
 })();
 </script>
 <style>#forward>label{display:inline-flex;flex-direction:column;min-width:0;max-width:100%;gap:4px;margin:0 10px 12px 0}#forward>label select{min-width:0;max-width:100%}@media(max-width:600px){#forward>label{display:flex;width:100%;margin-right:0}#forward>label select{width:100%}}#paper-cards.tiles{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}#paper-cards article{padding:16px}#paper-cards .big{font-size:clamp(1.22rem,2vw,1.6rem)}@media(min-width:960px){#paper-cards article>b,#winnerRows article>b{display:block;min-height:5.6em}}</style>
-<section id="forward"><span class="tag">Paper trading · No real money</span><h2>Paper results</h2>
+<section id="forward"><span class="tag">Paper trading · No real money</span><h2>Original paper results</h2>
 <p>Paper trading records imaginary trades. A replay uses past prices that helped us choose models. Only the forward test uses days after a model joined. The accounts here are separate from the historical comparison above.</p>
 <label>Results<select id="paper-mode"><option value="forward">Forward test</option><option value="replay">January 2026 replay + ongoing</option></select></label>
 <label>Start date<select id="paper-group"></select></label>
@@ -249,8 +319,8 @@ mode.onchange=()=>{manual=true;if(data)draw()};id("focus").onchange=menu.onchang
 </style>
 <p><b>20,667,956 simulations on file</b> · This includes repeated tests under different conditions.</p><p><a href="tests.html">Explore all model tests</a></p>
 <footer>Research only · No real trades · Historical results cannot predict future returns.<br>Updated 2026-12-21 · <a href="history.html#sources">Research sources</a></footer></main>
-<script id="research-data" type="application/json">{"generated": "2026-12-21T23:07:14+00:00", "format": "aggregate-v1"}</script>
+<script id="research-data" type="application/json">{"generated": "2026-12-21T23:21:46+00:00", "format": "aggregate-v1"}</script>
 <script>
-document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797894434000);a.href=u.href});
-setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797894434000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
+document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797895306000);a.href=u.href});
+setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797895306000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
 </script></body></html>
