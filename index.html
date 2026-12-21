@@ -151,15 +151,27 @@ draw();
 .paperClock{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:10px;margin:14px 0}
 .paperClock>div{padding:12px 15px;border-radius:12px;background:#172c49;border:1px solid #345579;color:#d1e0f4;font-size:.9rem;line-height:1.55}
 .paperClock b{color:#67e5ce;display:block}
-.paperClock div+div b{color:#ffda8b}
+#newClock b{color:#ffda8b}
+.paperClock span{display:block}
+.paperClock .steps{display:flex;gap:5px;margin:8px 0}
+.paperClock i{height:5px;flex:1;border-radius:6px;background:#426081}
+.paperClock i.done{background:#67e5ce}
+#newClock i.done{background:#ffda8b}
 </style>
 <script>
 window.paperClock=(node,g,date,next)=>{
- const n=g.count||0;
- node.className='paperClock';node.replaceChildren();
- const part=(label,text)=>{const card=document.createElement('div'),title=document.createElement('b');title.textContent=label;card.append(title,text);node.append(card)};
- part('Daily session · '+date,n+' completed since '+g.start+(next?' · Next signal date '+next:''));
- part('5-session delay · '+Math.min(n,5)+'/5 elapsed',n<=5?(5-n)+' left'+(g.first?' · Earliest fill '+g.first:''):'Initial wait complete. Each new signal still waits five sessions.');
+ if(!node||!g)return;
+ const n=g.count,elapsed=Math.min(5,n);
+ const format=x=>x?new Date(x+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}):'Pending';
+ node.replaceChildren();
+ const add=(tag,text)=>{const v=document.createElement(tag);v.textContent=text;node.append(v);return v};
+ add('b',(node.id==='newClock'?'New models':'Original models')+' · '+elapsed+'/5 '+(elapsed===5?'wait complete':'wait sessions'));
+ const bar=add('span','');bar.className='steps';bar.setAttribute('aria-hidden','true');
+ for(let i=0;i<5;i++)bar.appendChild(document.createElement('i')).className=i<elapsed?'done':'';
+ add('strong',n+' trading session'+(n===1?'':'s')+' completed');
+ add('span','Start date · '+format(g.start));
+ add('span','Earliest trade · '+format(g.first));
+ add('small','Data through '+format(date)+(next?' · Next signal '+format(next):''));
 };
 </script>
 <style>
@@ -169,7 +181,7 @@ window.paperClock=(node,g,date,next)=>{
 #promotedPaper #forward>h2,#promotedPaper #forward>.tag,#promotedPaper #forward>h2+p{display:none}
 #promotedPaper #familyNote{border-left:3px solid #65e4c8;padding-left:12px;color:#d3e2fa}
 #promotedPaper #paperFamily{font-weight:700;color:#82efdd}
-#promotedPaper select{max-width:100%;padding:7px;margin:4px;background:#182d4b;color:inherit;border:1px solid #48638a;border-radius:8px}
+#promotedPaper select{box-sizing:border-box;max-width:100%;padding:7px;margin:4px 0;background:#182d4b;color:inherit;border:1px solid #48638a;border-radius:8px}
 #promotedPaper p,#promotedPaper details{font-size:.93rem;color:#bfd0e7}
 #promoGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:9px;margin:14px 0}
 #promoGrid div{padding:12px;border-radius:12px;border:1px solid #365573}
@@ -183,6 +195,10 @@ window.paperClock=(node,g,date,next)=>{
 <span class="tag">Paper trading · No real money</span>
 <h2>Paper trading vs SPY</h2>
 <p>Each model starts with $10,000 and receives $500 a month. Compare it with SPY in the same group so the start date and trading assumptions match.</p>
+<div id="paperTiming" class="paperClock" aria-label="Forward test progress">
+<div id="originalClock"></div><div id="newClock"></div>
+</div>
+<p>Each group waits five trading sessions before its first possible trade. Weekends and market holidays don’t count.</p>
 <label id="groupSwitch" hidden>Model group <select id="paperFamily"><option value="new">New models · daily opening prices</option><option value="original">Original models · minute prices</option></select></label>
 <p id="familyNote"></p>
 <div id="newAccounts">
@@ -190,7 +206,7 @@ window.paperClock=(node,g,date,next)=>{
 <label>Group start <select id="promoDate"></select></label>
 <label>Results <select id="promoMode"><option value="paper">Forward test</option><option value="replay">January 2026 replay</option></select></label>
 <label>Compare with SPY <select id="promoPick"></select></label>
-<div id="promoTiming"></div><p id="promoClock"></p><div id="promoGrid"></div>
+<p id="promoClock"></p><div id="promoGrid"></div>
 <details><summary>How models join and when trades count</summary>
 <p>We add models that pass our historical stress checks and improve growth, reduce losses or lower trading costs. Each group starts fresh alongside SPY with $10,000 and adds $500 monthly. Past results help select models, so the January replay is separate from the forward score.</p>
 <p>Each signal waits five trading sessions. New groups use daily opening prices and simulated costs of 0.75% per side. The original group uses minute bars. Daily and total returns exclude deposits. The biggest drop measures the fall from a previous peak.</p>
@@ -224,7 +240,10 @@ function connect(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{if(feed)connect()});
 function show(){
  const f=feed.promotions,g=f.groups.find(x=>x.start===dates.value),past=mode.value==='replay',n=feed.sessions??feed.count;
- window.paperClock(el('promoTiming'),g,f.through,f.next);
+ const selected=el('paper-group')?.value||el('winnerStart')?.value;
+ const original=feed.winners.groups.find(x=>x.start===selected)||feed.winners.groups[0];
+ window.paperClock(el('originalClock'),original,feed.through,feed.next);
+ window.paperClock(el('newClock'),g,f.through,f.next);
  el('promoClock').textContent=(past?'Historical replay · Includes data used to choose models':g.count<=5?'No forward leader yet. Stars refer to the January replay.':'Forward only')+' · Data through '+f.through;
  el('promoCoverage').textContent=(f.total-f.missing)+' of '+f.total+' stock quotes available · '+f.covered+' stocks screened · '+(feed.missing??'Unknown')+' missing minute bars in original execution windows.';
  grid.replaceChildren();
@@ -331,7 +350,7 @@ return {compare,show,title};
 <style>#forward>label{display:inline-flex;flex-direction:column;min-width:0;max-width:100%;gap:4px;margin:0 10px 12px 0}#forward>label select{min-width:0;max-width:100%}@media(max-width:600px){#forward>label{display:flex;width:100%;margin-right:0}#forward>label select{width:100%}}#paper-cards.tiles{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}#paper-cards article{padding:16px}#paper-cards .big{font-size:clamp(1.22rem,2vw,1.6rem)}@media(min-width:960px){#paper-cards article>b,#winnerRows article>b{display:block;min-height:5.6em}}</style>
 <section id="forward"><span class="tag">Paper trading · No real money</span><h2>Original paper results</h2>
 <p>Paper trading records imaginary trades. A replay uses past prices that helped us choose models. Only the forward test uses days after a model joined. The accounts here are separate from the historical comparison above.</p>
-<div id="paper-timing"></div><label>Results<select id="paper-mode"><option value="forward">Forward test</option><option value="replay">January 2026 replay + ongoing</option></select></label>
+<label>Results<select id="paper-mode"><option value="forward">Forward test</option><option value="replay">January 2026 replay + ongoing</option></select></label>
 <label>Start date<select id="paper-group"></select></label>
 <label>Cost per purchase or sale<select id="paper-fee"><option>0.75%</option><option>0.80%</option><option>1.00%</option><option>0.10%</option></select></label>
 <label>Keep beside SPY<select id="paper-focus"></select></label><p>Click a name for details. Among paper models, the leader has the highest balance after costs. Smallest drop measures the least loss from a peak. Previous leader uses the last earlier date viewed here on this device with the same settings. SPY is shown separately.</p><p id="paper-status" role="status">Checking the latest scores…</p><div class="tiles" id="paper-cards"></div>
@@ -345,7 +364,7 @@ function draw(){
  const j=fee.selectedIndex,groups=data.winners.groups,group=groups[menu.selectedIndex],has=group?.scores?.[j],replay=groups.find(g=>g.january?.[j]);
  if(!manual)mode.value=has?'forward':'replay';
  const past=mode.value==='replay',g=past?replay:group,vals=past?g?.january?.[j]:has;
- window.paperClock(id('timing'),group,data.through,data.next);
+ window.paperClock(document.getElementById('originalClock'),group,data.through,data.next);
  const daily=g?.[past?'januaryDaily':'scoresDaily']?.[j];
  menu.disabled=past;id('cards').replaceChildren();id('all').replaceChildren();document.getElementById('rest').hidden=true;
  id('status').textContent=(data.paused?'Updates paused. ':'')+'Data through '+data.through+'. '+(past?'Historical replay. '+(!has?'No forward leader yet. ':''):group.count+' trading days recorded. ')+(vals?'':'No scored trades available.');
@@ -414,8 +433,8 @@ mode.onchange=()=>{manual=true;if(data)draw()};id("focus").onchange=menu.onchang
 </style>
 <p><b>20,738,708 simulations on file</b> · This includes repeated tests under different conditions.</p><p><a href="tests.html">Explore all model tests</a></p>
 <footer>Research only · No real trades · Historical results cannot predict future returns.<br>Updated 2026-12-21 · <a href="history.html#sources">Research sources</a></footer></main>
-<script id="research-data" type="application/json">{"generated": "2026-12-21T23:36:18+00:00", "format": "aggregate-v1"}</script>
+<script id="research-data" type="application/json">{"generated": "2026-12-21T23:42:32+00:00", "format": "aggregate-v1"}</script>
 <script>
-document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797896178000);a.href=u.href});
-setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797896178000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
+document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797896552000);a.href=u.href});
+setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797896552000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
 </script></body></html>

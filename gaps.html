@@ -8,15 +8,27 @@ nav .guest{background:#62e5c8;color:#08162a;text-decoration:none;padding:8px 14p
 .paperClock{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:10px;margin:14px 0}
 .paperClock>div{padding:12px 15px;border-radius:12px;background:#172c49;border:1px solid #345579;color:#d1e0f4;font-size:.9rem;line-height:1.55}
 .paperClock b{color:#67e5ce;display:block}
-.paperClock div+div b{color:#ffda8b}
+#newClock b{color:#ffda8b}
+.paperClock span{display:block}
+.paperClock .steps{display:flex;gap:5px;margin:8px 0}
+.paperClock i{height:5px;flex:1;border-radius:6px;background:#426081}
+.paperClock i.done{background:#67e5ce}
+#newClock i.done{background:#ffda8b}
 </style>
 <script>
 window.paperClock=(node,g,date,next)=>{
- const n=g.count||0;
- node.className='paperClock';node.replaceChildren();
- const part=(label,text)=>{const card=document.createElement('div'),title=document.createElement('b');title.textContent=label;card.append(title,text);node.append(card)};
- part('Daily session · '+date,n+' completed since '+g.start+(next?' · Next signal date '+next:''));
- part('5-session delay · '+Math.min(n,5)+'/5 elapsed',n<=5?(5-n)+' left'+(g.first?' · Earliest fill '+g.first:''):'Initial wait complete. Each new signal still waits five sessions.');
+ if(!node||!g)return;
+ const n=g.count,elapsed=Math.min(5,n);
+ const format=x=>x?new Date(x+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}):'Pending';
+ node.replaceChildren();
+ const add=(tag,text)=>{const v=document.createElement(tag);v.textContent=text;node.append(v);return v};
+ add('b',(node.id==='newClock'?'New models':'Original models')+' · '+elapsed+'/5 '+(elapsed===5?'wait complete':'wait sessions'));
+ const bar=add('span','');bar.className='steps';bar.setAttribute('aria-hidden','true');
+ for(let i=0;i<5;i++)bar.appendChild(document.createElement('i')).className=i<elapsed?'done':'';
+ add('strong',n+' trading session'+(n===1?'':'s')+' completed');
+ add('span','Start date · '+format(g.start));
+ add('span','Earliest trade · '+format(g.first));
+ add('small','Data through '+format(date)+(next?' · Next signal '+format(next):''));
 };
 </script>
 <style>
@@ -40,6 +52,10 @@ window.paperClock=(node,g,date,next)=>{
 <span class="tag">Paper trading · No real money</span>
 <h2>Paper trading vs SPY</h2>
 <p>Each model starts with $10,000 and receives $500 a month. Compare it with SPY in the same group so the start date and trading assumptions match.</p>
+<div id="paperTiming" class="paperClock" aria-label="Forward test progress">
+<div id="originalClock"></div><div id="newClock"></div>
+</div>
+<p>Each group waits five trading sessions before its first possible trade. Weekends and market holidays don’t count.</p>
 <label id="groupSwitch" hidden>Model group <select id="paperFamily"><option value="new">New models · daily opening prices</option><option value="original">Original models · minute prices</option></select></label>
 <p id="familyNote"></p>
 <div id="newAccounts">
@@ -47,7 +63,7 @@ window.paperClock=(node,g,date,next)=>{
 <label>Group start <select id="promoDate"></select></label>
 <label>Results <select id="promoMode"><option value="paper">Forward test</option><option value="replay">January 2026 replay</option></select></label>
 <label>Compare with SPY <select id="promoPick"></select></label>
-<div id="promoTiming"></div><p id="promoClock"></p><div id="promoGrid"></div>
+<p id="promoClock"></p><div id="promoGrid"></div>
 <details><summary>How models join and when trades count</summary>
 <p>We add models that pass our historical stress checks and improve growth, reduce losses or lower trading costs. Each group starts fresh alongside SPY with $10,000 and adds $500 monthly. Past results help select models, so the January replay is separate from the forward score.</p>
 <p>Each signal waits five trading sessions. New groups use daily opening prices and simulated costs of 0.75% per side. The original group uses minute bars. Daily and total returns exclude deposits. The biggest drop measures the fall from a previous peak.</p>
@@ -81,7 +97,10 @@ function connect(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{if(feed)connect()});
 function show(){
  const f=feed.promotions,g=f.groups.find(x=>x.start===dates.value),past=mode.value==='replay',n=feed.sessions??feed.count;
- window.paperClock(el('promoTiming'),g,f.through,f.next);
+ const selected=el('paper-group')?.value||el('winnerStart')?.value;
+ const original=feed.winners.groups.find(x=>x.start===selected)||feed.winners.groups[0];
+ window.paperClock(el('originalClock'),original,feed.through,feed.next);
+ window.paperClock(el('newClock'),g,f.through,f.next);
  el('promoClock').textContent=(past?'Historical replay · Includes data used to choose models':g.count<=5?'No forward leader yet. Stars refer to the January replay.':'Forward only')+' · Data through '+f.through;
  el('promoCoverage').textContent=(f.total-f.missing)+' of '+f.total+' stock quotes available · '+f.covered+' stocks screened · '+(feed.missing??'Unknown')+' missing minute bars in original execution windows.';
  grid.replaceChildren();
@@ -141,8 +160,8 @@ load();setInterval(load,300000)
 <script>for(let row=0;row<2;row++)for(let i=0;i<11;i++){const bar=document.createElement('span');bar.style.cssText='height:22px;border-radius:4px;background:'+(i>=row&&i<10+row?(row?'#67e7ce':'#98baff'):'#233956');bar.title=String(2006+i);document.getElementById('overlap').append(bar)}</script>
 
 <footer>Research only · No real trades · Historical results cannot predict future returns.<br>Updated 2026-12-21 · <a href="history.html#sources">Research sources</a></footer></main>
-<script id="snapshot" type="application/json">{"generated": "2026-12-21T23:36:18+00:00", "format": "aggregate-v1"}</script>
+<script id="snapshot" type="application/json">{"generated": "2026-12-21T23:42:32+00:00", "format": "aggregate-v1"}</script>
 <script>
-document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797896178000);a.href=u.href});
-setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797896178000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
+document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797896552000);a.href=u.href});
+setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797896552000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
 </script></body></html>
