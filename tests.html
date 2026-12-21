@@ -3,10 +3,99 @@
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 90% 0,#172647,transparent 60%),#070f1e;color:#eff5ff;font:16px/1.55 system-ui,sans-serif}main,nav{width:min(1100px,94%);margin:auto}nav{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:15px 0}nav strong{margin-right:auto}nav strong:before{content:'◉';margin-right:8px;color:#65ebcb}a,summary{color:#a9ccff;text-underline-offset:4px}summary,button{cursor:pointer}a[aria-current]{color:#6ff2ce;text-decoration-thickness:3px}
 h1,h2,h3{line-height:1.2;text-wrap:balance}h1{font-size:clamp(30px,4vw,48px);letter-spacing:-.04em}h2{margin-top:6px;font-size:1.35rem}p{color:#c0d0e8;max-width:80ch}b{color:#f2f7ff}section,article{background:#101e36;border:1px solid #304561;border-radius:18px;padding:clamp(15px,2vw,26px);margin:16px 0;min-width:0}summary{font-weight:700;padding:9px 0}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(275px,100%),1fr));gap:14px}.tiles article{margin:0}select,button{background:#192c49;color:white;font:inherit;padding:9px;border-radius:9px;border:1px solid #596f91;max-width:100%}small{color:#bdcee5}.tag{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:#64eac7}footer{margin:32px auto;color:#bdcee5}.bar{height:8px;background:#233954;border-radius:7px;overflow:hidden}.bar i{display:block;height:100%;background:#69e3c4}label{display:inline-grid;gap:5px;max-width:100%;margin:4px 10px 10px 0}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #ffd578}details{margin:12px 0}strong.big{display:block;font-size:1.55rem;margin:10px 0}nav a{font-size:.92rem}article p:last-child,section p:last-child{margin-bottom:0}
 @media(max-width:740px){nav{display:grid;grid-template-columns:1fr 1fr;gap:8px}nav strong{grid-column:1/-1}body{font-size:15px}nav a{font-size:.85rem}}
-</style></head><body><nav> <strong>Glowing Waddle</strong><a href="index.html">Overview</a><a href="tests.html" aria-current="page">Model Tests</a><a href="history.html">Research History</a><a href="gaps.html">Gaps & Next Steps</a></nav><main><span class="tag">Latest study · Simulations only</span><h1>Could we reduce losses and still beat SPY?</h1>
+</style></head><body><nav> <strong>Glowing Waddle</strong><a href="index.html">Overview</a><a href="tests.html" aria-current="page">Model Tests</a><a href="history.html">Research History</a><a href="gaps.html">Gaps & Next Steps</a></nav><main><section style="margin:24px 0" id="riskReview"><h2>Can we reduce the biggest loss?</h2>
+<p>We tried 39 changes. The lowest drawdown among models passing all three checks took the 20-year drop from 26.01% to 25.42% and cost $7,771 in ending balance. This candidate also passed all 40 repeat trials with different costs and delays. We kept the reference unchanged.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));gap:12px;margin:14px 0"><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
+<b style="color:#a6c9ff">SPY</b><br><strong style="font-size:1.35rem">$607,519</strong> in 20 years<br>
+<span style="color:#62e6cc">55.43% biggest drop</span><br>$174,459 in 10 years<br>Benchmark</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
+<b style="color:#a6c9ff">Reference</b><br><strong style="font-size:1.35rem">$801,316</strong> in 20 years<br>
+<span style="color:#62e6cc">26.01% biggest drop</span><br>$195,378 in 10 years<br>40/40 trials passed all 11 periods · 88/88 wider checks</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
+<b style="color:#a6c9ff">Candidate 28</b><br><strong style="font-size:1.35rem">$793,545</strong> in 20 years<br>
+<span style="color:#62e6cc">25.42% biggest drop</span><br>$194,873 in 10 years<br>40/40 trials passed all 11 periods · 88/88 wider checks</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
+<b style="color:#a6c9ff">Candidate 01</b><br><strong style="font-size:1.35rem">$309,787</strong> in 20 years<br>
+<span style="color:#62e6cc">14.50% biggest drop</span><br>$119,776 in 10 years<br>0/40 trials passed all 11 periods · No wider check</div></div>
+<p>All four examples start with $10,000 plus $500 each month. These four examples use fixed deposits regardless of calculator settings. We show middle results for 2016–2025 and 2006–2025. The smallest drop came with a lower balance than SPY.</p><p>To pass, a model had to beat SPY with and without deposits and fall less on all five trading calendars in each of 11 overlapping ten-year windows. Costs ranged from 0.50% to 1% per side and delays from three to ten sessions. Only candidates passing all 40 trials advanced to 88 wider checks. We repeated selected tests on the same market years, so these are still historical comparisons.</p><details><summary>Compare all 39 candidates by 20-year balance</summary><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));gap:12px;margin:14px 0"><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
+<b style="color:#a6c9ff">Candidate 28</b><br><strong style="font-size:1.35rem">$793,545</strong> in 20 years<br>
+<span style="color:#62e6cc">25.42% biggest drop</span><br>$194,873 in 10 years<br>40/40 trials passed all 11 periods · 88/88 wider checks</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
+<b style="color:#a6c9ff">Candidate 23</b><br><strong style="font-size:1.35rem">$793,318</strong> in 20 years<br>
+<span style="color:#62e6cc">25.85% biggest drop</span><br>$194,383 in 10 years<br>40/40 trials passed all 11 periods · 88/88 wider checks</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
+<b style="color:#a6c9ff">Candidate 13</b><br><strong style="font-size:1.35rem">$789,959</strong> in 20 years<br>
+<span style="color:#62e6cc">25.64% biggest drop</span><br>$193,519 in 10 years<br>40/40 trials passed all 11 periods · 88/88 wider checks</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
+<b style="color:#a6c9ff">Candidate 24</b><br><strong style="font-size:1.35rem">$786,948</strong> in 20 years<br>
+<span style="color:#62e6cc">25.71% biggest drop</span><br>$193,492 in 10 years<br>40/40 trials passed all 11 periods · 85/88 wider checks</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
+<b style="color:#a6c9ff">Candidate 32</b><br><strong style="font-size:1.35rem">$786,022</strong> in 20 years<br>
+<span style="color:#62e6cc">24.80% biggest drop</span><br>$194,295 in 10 years<br>40/40 trials passed all 11 periods · 85/88 wider checks</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
+<b style="color:#a6c9ff">Candidate 18</b><br><strong style="font-size:1.35rem">$783,105</strong> in 20 years<br>
+<span style="color:#62e6cc">24.48% biggest drop</span><br>$194,092 in 10 years<br>39/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
+<b style="color:#a6c9ff">Candidate 29</b><br><strong style="font-size:1.35rem">$782,778</strong> in 20 years<br>
+<span style="color:#62e6cc">25.02% biggest drop</span><br>$192,976 in 10 years<br>40/40 trials passed all 11 periods · 87/88 wider checks</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
+<b style="color:#a6c9ff">Candidate 25</b><br><strong style="font-size:1.35rem">$781,033</strong> in 20 years<br>
+<span style="color:#62e6cc">25.50% biggest drop</span><br>$192,870 in 10 years<br>38/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
+<b style="color:#a6c9ff">Candidate 36</b><br><strong style="font-size:1.35rem">$780,230</strong> in 20 years<br>
+<span style="color:#62e6cc">24.17% biggest drop</span><br>$193,837 in 10 years<br>38/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
+<b style="color:#a6c9ff">Candidate 14</b><br><strong style="font-size:1.35rem">$776,809</strong> in 20 years<br>
+<span style="color:#62e6cc">25.07% biggest drop</span><br>$191,805 in 10 years<br>40/40 trials passed all 11 periods · 87/88 wider checks</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
+<b style="color:#a6c9ff">Candidate 33</b><br><strong style="font-size:1.35rem">$775,031</strong> in 20 years<br>
+<span style="color:#62e6cc">24.40% biggest drop</span><br>$192,393 in 10 years<br>39/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
+<b style="color:#a6c9ff">Candidate 26</b><br><strong style="font-size:1.35rem">$774,930</strong> in 20 years<br>
+<span style="color:#62e6cc">25.31% biggest drop</span><br>$192,053 in 10 years<br>34/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
+<b style="color:#a6c9ff">Candidate 37</b><br><strong style="font-size:1.35rem">$769,470</strong> in 20 years<br>
+<span style="color:#62e6cc">23.75% biggest drop</span><br>$191,747 in 10 years<br>37/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
+<b style="color:#a6c9ff">Candidate 30</b><br><strong style="font-size:1.35rem">$767,913</strong> in 20 years<br>
+<span style="color:#62e6cc">24.46% biggest drop</span><br>$191,247 in 10 years<br>40/40 trials passed all 11 periods · 84/88 wider checks</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
+<b style="color:#a6c9ff">Candidate 27</b><br><strong style="font-size:1.35rem">$762,829</strong> in 20 years<br>
+<span style="color:#62e6cc">24.90% biggest drop</span><br>$190,293 in 10 years<br>23/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
+<b style="color:#a6c9ff">Candidate 34</b><br><strong style="font-size:1.35rem">$761,688</strong> in 20 years<br>
+<span style="color:#62e6cc">23.91% biggest drop</span><br>$190,654 in 10 years<br>38/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
+<b style="color:#a6c9ff">Candidate 15</b><br><strong style="font-size:1.35rem">$759,768</strong> in 20 years<br>
+<span style="color:#62e6cc">24.61% biggest drop</span><br>$189,942 in 10 years<br>40/40 trials passed all 11 periods · 84/88 wider checks</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
+<b style="color:#a6c9ff">Candidate 38</b><br><strong style="font-size:1.35rem">$758,246</strong> in 20 years<br>
+<span style="color:#62e6cc">23.29% biggest drop</span><br>$190,046 in 10 years<br>31/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
+<b style="color:#a6c9ff">Candidate 19</b><br><strong style="font-size:1.35rem">$755,442</strong> in 20 years<br>
+<span style="color:#62e6cc">22.95% biggest drop</span><br>$192,578 in 10 years<br>11/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
+<b style="color:#a6c9ff">Candidate 31</b><br><strong style="font-size:1.35rem">$752,311</strong> in 20 years<br>
+<span style="color:#62e6cc">24.02% biggest drop</span><br>$189,409 in 10 years<br>35/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
+<b style="color:#a6c9ff">Candidate 35</b><br><strong style="font-size:1.35rem">$744,720</strong> in 20 years<br>
+<span style="color:#62e6cc">23.43% biggest drop</span><br>$188,839 in 10 years<br>29/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
+<b style="color:#a6c9ff">Candidate 16</b><br><strong style="font-size:1.35rem">$744,430</strong> in 20 years<br>
+<span style="color:#62e6cc">24.23% biggest drop</span><br>$188,099 in 10 years<br>35/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
+<b style="color:#a6c9ff">Candidate 39</b><br><strong style="font-size:1.35rem">$738,943</strong> in 20 years<br>
+<span style="color:#62e6cc">22.88% biggest drop</span><br>$188,313 in 10 years<br>23/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
+<b style="color:#a6c9ff">Candidate 20</b><br><strong style="font-size:1.35rem">$727,553</strong> in 20 years<br>
+<span style="color:#62e6cc">21.42% biggest drop</span><br>$191,062 in 10 years<br>0/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
+<b style="color:#a6c9ff">Candidate 17</b><br><strong style="font-size:1.35rem">$717,812</strong> in 20 years<br>
+<span style="color:#62e6cc">23.56% biggest drop</span><br>$184,298 in 10 years<br>24/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
+<b style="color:#a6c9ff">Candidate 21</b><br><strong style="font-size:1.35rem">$703,721</strong> in 20 years<br>
+<span style="color:#62e6cc">20.01% biggest drop</span><br>$189,208 in 10 years<br>0/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
+<b style="color:#a6c9ff">Candidate 22</b><br><strong style="font-size:1.35rem">$650,893</strong> in 20 years<br>
+<span style="color:#62e6cc">17.52% biggest drop</span><br>$185,593 in 10 years<br>0/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
+<b style="color:#a6c9ff">Candidate 06</b><br><strong style="font-size:1.35rem">$544,875</strong> in 20 years<br>
+<span style="color:#62e6cc">20.60% biggest drop</span><br>$159,461 in 10 years<br>0/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
+<b style="color:#a6c9ff">Candidate 12</b><br><strong style="font-size:1.35rem">$543,885</strong> in 20 years<br>
+<span style="color:#62e6cc">19.18% biggest drop</span><br>$155,442 in 10 years<br>0/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
+<b style="color:#a6c9ff">Candidate 05</b><br><strong style="font-size:1.35rem">$509,145</strong> in 20 years<br>
+<span style="color:#62e6cc">19.58% biggest drop</span><br>$150,976 in 10 years<br>0/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
+<b style="color:#a6c9ff">Candidate 11</b><br><strong style="font-size:1.35rem">$498,952</strong> in 20 years<br>
+<span style="color:#62e6cc">18.93% biggest drop</span><br>$146,089 in 10 years<br>0/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
+<b style="color:#a6c9ff">Candidate 10</b><br><strong style="font-size:1.35rem">$474,692</strong> in 20 years<br>
+<span style="color:#62e6cc">16.86% biggest drop</span><br>$145,930 in 10 years<br>0/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
+<b style="color:#a6c9ff">Candidate 04</b><br><strong style="font-size:1.35rem">$450,700</strong> in 20 years<br>
+<span style="color:#62e6cc">18.32% biggest drop</span><br>$146,469 in 10 years<br>0/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
+<b style="color:#a6c9ff">Candidate 09</b><br><strong style="font-size:1.35rem">$419,589</strong> in 20 years<br>
+<span style="color:#62e6cc">16.86% biggest drop</span><br>$133,518 in 10 years<br>0/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
+<b style="color:#a6c9ff">Candidate 08</b><br><strong style="font-size:1.35rem">$411,191</strong> in 20 years<br>
+<span style="color:#62e6cc">15.38% biggest drop</span><br>$134,825 in 10 years<br>0/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
+<b style="color:#a6c9ff">Candidate 03</b><br><strong style="font-size:1.35rem">$407,024</strong> in 20 years<br>
+<span style="color:#62e6cc">16.78% biggest drop</span><br>$136,732 in 10 years<br>0/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
+<b style="color:#a6c9ff">Candidate 02</b><br><strong style="font-size:1.35rem">$371,436</strong> in 20 years<br>
+<span style="color:#62e6cc">15.89% biggest drop</span><br>$132,392 in 10 years<br>0/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
+<b style="color:#a6c9ff">Candidate 07</b><br><strong style="font-size:1.35rem">$331,746</strong> in 20 years<br>
+<span style="color:#62e6cc">15.21% biggest drop</span><br>$119,253 in 10 years<br>0/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
+<b style="color:#a6c9ff">Candidate 01</b><br><strong style="font-size:1.35rem">$309,787</strong> in 20 years<br>
+<span style="color:#62e6cc">14.50% biggest drop</span><br>$119,776 in 10 years<br>0/40 trials passed all 11 periods · No wider check</div></div></details></section><span class="tag">Previous study · Simulations only</span><h1>Could we reduce losses and still beat SPY?</h1>
 <p>We tested 30 changes to the reference strategy. Two passed all 40 randomized trials across all 11 periods. Both missed at least one of the 88 wider checks. We kept the original for comparison.</p>
 <section><h2>How we built the model</h2><p>We started with a simple question. Could a strategy participate in rising markets while limiting losses in falling ones? We compared rules for taking more or less risk, then combined a growth component with Shelter, our defensive component. We replayed the same history against buying and holding SPY, a fund tracking the S&amp;P 500.</p>
-<p>The latest changes tested the tradeoff between protection and missed rebounds. The numbered tests identify versions without disclosing their trading instructions.</p></section>
+<p>Those changes tested the tradeoff between protection and missed rebounds. The numbered tests identify versions without disclosing their trading instructions.</p></section>
 <label>Investment period<select id="yrs"><option value="20">2006–2025</option><option value="10">2016–2025</option></select></label>
 <label>Compare a version<select id="test"></select></label><div class="tiles" id="compare" aria-live="polite"></div>
 <section><h2>What do these results mean?</h2>
@@ -27,8 +116,8 @@ years.onchange=menu.onchange=draw;draw()})();
 </script>
 
 <footer>Research only · No real trades · Historical results cannot predict future returns.<br>Updated 2026-12-21 · <a href="history.html#sources">Research sources</a></footer></main>
-<script id="snapshot" type="application/json">{"generated": "2026-12-21T10:09:20+00:00", "format": "aggregate-v1"}</script>
+<script id="snapshot" type="application/json">{"generated": "2026-12-21T10:19:26+00:00", "format": "aggregate-v1"}</script>
 <script>
-document.querySelectorAll('nav a').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797847760000);a.href=u.href});
-setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797847760000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
+document.querySelectorAll('nav a').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797848366000);a.href=u.href});
+setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797848366000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
 </script></body></html>
