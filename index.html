@@ -177,7 +177,7 @@ function compare(menu,g,values,past,date,fee){
 return {compare,show,title};
 })();
 </script>
-<style>#paper-cards.tiles{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}#paper-cards article{padding:16px}#paper-cards .big{font-size:clamp(1.22rem,2vw,1.6rem)}@media(min-width:960px){#paper-cards article>b,#winnerRows article>b{display:block;min-height:5.6em}}</style>
+<style>#forward>label{display:inline-flex;flex-direction:column;min-width:0;max-width:100%;gap:4px;margin:0 10px 12px 0}#forward>label select{min-width:0;max-width:100%}@media(max-width:600px){#forward>label{display:flex;width:100%;margin-right:0}#forward>label select{width:100%}}#paper-cards.tiles{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}#paper-cards article{padding:16px}#paper-cards .big{font-size:clamp(1.22rem,2vw,1.6rem)}@media(min-width:960px){#paper-cards article>b,#winnerRows article>b{display:block;min-height:5.6em}}</style>
 <section id="forward"><span class="tag">Paper trading · No real money</span><h2>How are the models doing on new days?</h2>
 <p>Paper trading records imaginary trades. A replay uses past prices that helped us choose models. Only the forward test uses days after a model joined. The accounts here are separate from the historical comparison above.</p>
 <label>Results<select id="paper-mode"><option value="forward">Forward test</option><option value="replay">January 2026 replay + ongoing</option></select></label>
@@ -586,8 +586,8 @@ mode.onchange=()=>{manual=true;if(data)draw()};id("focus").onchange=menu.onchang
 <div class="studyTags"><span class="lowLoss">Smallest 20-year drop</span></div><small>0/40 trials passed all 11 periods · No wider check</small></article></div>
 <p>All four examples start with $10,000 plus $500 each month. These four examples use fixed deposits regardless of calculator settings. We show middle results for 2016–2025 and 2006–2025. The smallest drop came with a lower balance than SPY.</p><a href="tests.html#riskReview">Compare all 39 candidates →</a></section></details><p><b>17,914,388 simulations on file</b> · This includes repeated tests under different conditions.</p><p><a href="tests.html">Explore all model tests</a></p>
 <footer>Research only · No real trades · Historical results cannot predict future returns.<br>Updated 2026-12-21 · <a href="history.html#sources">Research sources</a></footer></main>
-<script id="research-data" type="application/json">{"generated": "2026-12-21T12:33:37+00:00", "format": "aggregate-v1"}</script>
+<script id="research-data" type="application/json">{"generated": "2026-12-21T12:35:29+00:00", "format": "aggregate-v1"}</script>
 <script>
-document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797856417000);a.href=u.href});
-setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797856417000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
+document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797856529000);a.href=u.href});
+setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797856529000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
 </script></body></html>
