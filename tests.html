@@ -63,12 +63,12 @@ return {compare,show,title};
 })();
 </script>
 <style>
-:is(#adaptiveStudy,#techStudy,#hedgeStudy,#protectStudy,#assetStudy,#dipStudy,#bridgeStudy,#autoMix,#qualityStudy,#stockHold,#tradeRate,#pairReview,#anchorReview,#mixReview,#riskReview,#switchReview,#review){
+:is(#distillStudy,#adaptiveStudy,#techStudy,#hedgeStudy,#protectStudy,#assetStudy,#dipStudy,#bridgeStudy,#autoMix,#qualityStudy,#stockHold,#tradeRate,#pairReview,#anchorReview,#mixReview,#riskReview,#switchReview,#review){
  background:#101e36;color:#eef5ff;border:1px solid #304561;border-radius:18px;padding:clamp(15px,2vw,26px);margin:20px 0!important;min-width:0;overflow-wrap:anywhere;line-height:1.55}
-:is(#adaptiveStudy,#techStudy,#hedgeStudy,#protectStudy,#assetStudy,#dipStudy,#bridgeStudy,#autoMix,#qualityStudy,#stockHold,#tradeRate,#pairReview,#anchorReview,#mixReview,#riskReview,#switchReview,#review) :is(h2,b,strong){color:#f1f6ff}
-:is(#adaptiveStudy,#techStudy,#hedgeStudy,#protectStudy,#assetStudy,#dipStudy,#bridgeStudy,#autoMix,#qualityStudy,#stockHold,#tradeRate,#pairReview,#anchorReview,#mixReview,#riskReview,#switchReview,#review) p{margin:10px 0 16px;color:#c1d1e8;max-width:82ch}
-:is(#adaptiveStudy,#techStudy,#hedgeStudy,#protectStudy,#assetStudy,#dipStudy,#bridgeStudy,#autoMix,#qualityStudy,#stockHold,#tradeRate,#pairReview,#anchorReview,#mixReview,#riskReview,#switchReview,#review) :is(summary,a){color:#a7d5ff;font-weight:650;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-:is(#adaptiveStudy,#techStudy,#hedgeStudy,#protectStudy,#assetStudy,#dipStudy,#bridgeStudy,#autoMix,#qualityStudy,#stockHold,#tradeRate,#review) select{background:#192c49;border:1px solid #597394;border-radius:10px;color:white;font:inherit;padding:9px;max-width:100%;min-width:0}
+:is(#distillStudy,#adaptiveStudy,#techStudy,#hedgeStudy,#protectStudy,#assetStudy,#dipStudy,#bridgeStudy,#autoMix,#qualityStudy,#stockHold,#tradeRate,#pairReview,#anchorReview,#mixReview,#riskReview,#switchReview,#review) :is(h2,b,strong){color:#f1f6ff}
+:is(#distillStudy,#adaptiveStudy,#techStudy,#hedgeStudy,#protectStudy,#assetStudy,#dipStudy,#bridgeStudy,#autoMix,#qualityStudy,#stockHold,#tradeRate,#pairReview,#anchorReview,#mixReview,#riskReview,#switchReview,#review) p{margin:10px 0 16px;color:#c1d1e8;max-width:82ch}
+:is(#distillStudy,#adaptiveStudy,#techStudy,#hedgeStudy,#protectStudy,#assetStudy,#dipStudy,#bridgeStudy,#autoMix,#qualityStudy,#stockHold,#tradeRate,#pairReview,#anchorReview,#mixReview,#riskReview,#switchReview,#review) :is(summary,a){color:#a7d5ff;font-weight:650;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+:is(#distillStudy,#adaptiveStudy,#techStudy,#hedgeStudy,#protectStudy,#assetStudy,#dipStudy,#bridgeStudy,#autoMix,#qualityStudy,#stockHold,#tradeRate,#review) select{background:#192c49;border:1px solid #597394;border-radius:10px;color:white;font:inherit;padding:9px;max-width:100%;min-width:0}
 .studyGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,186px),1fr));gap:12px;margin:16px 0;align-items:stretch}
 .studyGrid article.studyItem{display:grid;grid-template-rows:subgrid;grid-row:span 8;gap:6px;margin:0;padding:14px;background:#142844;color:#d1def1;border:1px solid #405879;border-radius:14px;font-size:14px;min-width:0;overflow-wrap:anywhere}
 .studyGrid article.spy,.studyRow.spy{border-color:#8db9ff;background:#172e51}
@@ -99,7 +99,74 @@ return {compare,show,title};
 #qualityStudy .studyPick label{margin:0}
 @supports not (grid-template-rows:subgrid){.studyGrid article.studyItem{display:flex;flex-direction:column;grid-row:auto}}
 </style>
-<section id="adaptiveStudy"><h2>Does adjusting the hedge improve on P13?</h2>
+<section id="distillStudy"><h2>Which parts of Blend A are worth keeping?</h2>
+<p>We tested simpler combinations against P13. Each result uses $10,000 upfront and $500 monthly, with trading costs of 0.50–1% per side and delays of 3–10 sessions. Balances and declines are medians across 408 combinations. Both periods end in 2025.</p>
+<p class="studyFact"><b>Why Blend A missed SPY</b> · Four failures across two cost simulations came from a single schedule in each case. Without deposits, $10,000 finished $12–$90 behind SPY. With monthly deposits the same schedules finished at least $2,531 ahead. Hedge costs erased the lead in three cases. In the fourth, the hedge lost enough before fees.</p>
+<p>A rolling pass requires a higher balance with and without deposits and a smaller drop across all five schedules in 11 overlapping decades. New estimation errors reuse the same market history. Hedges use a simulated short position based on fund prices, without actual futures contracts or margin. These experiments do not enter the paper rankings.</p><p><b>V03 was the strongest consistent earner among the new blends.</b> It combined growth and defensive models with a smaller hedge. Across four cost-error scenarios it passed every rolling check. In the fresh simulation it earned more and fell less than P13 in 248 of 408 comparisons. Its 22.93% median drop remains above 15%.</p><div class="studyGrid"><article class="studyItem spy ">
+<b>SPY</b><strong>$607,491</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:71.848%"></i></div>
+<div>55.44% biggest drop</div><div>$174,422 after 10 years</div>
+<div class="studyTags"><span>SPY benchmark</span></div><small>Buy and hold</small></article><article class="studyItem strategy ">
+<b>P13</b><strong>$842,342</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.624%"></i></div>
+<div>23.18% biggest drop</div><div>$199,776 after 10 years</div>
+<div class="studyTags"></div><small>408/408 rolling passes · 408/408 full period</small></article><article class="studyItem strategy leader">
+<b>A</b><strong>$845,524</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:100.000%"></i></div>
+<div>22.47% biggest drop</div><div>$200,229 after 10 years</div>
+<div class="studyTags"><span class="topAmount">★ Highest 20-year balance</span><span class="topAmount">★ Highest 10-year balance</span><span class="lowLoss">Smallest 20-year drop</span></div><small>408/408 rolling passes · 408/408 full period</small></article><article class="studyItem strategy ">
+<b>D04</b><strong>$844,193</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.843%"></i></div>
+<div>22.91% biggest drop</div><div>$200,058 after 10 years</div>
+<div class="studyTags"></div><small>408/408 rolling passes · 408/408 full period</small></article><article class="studyItem strategy ">
+<b>V03</b><strong>$845,213</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.963%"></i></div>
+<div>22.93% biggest drop</div><div>$200,200 after 10 years</div>
+<div class="studyTags"></div><small>408/408 rolling passes · 408/408 full period</small></article></div><p>Cards use one fresh set of simulated cost errors. D04 keeps P13 and adds a smaller hedge. A is the earlier cost-based Blend A. Our homepage calculator ranks standard models separately from these hedge estimates.</p><h3>What survived a change in trading costs?</h3><p>The first round combined A and P13. The second added protection, gold or recovery models. The third simplified the strongest combinations. The lowest pass count covers four cost-error scenarios, including two where costs were underestimated. The other columns use the fresh simulation.</p><details><summary>Simplified finalists</summary><div style="overflow:auto"><table style="width:100%"><thead><tr><th>Model</th><th>20 years</th><th>Biggest drop</th><th>Lowest passes</th><th>Earned more and fell less than P13</th></tr></thead><tbody><tr><td>V01 ★ Highest balance</td><td>$847,112</td><td>23.07%</td><td>404/408</td><td>190/408</td></tr><tr><td>V03</td><td>$845,213</td><td>22.93%</td><td>408/408</td><td>248/408</td></tr><tr><td>V02</td><td>$844,963</td><td>22.90%</td><td>405/408</td><td>246/408</td></tr><tr><td>V04</td><td>$844,033</td><td>22.85%</td><td>408/408</td><td>183/408</td></tr><tr><td>V05</td><td>$843,009</td><td>22.77%</td><td>407/408</td><td>107/408</td></tr></tbody></table></div></details><details><summary>Blend A and P13</summary><div style="overflow:auto"><table style="width:100%"><thead><tr><th>Model</th><th>20 years</th><th>Biggest drop</th><th>Lowest passes</th><th>Earned more and fell less than P13</th></tr></thead><tbody><tr><td>D03 ★ Highest balance</td><td>$844,284</td><td>22.73%</td><td>407/408</td><td>182/408</td></tr><tr><td>D04</td><td>$844,193</td><td>22.91%</td><td>408/408</td><td>208/408</td></tr><tr><td>D02</td><td>$843,886</td><td>22.85%</td><td>408/408</td><td>176/408</td></tr><tr><td>D05</td><td>$843,337</td><td>22.79%</td><td>408/408</td><td>149/408</td></tr><tr><td>D01</td><td>$842,801</td><td>23.00%</td><td>408/408</td><td>181/408</td></tr></tbody></table></div></details><details><summary>Multiple approaches</summary><div style="overflow:auto"><table style="width:100%"><thead><tr><th>Model</th><th>20 years</th><th>Biggest drop</th><th>Lowest passes</th><th>Earned more and fell less than P13</th></tr></thead><tbody><tr><td>M02 ★ Highest balance</td><td>$842,033</td><td>22.62%</td><td>407/408</td><td>87/408</td></tr><tr><td>M03</td><td>$840,084</td><td>22.41%</td><td>406/408</td><td>37/408</td></tr><tr><td>M01</td><td>$838,561</td><td>22.42%</td><td>406/408</td><td>30/408</td></tr><tr><td>M06</td><td>$837,882</td><td>22.35%</td><td>406/408</td><td>20/408</td></tr><tr><td>M04</td><td>$808,715</td><td>22.32%</td><td>372/408</td><td>0/408</td></tr><tr><td>M05</td><td>$763,550</td><td>21.82%</td><td>222/408</td><td>0/408</td></tr></tbody></table></div></details></section><section id="protectStudy" data-spy="SPY · 2006–2025 · $607,491 ending · 55.43% drawdown">
+<h2>Can P13 lose less in a downturn?</h2>
+<p>We tested 24 ways to shift part of P13 into a more defensive model. Some waited for sustained weakness or a sharp fall. Others gradually reduced risk as the market fell from its high.</p>
+<p class="studyFact"><b>408 cost and delay combinations</b> · 0.50–1% per side and 3–10 sessions of delay, tested in random order. Median balances start with $10,000 plus $500 monthly. Both periods end in 2025.</p>
+<p>To pass, a model must finish ahead of SPY with and without deposits and fall less across five schedules. A rolling pass requires all 11 overlapping decades. Each test reuses historical prices.</p><p class="studyFact"><b>U05 reduced both losses and passed every check.</b> It gradually moved toward L12 during declines. U03 cut the long-term drop more but lost slightly more in 2022. U16 shifted more toward a cash reserve and missed many rolling checks. No blend reached 15%.</p><div class="studyGrid"><article class="studyItem spy ">
+<b>SPY</b><strong>$607,491</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:72.119%"></i></div>
+<div>55.43% biggest drop</div><div>$174,422 after 10 years</div>
+<div class="studyTags"><span>SPY benchmark</span></div><small>Buy and hold</small></article><article class="studyItem strategy leader">
+<b>P13</b><strong>$842,342</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:100.000%"></i></div>
+<div>23.18% biggest drop</div><div>$199,776 after 10 years</div>
+<div class="studyTags"><span class="topAmount">★ Highest 20-year balance</span><span class="topAmount">★ Highest 10-year balance</span></div><small>408/408 passed all decades · 408/408 passed 20 years</small></article><article class="studyItem strategy ">
+<b>U05</b><strong>$841,607</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.913%"></i></div>
+<div>22.93% biggest drop</div><div>$199,617 after 10 years</div>
+<div class="studyTags"></div><small>408/408 passed all decades · 408/408 passed 20 years</small></article><article class="studyItem strategy ">
+<b>U03</b><strong>$832,959</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:98.886%"></i></div>
+<div>22.86% biggest drop</div><div>$197,274 after 10 years</div>
+<div class="studyTags"></div><small>408/408 passed all decades · 408/408 passed 20 years</small></article><article class="studyItem strategy ">
+<b>U16</b><strong>$727,369</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:86.351%"></i></div>
+<div>21.27% biggest drop</div><div>$182,735 after 10 years</div>
+<div class="studyTags"><span class="lowLoss">Smallest 20-year drop</span></div><small>103/408 passed all decades · 408/408 passed 20 years</small></article></div><h3>Biggest drops within each period</h3><p>Each year starts at the previous year-end. Mint marks the smallest loss among these five accounts. The 20-year column also captures declines that crossed year-end.</p><div style="overflow:auto"><table style="width:100%"><thead><tr><th>Model</th><th>2008</th><th>2022</th><th>20 years</th></tr></thead><tbody><tr><td>SPY</td><td>47.71%</td><td>26.29%</td><td>55.43%</td></tr><tr><td>P13</td><td>18.05%</td><td>22.43%</td><td>23.18%</td></tr><tr><td>U05</td><td>17.78%</td><td>22.34%</td><td>22.93%</td></tr><tr><td>U03</td><td>16.97%</td><td>22.58%</td><td>22.86%</td></tr><tr><td>U16</td><td><strong style="color:#61e5c7">13.85%</strong></td><td><strong style="color:#61e5c7">21.12%</strong></td><td><strong style="color:#61e5c7">21.27%</strong></td></tr></tbody></table></div><details><summary>Compare the defensive models on their own</summary><div class="studyGrid"><article class="studyItem spy ">
+<b>SPY</b><strong>$607,491</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:72.119%"></i></div>
+<div>55.43% biggest drop</div><div>$174,422 after 10 years</div>
+<div class="studyTags"><span>SPY benchmark</span></div><small>Buy and hold</small></article><article class="studyItem strategy leader">
+<b>P13</b><strong>$842,342</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:100.000%"></i></div>
+<div>23.18% biggest drop</div><div>$199,776 after 10 years</div>
+<div class="studyTags"><span class="topAmount">★ Highest 20-year balance</span><span class="topAmount">★ Highest 10-year balance</span></div><small>408/408 passed all decades · 408/408 passed 20 years</small></article><article class="studyItem strategy ">
+<b>L12</b><strong>$818,080</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:97.120%"></i></div>
+<div>21.48% biggest drop</div><div>$195,049 after 10 years</div>
+<div class="studyTags"></div><small>399/408 passed all decades · 408/408 passed 20 years</small></article><article class="studyItem strategy ">
+<b>E14</b><strong>$658,039</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:78.120%"></i></div>
+<div>18.31% biggest drop</div><div>$174,041 after 10 years</div>
+<div class="studyTags"></div><small>0/408 passed all decades · 352/408 passed 20 years</small></article><article class="studyItem strategy ">
+<b>R02</b><strong>$319,374</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:37.915%"></i></div>
+<div>13.83% biggest drop</div><div>$120,263 after 10 years</div>
+<div class="studyTags"><span class="lowLoss">Smallest 20-year drop</span></div><small>0/408 passed all decades · 0/408 passed 20 years</small></article></div></details><details><summary>Calendar losses for all 24 blends</summary><div style="overflow:auto"><table style="width:100%"><thead><tr><th>Model</th><th>2008</th><th>2022</th><th>20 years</th></tr></thead><tbody><tr><td>SPY</td><td>47.71%</td><td>26.29%</td><td>55.43%</td></tr><tr><td>P13</td><td>18.05%</td><td>22.43%</td><td>23.18%</td></tr><tr><td>U01</td><td>17.73%</td><td>22.37%</td><td>22.93%</td></tr><tr><td>U02</td><td>17.43%</td><td>22.48%</td><td>22.90%</td></tr><tr><td>U03</td><td>16.97%</td><td>22.58%</td><td>22.86%</td></tr><tr><td>U04</td><td>16.37%</td><td>22.73%</td><td>22.89%</td></tr><tr><td>U05</td><td>17.78%</td><td>22.34%</td><td>22.93%</td></tr><tr><td>U06</td><td>17.36%</td><td>22.22%</td><td>22.72%</td></tr><tr><td>U07</td><td>16.79%</td><td>22.09%</td><td>22.42%</td></tr><tr><td>U08</td><td>16.30%</td><td>22.13%</td><td>22.34%</td></tr><tr><td>U09</td><td>17.40%</td><td>22.28%</td><td>22.81%</td></tr><tr><td>U10</td><td>16.71%</td><td>21.94%</td><td>22.37%</td></tr><tr><td>U11</td><td>15.46%</td><td>21.84%</td><td>22.07%</td></tr><tr><td>U12</td><td>13.86%</td><td>21.82%</td><td>22.00%</td></tr><tr><td>U13</td><td>17.39%</td><td>22.11%</td><td>22.64%</td></tr><tr><td>U14</td><td>16.45%</td><td>21.77%</td><td>22.12%</td></tr><tr><td>U15</td><td>15.24%</td><td>21.29%</td><td>21.45%</td></tr><tr><td>U16</td><td><strong style="color:#61e5c7">13.85%</strong></td><td><strong style="color:#61e5c7">21.12%</strong></td><td><strong style="color:#61e5c7">21.27%</strong></td></tr><tr><td>U17</td><td>17.42%</td><td>22.44%</td><td>23.00%</td></tr><tr><td>U18</td><td>16.85%</td><td>22.54%</td><td>22.93%</td></tr><tr><td>U19</td><td>15.55%</td><td>22.86%</td><td>23.17%</td></tr><tr><td>U20</td><td>14.29%</td><td>23.28%</td><td>24.07%</td></tr><tr><td>U21</td><td>17.44%</td><td>22.23%</td><td>22.74%</td></tr><tr><td>U22</td><td>16.51%</td><td>22.04%</td><td>22.28%</td></tr><tr><td>U23</td><td>15.08%</td><td>21.96%</td><td>22.11%</td></tr><tr><td>U24</td><td>13.85%</td><td>21.95%</td><td>22.12%</td></tr></tbody></table></div></details></section><section id="adaptiveStudy"><h2>Does adjusting the hedge improve on P13?</h2>
 <p class="studyFact"><b>Keep P13 as the research reference.</b> The simpler Blend A reduced the biggest drop in 406 of 408 comparisons but earned more in only 190. It passed 408 of 408 rolling checks in the first simulation, 407 with a different set of estimation errors and 405 when costs were underestimated by an additional 0.15 percentage points. No blend reached the 15% goal.</p>
 <p>We blended Mix50 Deep and U05 Patient. Blend A favors Mix50, B splits them equally and C favors U05. The adaptive version sizes protection using recent volatility and estimated costs. The simpler version uses the same market signals and adjusts size for costs alone.</p>
 <p>Balances include $10,000 plus $500 monthly through 2025. Each figure is a median over 408 cost and delay combinations. A rolling pass requires beating SPY with and without deposits and falling less across all five schedules for all 11 overlapping decades.</p><div class="studyGrid"><article class="studyItem spy ">
@@ -174,51 +241,7 @@ return {compare,show,title};
 <b>C · Adaptive</b><strong>$842,062</strong><div>20-year balance</div>
 <div class="studyTrack"><i style="width:99.863%"></i></div>
 <div>22.55% biggest drop</div><div>$199,735 after 10 years</div>
-<div class="studyTags"><span class="lowLoss">Smallest 20-year drop</span></div><small>408/408 rolling passes · 408/408 full period</small></article></div></details></section><section id="protectStudy" data-spy="SPY · 2006–2025 · $607,491 ending · 55.43% drawdown">
-<h2>Can P13 lose less in a downturn?</h2>
-<p>We tested 24 ways to shift part of P13 into a more defensive model. Some waited for sustained weakness or a sharp fall. Others gradually reduced risk as the market fell from its high.</p>
-<p class="studyFact"><b>408 cost and delay combinations</b> · 0.50–1% per side and 3–10 sessions of delay, tested in random order. Median balances start with $10,000 plus $500 monthly. Both periods end in 2025.</p>
-<p>To pass, a model must finish ahead of SPY with and without deposits and fall less across five schedules. A rolling pass requires all 11 overlapping decades. Each test reuses historical prices.</p><p class="studyFact"><b>U05 reduced both losses and passed every check.</b> It gradually moved toward L12 during declines. U03 cut the long-term drop more but lost slightly more in 2022. U16 shifted more toward a cash reserve and missed many rolling checks. No blend reached 15%.</p><div class="studyGrid"><article class="studyItem spy ">
-<b>SPY</b><strong>$607,491</strong><div>20-year balance</div>
-<div class="studyTrack"><i style="width:72.119%"></i></div>
-<div>55.43% biggest drop</div><div>$174,422 after 10 years</div>
-<div class="studyTags"><span>SPY benchmark</span></div><small>Buy and hold</small></article><article class="studyItem strategy leader">
-<b>P13</b><strong>$842,342</strong><div>20-year balance</div>
-<div class="studyTrack"><i style="width:100.000%"></i></div>
-<div>23.18% biggest drop</div><div>$199,776 after 10 years</div>
-<div class="studyTags"><span class="topAmount">★ Highest 20-year balance</span><span class="topAmount">★ Highest 10-year balance</span></div><small>408/408 passed all decades · 408/408 passed 20 years</small></article><article class="studyItem strategy ">
-<b>U05</b><strong>$841,607</strong><div>20-year balance</div>
-<div class="studyTrack"><i style="width:99.913%"></i></div>
-<div>22.93% biggest drop</div><div>$199,617 after 10 years</div>
-<div class="studyTags"></div><small>408/408 passed all decades · 408/408 passed 20 years</small></article><article class="studyItem strategy ">
-<b>U03</b><strong>$832,959</strong><div>20-year balance</div>
-<div class="studyTrack"><i style="width:98.886%"></i></div>
-<div>22.86% biggest drop</div><div>$197,274 after 10 years</div>
-<div class="studyTags"></div><small>408/408 passed all decades · 408/408 passed 20 years</small></article><article class="studyItem strategy ">
-<b>U16</b><strong>$727,369</strong><div>20-year balance</div>
-<div class="studyTrack"><i style="width:86.351%"></i></div>
-<div>21.27% biggest drop</div><div>$182,735 after 10 years</div>
-<div class="studyTags"><span class="lowLoss">Smallest 20-year drop</span></div><small>103/408 passed all decades · 408/408 passed 20 years</small></article></div><h3>Biggest drops within each period</h3><p>Each year starts at the previous year-end. Mint marks the smallest loss among these five accounts. The 20-year column also captures declines that crossed year-end.</p><div style="overflow:auto"><table style="width:100%"><thead><tr><th>Model</th><th>2008</th><th>2022</th><th>20 years</th></tr></thead><tbody><tr><td>SPY</td><td>47.71%</td><td>26.29%</td><td>55.43%</td></tr><tr><td>P13</td><td>18.05%</td><td>22.43%</td><td>23.18%</td></tr><tr><td>U05</td><td>17.78%</td><td>22.34%</td><td>22.93%</td></tr><tr><td>U03</td><td>16.97%</td><td>22.58%</td><td>22.86%</td></tr><tr><td>U16</td><td><strong style="color:#61e5c7">13.85%</strong></td><td><strong style="color:#61e5c7">21.12%</strong></td><td><strong style="color:#61e5c7">21.27%</strong></td></tr></tbody></table></div><details><summary>Compare the defensive models on their own</summary><div class="studyGrid"><article class="studyItem spy ">
-<b>SPY</b><strong>$607,491</strong><div>20-year balance</div>
-<div class="studyTrack"><i style="width:72.119%"></i></div>
-<div>55.43% biggest drop</div><div>$174,422 after 10 years</div>
-<div class="studyTags"><span>SPY benchmark</span></div><small>Buy and hold</small></article><article class="studyItem strategy leader">
-<b>P13</b><strong>$842,342</strong><div>20-year balance</div>
-<div class="studyTrack"><i style="width:100.000%"></i></div>
-<div>23.18% biggest drop</div><div>$199,776 after 10 years</div>
-<div class="studyTags"><span class="topAmount">★ Highest 20-year balance</span><span class="topAmount">★ Highest 10-year balance</span></div><small>408/408 passed all decades · 408/408 passed 20 years</small></article><article class="studyItem strategy ">
-<b>L12</b><strong>$818,080</strong><div>20-year balance</div>
-<div class="studyTrack"><i style="width:97.120%"></i></div>
-<div>21.48% biggest drop</div><div>$195,049 after 10 years</div>
-<div class="studyTags"></div><small>399/408 passed all decades · 408/408 passed 20 years</small></article><article class="studyItem strategy ">
-<b>E14</b><strong>$658,039</strong><div>20-year balance</div>
-<div class="studyTrack"><i style="width:78.120%"></i></div>
-<div>18.31% biggest drop</div><div>$174,041 after 10 years</div>
-<div class="studyTags"></div><small>0/408 passed all decades · 352/408 passed 20 years</small></article><article class="studyItem strategy ">
-<b>R02</b><strong>$319,374</strong><div>20-year balance</div>
-<div class="studyTrack"><i style="width:37.915%"></i></div>
-<div>13.83% biggest drop</div><div>$120,263 after 10 years</div>
-<div class="studyTags"><span class="lowLoss">Smallest 20-year drop</span></div><small>0/408 passed all decades · 0/408 passed 20 years</small></article></div></details><details><summary>Calendar losses for all 24 blends</summary><div style="overflow:auto"><table style="width:100%"><thead><tr><th>Model</th><th>2008</th><th>2022</th><th>20 years</th></tr></thead><tbody><tr><td>SPY</td><td>47.71%</td><td>26.29%</td><td>55.43%</td></tr><tr><td>P13</td><td>18.05%</td><td>22.43%</td><td>23.18%</td></tr><tr><td>U01</td><td>17.73%</td><td>22.37%</td><td>22.93%</td></tr><tr><td>U02</td><td>17.43%</td><td>22.48%</td><td>22.90%</td></tr><tr><td>U03</td><td>16.97%</td><td>22.58%</td><td>22.86%</td></tr><tr><td>U04</td><td>16.37%</td><td>22.73%</td><td>22.89%</td></tr><tr><td>U05</td><td>17.78%</td><td>22.34%</td><td>22.93%</td></tr><tr><td>U06</td><td>17.36%</td><td>22.22%</td><td>22.72%</td></tr><tr><td>U07</td><td>16.79%</td><td>22.09%</td><td>22.42%</td></tr><tr><td>U08</td><td>16.30%</td><td>22.13%</td><td>22.34%</td></tr><tr><td>U09</td><td>17.40%</td><td>22.28%</td><td>22.81%</td></tr><tr><td>U10</td><td>16.71%</td><td>21.94%</td><td>22.37%</td></tr><tr><td>U11</td><td>15.46%</td><td>21.84%</td><td>22.07%</td></tr><tr><td>U12</td><td>13.86%</td><td>21.82%</td><td>22.00%</td></tr><tr><td>U13</td><td>17.39%</td><td>22.11%</td><td>22.64%</td></tr><tr><td>U14</td><td>16.45%</td><td>21.77%</td><td>22.12%</td></tr><tr><td>U15</td><td>15.24%</td><td>21.29%</td><td>21.45%</td></tr><tr><td>U16</td><td><strong style="color:#61e5c7">13.85%</strong></td><td><strong style="color:#61e5c7">21.12%</strong></td><td><strong style="color:#61e5c7">21.27%</strong></td></tr><tr><td>U17</td><td>17.42%</td><td>22.44%</td><td>23.00%</td></tr><tr><td>U18</td><td>16.85%</td><td>22.54%</td><td>22.93%</td></tr><tr><td>U19</td><td>15.55%</td><td>22.86%</td><td>23.17%</td></tr><tr><td>U20</td><td>14.29%</td><td>23.28%</td><td>24.07%</td></tr><tr><td>U21</td><td>17.44%</td><td>22.23%</td><td>22.74%</td></tr><tr><td>U22</td><td>16.51%</td><td>22.04%</td><td>22.28%</td></tr><tr><td>U23</td><td>15.08%</td><td>21.96%</td><td>22.11%</td></tr><tr><td>U24</td><td>13.85%</td><td>21.95%</td><td>22.12%</td></tr></tbody></table></div></details></section><section id="techStudy"><h2>Do small tech hedges help during long declines?</h2>
+<div class="studyTags"><span class="lowLoss">Smallest 20-year drop</span></div><small>408/408 rolling passes · 408/408 full period</small></article></div></details></section><section id="techStudy"><h2>Do small tech hedges help during long declines?</h2>
 <p>We simulated a small position that gains when a tech-heavy fund falls relative to Treasury bills. The hedge starts after sustained weakness. Broad confirmation also requires weakness in SPY. Both exit speeds include the same trading delay.</p>
 <p class="studyFact"><b>Research only</b> · Estimated returns using fund prices at the open and close. We charged for hedge changes and quarterly rolls. The proxy omits actual futures prices, margin and contract sizes. These results stay outside the paper rankings.</p>
 <p>Balances start with $10,000 plus $500 monthly and end in 2025. Medians cover 408 combinations of 0.50–1% costs per side and 3–10 sessions of delay. A rolling pass means beating SPY with and without deposits and falling less on all five schedules across 11 overlapping decades.</p><p class="studyFact"><b>The simpler mix kept more of the gains.</b> Mix50 combines P13 and U05 equally. It hedges only in deeper declines. U05 with a patient exit lost slightly less from peak to trough. Neither reached 15%.</p><p>The two hedged examples below allowed protection in 208 lower-cost scenarios and used their unhedged portfolios in the other 200. This cost rule was chosen after reviewing failures and assumes the trading cost is known in advance.</p><div class="studyGrid"><article class="studyItem strategy ">
@@ -1405,8 +1428,8 @@ years.onchange=menu.onchange=draw;draw()})();
 </script>
 
 <footer>Research only · No real trades · Historical results cannot predict future returns.<br>Updated 2026-12-21 · <a href="history.html#sources">Research sources</a></footer></main>
-<script id="snapshot" type="application/json">{"generated": "2026-12-21T12:26:26+00:00", "format": "aggregate-v1"}</script>
+<script id="snapshot" type="application/json">{"generated": "2026-12-21T12:33:37+00:00", "format": "aggregate-v1"}</script>
 <script>
-document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797855986000);a.href=u.href});
-setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797855986000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
+document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797856417000);a.href=u.href});
+setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797856417000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
 </script></body></html>
