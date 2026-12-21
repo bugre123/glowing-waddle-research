@@ -30,18 +30,27 @@ body:has(#plainHome) .benchmark-dock,body:has(#plainHome) .click-guide{display:n
 .readerMore[open]{padding-bottom:16px}
 .readerMore>section{scroll-margin-top:16px}
 @media(max-width:560px){.readerMore[open]{padding:0 4px 10px}#plainHome .readerBox{padding:13px}#plainHome .readerLine strong{font-size:1.08rem}}
+#funds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:16px;margin:16px 0 10px}
+#funds section{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;min-width:0}
+#funds label{flex:1;font-weight:650}
+#funds input[type=number]{width:14ch;max-width:100%;padding:9px;color:white;background:#101e36;border:1px solid #506689;border-radius:9px;font:inherit;font-variant-numeric:tabular-nums}
+#funds input[type=range]{flex:1;min-width:65px;width:0;accent-color:var(--mint)}
+#funds select{padding:8px;font-size:.85rem}
+#funds .fundRow{display:flex;align-items:center;gap:10px;width:100%}
 </style>
 <div id="plainHome">
 <div class="readerTop"><span class="readerTag">Historical test · No real trades</span><small id="studyDate"></small></div>
 <h1>How did our strategy compare with SPY?</h1>
 <p>SPY is a fund that follows the S&amp;P 500. We compared buying and holding it with a strategy that moves some money out of stocks when markets look risky.</p>
 <div class="readerTop" style="margin-top:20px"><div class="readerChoices"><button data-span="20" aria-pressed="true">20 years</button><button data-span="10" aria-pressed="false">10 years</button></div><small id="readerFunding"></small></div>
+<div id="funds"></div>
+<div class="readerTop"><small>Enter whole dollars up to $100 million. Estimates assume the same trading costs in percentage terms at every size.</small><button id="fundReset">Reset amounts</button></div>
 <div id="readerCards" class="readerGrid"></div>
 <div style="border-left:3px solid var(--mint);padding-left:14px;margin-bottom:20px"><h2 id="readerHeadline" aria-live="polite"></h2><p id="readerTrade"></p></div>
 <details><summary>What does our strategy own?</summary>
 <p><b>Shelter</b> is our name for the part of the strategy that adjusts risk. It can move between stock funds, government debt, gold and cash. The rest of the strategy aims to capture stock market growth. Both can lose money.</p><p><b>Our strategy</b> means the reference model in this study. It is a simulation, not a live account or the highest result we found.</p></details>
 <details><summary>How do I read the numbers?</summary>
-<p><b>Money added</b> includes the initial $10,000 and $500 deposited at the end of every month. <b>Ending balance</b> includes those deposits, reinvested dividends and investment gains or losses after simulated trading costs. <b>Investment gain</b> is the balance minus deposits. Taxes are excluded.</p>
+<p><b>Money added</b> includes your starting amount and contributions deposited at the end of every month. <b>Ending balance</b> includes those deposits, reinvested dividends and investment gains or losses after simulated trading costs. <b>Investment gain</b> is the balance minus deposits. Taxes are excluded.</p>
 <p><b>Biggest drop</b>, also called maximum drawdown, measures the fall from an earlier high before recovery. We remove deposits from this calculation so adding money cannot hide losses. Smaller is better. The $10,000 example shows the same drop at an easy-to-compare scale.</p>
 <p><b>Typical result</b> means the middle value when results are sorted. We take the middle of five different trading calendars, then the middle across 40 trials. A trial uses one cost between 0.50% and 1% of each purchase or sale and a delay of 3 to 10 trading days. The balance and drop can come from different trials.</p></details>
 <details><summary>Did we beat SPY consistently?</summary>
@@ -51,19 +60,47 @@ body:has(#plainHome) .benchmark-dock,body:has(#plainHome) .click-guide{display:n
 </div>
 <script>
 (()=>{
-const data={"rows": [{"balance": 174459, "dd": 0.3369981366, "years": 10, "allwins": 0, "passes": 0, "name": "SPY"}, {"balance": 195378, "dd": 0.2140066415, "years": 10, "allwins": 40, "passes": 40, "name": "Reference"}, {"balance": 607519, "dd": 0.5543482711, "years": 20, "allwins": 0, "passes": 0, "name": "SPY"}, {"balance": 801316, "dd": 0.2601329272, "years": 20, "allwins": 40, "passes": 40, "name": "Reference"}], "grid": {"Reference": 88}},id=x=>document.getElementById(x),money=n=>'$'+Math.round(n).toLocaleString('en-US'),pct=x=>(x*100).toFixed(2)+'%';
+const data={"rows": [{"balance": 174459, "dd": 0.3369981366, "years": 10, "allwins": 0, "passes": 0, "name": "SPY", "curve": [[0.0, 2.218410889264419], [1.0, 4.1354590626719485]]}, {"balance": 195378, "dd": 0.2140066415, "years": 10, "allwins": 40, "passes": 40, "name": "Reference", "curve": [[0.0, 2.4344252178052845], [0.017386036283316295, 2.479698852092462], [0.08922012974342317, 2.659859803748466], [0.10908253376417305, 2.7076178648524643], [0.130690221242619, 2.7617293780002052], [0.1535071244912035, 2.816840477817683], [0.2739153200547731, 3.1187916554627737], [0.38356641187406193, 3.3956057289068555], [0.38880883202937017, 3.4089927653466323], [1.0, 4.940721375202708]]}, {"balance": 607519, "dd": 0.5543482711, "years": 20, "allwins": 0, "passes": 0, "name": "SPY", "curve": [[0.0, 4.425653913352805], [1.0, 7.644017458850241]]}, {"balance": 801316, "dd": 0.2601329272, "years": 20, "allwins": 40, "passes": 40, "name": "Reference", "curve": [[0.0, 5.682939654572264], [0.014154100073888442, 5.770503057875387], [0.12471449573126579, 6.463552134801368], [0.1435473321958081, 6.582638683341651], [1.0, 12.09095933774552]]}], "grid": {"Reference": 88}},id=x=>document.getElementById(x),money=n=>'$'+Math.round(n).toLocaleString('en-US'),pct=x=>(x*100).toFixed(2)+'%';
 let years=20;
+const amounts=[10000,500],limit=1e8,updates=[];
+['Starting balance','Monthly contribution'].forEach((label,i)=>{
+ const el=document.createElement('section');
+ el.innerHTML='<label for="amount'+i+'">'+label+' ($)</label><input id="amount'+i+'" type="number" min="0" step="1" max="100000000"><div class="fundRow"><input aria-label="'+label+' slider" type="range" min="0" max="10000"><select aria-label="'+label+' preset"><option value="">Presets</option></select></div>';
+ id('funds').append(el);
+ const [n,r,p]=el.querySelectorAll('input,select');
+ for(const v of [0,100,250,500,1000,5000,10000,25000,100000,250000,1e6,5e6,1e7,5e7,1e8])p.add(new Option(money(v),v));
+ function update(v,typing=false){
+   amounts[i]=Math.min(limit,Math.max(0,Math.round(Number(v)||0)));
+   if(!typing||+n.value!==amounts[i])n.value=amounts[i];
+   r.value=10000*Math.log1p(amounts[i])/Math.log1p(limit);
+   r.setAttribute('aria-valuetext',money(amounts[i]));
+   p.value=''; 
+ }
+ n.oninput=()=>{update(n.value,true);draw()};
+ n.onblur=()=>update(n.value);
+ r.oninput=()=>{update(Math.expm1(Math.log1p(limit)*r.value/10000));draw()};
+ p.onchange=()=>{if(p.value!==''){update(p.value);draw()}};
+ updates.push(update);update(amounts[i]);
+});
+id('fundReset').onclick=()=>{updates[0](10000);updates[1](500);draw()};
+function estimate(curve,paid){
+ if(!paid)return 0;
+ const x=amounts[0]/paid,i=Math.max(1,curve.findIndex(point=>point[0]>=x));
+ const [a,b]=curve[i-1],[c,d]=curve[i];
+ return Math.round(paid*(b+(d-b)*(x-a)/(c-a)));
+}
 function line(label,value,ratio,color){
 return '<div class="readerLine" style="color:'+color+'"><b>'+label+'</b><strong>'+value+'</strong></div><div class="rail"><i style="width:'+ratio*100+'%;background:'+color+'"></i></div>'}
 function draw(){
- const [spy,base,...options]=data.rows.filter(x=>x.years===years),paid=10000+6000*years;
+ const paid=amounts[0]+12*years*amounts[1];
+ const [spy,base]=data.rows.filter(x=>x.years===years).map(x=>({...x,balance:estimate(x.curve,paid)}));
  const names=['Our strategy','SPY'],colors=['var(--mint)','var(--blue)'];
  id('readerFunding').textContent=(2026-years)+'–2025 · '+money(paid)+' added to each account';
- const box=(title,copy,k,fmt,foot)=>'<div class="readerBox"><h2>'+title+'</h2><p>'+copy+'</p>'+[base,spy].map((r,i)=>line(names[i],fmt(r[k]),r[k]/Math.max(base[k],spy[k]),colors[i])).join('')+'<p>'+foot+'</p></div>';
+ const box=(title,copy,k,fmt,foot)=>'<div class="readerBox"><h2>'+title+'</h2><p>'+copy+'</p>'+[base,spy].map((r,i)=>line(names[i],fmt(r[k]),r[k]/Math.max(1e-10,base[k],spy[k]),colors[i])).join('')+'<p>'+foot+'</p></div>';
  id('readerCards').innerHTML=box('Ending balance','Typical result after trading costs. Higher is better.','balance',money,'Investment gain after subtracting deposits was '+money(base.balance-paid)+' for our strategy and '+money(spy.balance-paid)+' for SPY.')+box('Biggest drop','Fall from a previous high. Smaller is better.','dd',pct,'At a $10,000 high, that would mean losing '+money(base.dd*10000)+' with our strategy or '+money(spy.dd*10000)+' with SPY.');
- id('readerHeadline').textContent='Our strategy finished '+money(Math.abs(base.balance-spy.balance))+(base.balance>=spy.balance?' ahead of':' behind')+' SPY.';
- id('readerTrade').textContent='The biggest drop was '+pct(base.dd)+'. Our goal is 10–15%. '+(base.dd>.15?'We still have work to do.':'');
- id('readerSweep').textContent='Our strategy passed all 11 periods in '+base.allwins+' of 40 trials and '+data.grid[base.name]+' of 88 wider checks.';
+ id('readerHeadline').textContent=!paid?'Enter a starting amount or a monthly contribution.':base.balance===spy.balance?'Both accounts finished with the same balance.':'Our strategy finished '+money(Math.abs(base.balance-spy.balance))+(base.balance>=spy.balance?' ahead of':' behind')+' SPY.';
+ id('readerTrade').textContent='Deposits do not affect the percentage drop. Our strategy fell '+pct(base.dd)+'. Our goal is 10–15%. '+(base.dd>.15?'We still have work to do.':'');
+ id('readerSweep').textContent='With the original $10,000 plus $500 monthly, our strategy passed all 11 periods in '+base.allwins+' of 40 trials and '+data.grid[base.name]+' of 88 wider checks.';
 }
 document.querySelectorAll('#plainHome button[data-span]').forEach(b=>b.onclick=()=>{years=+b.dataset.span;document.querySelectorAll('#plainHome button[data-span]').forEach(c=>c.setAttribute('aria-pressed',String(c===b)));draw()});
 draw();
@@ -105,8 +142,8 @@ mode.onchange=()=>{manual=true;if(data)draw()};menu.onchange=fee.onchange=()=>{i
 </script>
 
 <footer>Research only · No real trades · Historical results cannot predict future returns.<br>Updated 2026-12-21 · <a href="history.html#sources">Research sources</a></footer></main>
-<script id="research-data" type="application/json">{"generated": "2026-12-21T09:47:04+00:00", "format": "aggregate-v1"}</script>
+<script id="research-data" type="application/json">{"generated": "2026-12-21T10:09:20+00:00", "format": "aggregate-v1"}</script>
 <script>
-document.querySelectorAll('nav a').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797846424000);a.href=u.href});
-setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797846424000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
+document.querySelectorAll('nav a').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797847760000);a.href=u.href});
+setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797847760000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
 </script></body></html>
