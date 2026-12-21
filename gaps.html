@@ -51,20 +51,24 @@ let feed;
 function show(){
  const f=feed.promotions,g=f.groups.find(x=>x.start===dates.value),past=mode.value==='replay',n=feed.sessions??feed.count;
  window.paperClock(el('promoTiming'),g,f.through,f.next);
- el('promoClock').textContent=(past?'Historical replay · Includes data used to choose models':'Forward only')+' · Data through '+f.through;
+ el('promoClock').textContent=(past?'Historical replay · Includes data used to choose models':g.count<=5?'No forward leader yet. Stars refer to the January replay.':'Forward only')+' · Data through '+f.through;
  el('promoCoverage').textContent=(f.total-f.missing)+' of '+f.total+' stock quotes available · '+f.covered+' stocks screened · '+(feed.missing??'Unknown')+' missing minute bars in original execution windows.';
  grid.replaceChildren();
  const score=a=>a[mode.value],max=Math.max(...g.accounts.map(a=>score(a)?.[0]??-Infinity));
  const models=g.accounts.filter(a=>a.name!=='SPY'),ready=past||g.count>5;
  const best=Math.max(...models.map(a=>score(a)?.[0]??-Infinity)),low=Math.min(...models.map(a=>score(a)?.[3]??Infinity));
  const pick=el('promoPick'),old=pick.value,top=a=>ready&&score(a)?.[0]===best;
+ const replayMax=Math.max(...models.map(a=>a.replay?.[0]??-Infinity));
+ const pendingLeader=a=>!ready&&a.replay?.[0]===replayMax;
  const ordered=models.slice().sort((a,b)=>(score(b)?.[0]??-Infinity)-(score(a)?.[0]??-Infinity));
- pick.replaceChildren(new Option('All models',''),...ordered.map(a=>new Option(a.name+(top(a)?' ★ Best model balance':'')+(ready&&score(a)?.[3]===low?' · Smallest drop':''),a.name)));
+ pick.replaceChildren(new Option('All models',''),...ordered.map(a=>new Option(a.name+(top(a)?' ★ Best model balance':pendingLeader(a)?' ★ Replay leader':'')+(ready&&score(a)?.[3]===low?' · Smallest drop':''),a.name)));
  if(models.some(a=>a.name===old))pick.value=old;
  for(const a of [...g.accounts.filter(a=>a.name==='SPY'),...ordered]){
  if(pick.value&&a.name!=='SPY'&&a.name!==pick.value&&!top(a))continue;
  const box=document.createElement('div'),v=score(a),add=(tag,t)=>{const z=document.createElement(tag);z.textContent=t;box.append(z)};
  add('b',a.name);
+ if(pendingLeader(a))add('small','★ Replay leader');
+ if(!ready)add('small','Daily return pending');
  if(v&&(past||g.count>5)){
  if(v[0]===max&&g.accounts.some(b=>score(b)&&score(b)[0]<max)){box.className='lead';add('small','★ Highest balance')}
  if(top(a)&&v[0]<max)add('small','★ Best model balance');
@@ -106,8 +110,8 @@ load();setInterval(load,300000)
 <script>for(let row=0;row<2;row++)for(let i=0;i<11;i++){const bar=document.createElement('span');bar.style.cssText='height:22px;border-radius:4px;background:'+(i>=row&&i<10+row?(row?'#67e7ce':'#98baff'):'#233956');bar.title=String(2006+i);document.getElementById('overlap').append(bar)}</script>
 
 <footer>Research only · No real trades · Historical results cannot predict future returns.<br>Updated 2026-12-21 · <a href="history.html#sources">Research sources</a></footer></main>
-<script id="snapshot" type="application/json">{"generated": "2026-12-21T23:28:16+00:00", "format": "aggregate-v1"}</script>
+<script id="snapshot" type="application/json">{"generated": "2026-12-21T23:30:10+00:00", "format": "aggregate-v1"}</script>
 <script>
-document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797895696000);a.href=u.href});
-setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797895696000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
+document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797895810000);a.href=u.href});
+setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797895810000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
 </script></body></html>

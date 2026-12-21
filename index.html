@@ -181,20 +181,24 @@ let feed;
 function show(){
  const f=feed.promotions,g=f.groups.find(x=>x.start===dates.value),past=mode.value==='replay',n=feed.sessions??feed.count;
  window.paperClock(el('promoTiming'),g,f.through,f.next);
- el('promoClock').textContent=(past?'Historical replay · Includes data used to choose models':'Forward only')+' · Data through '+f.through;
+ el('promoClock').textContent=(past?'Historical replay · Includes data used to choose models':g.count<=5?'No forward leader yet. Stars refer to the January replay.':'Forward only')+' · Data through '+f.through;
  el('promoCoverage').textContent=(f.total-f.missing)+' of '+f.total+' stock quotes available · '+f.covered+' stocks screened · '+(feed.missing??'Unknown')+' missing minute bars in original execution windows.';
  grid.replaceChildren();
  const score=a=>a[mode.value],max=Math.max(...g.accounts.map(a=>score(a)?.[0]??-Infinity));
  const models=g.accounts.filter(a=>a.name!=='SPY'),ready=past||g.count>5;
  const best=Math.max(...models.map(a=>score(a)?.[0]??-Infinity)),low=Math.min(...models.map(a=>score(a)?.[3]??Infinity));
  const pick=el('promoPick'),old=pick.value,top=a=>ready&&score(a)?.[0]===best;
+ const replayMax=Math.max(...models.map(a=>a.replay?.[0]??-Infinity));
+ const pendingLeader=a=>!ready&&a.replay?.[0]===replayMax;
  const ordered=models.slice().sort((a,b)=>(score(b)?.[0]??-Infinity)-(score(a)?.[0]??-Infinity));
- pick.replaceChildren(new Option('All models',''),...ordered.map(a=>new Option(a.name+(top(a)?' ★ Best model balance':'')+(ready&&score(a)?.[3]===low?' · Smallest drop':''),a.name)));
+ pick.replaceChildren(new Option('All models',''),...ordered.map(a=>new Option(a.name+(top(a)?' ★ Best model balance':pendingLeader(a)?' ★ Replay leader':'')+(ready&&score(a)?.[3]===low?' · Smallest drop':''),a.name)));
  if(models.some(a=>a.name===old))pick.value=old;
  for(const a of [...g.accounts.filter(a=>a.name==='SPY'),...ordered]){
  if(pick.value&&a.name!=='SPY'&&a.name!==pick.value&&!top(a))continue;
  const box=document.createElement('div'),v=score(a),add=(tag,t)=>{const z=document.createElement(tag);z.textContent=t;box.append(z)};
  add('b',a.name);
+ if(pendingLeader(a))add('small','★ Replay leader');
+ if(!ready)add('small','Daily return pending');
  if(v&&(past||g.count>5)){
  if(v[0]===max&&g.accounts.some(b=>score(b)&&score(b)[0]<max)){box.className='lead';add('small','★ Highest balance')}
  if(top(a)&&v[0]<max)add('small','★ Best model balance');
@@ -239,7 +243,7 @@ function show(n,...lines){
  box.querySelectorAll('p').forEach((e,i)=>e.textContent=lines[i]||'');
  box.showModal();
 }
-function compare(menu,g,values,past,date,fee){
+function compare(menu,g,values,past,date,fee,replayScores){
  const research=labelsKey=>labelsKey===window.researchPick;
  const old=menu.value,labels=g.labels,spy=values?.[labels.length],indices=labels.map((_,i)=>i);
  const max=values&&Math.max(...indices.map(i=>values[i][0])),min=values&&Math.min(...indices.map(i=>values[i][2]));
@@ -251,7 +255,8 @@ function compare(menu,g,values,past,date,fee){
   if(!last||date>=last.date)localStorage.setItem(key,JSON.stringify({date,leaders,previous}));
  }catch{}
  function badges(i){
-  if(!values||i>=labels.length)return '';
+  if(i>=labels.length)return '';
+  if(!values)return replayScores&&replayScores[i][0]===Math.max(...replayScores.slice(0,labels.length).map(x=>x[0]))?'★ Replay leader':'';
   return [research(labels[i])?'Best in historical stress tests':'',values[i][0]===max?'★ '+(past?'Replay leader':'Forward leader'):'',values[i][2]===min?'Smallest drop':'',previous.includes(i)?'Previous leader':''].filter(Boolean).join(' · ');
  }
  menu.replaceChildren(new Option('Choose a model',''),...labels.map((n,i)=>new Option([title(n),badges(i)].filter(Boolean).join(' · '),n)));
@@ -300,9 +305,17 @@ function draw(){
  const daily=g?.[past?'januaryDaily':'scoresDaily']?.[j];
  menu.disabled=past;id('cards').replaceChildren();id('all').replaceChildren();document.getElementById('rest').hidden=true;
  id('status').textContent=(data.paused?'Updates paused. ':'')+'Data through '+data.through+'. '+(past?'Historical replay. '+(!has?'No forward leader yet. ':''):group.count+' trading days recorded. ')+(vals?'':'No scored trades available.');
- id('focus').disabled=!vals;
- if(!vals){modelGuide.compare(id('focus'),group,null,false,data.through,fee.value);return}
- const guide=modelGuide.compare(id('focus'),g,vals,past,data.through,fee.value);
+ id('focus').disabled=!g;
+ if(!g){id('focus').replaceChildren();return}
+ const guide=modelGuide.compare(id('focus'),g,vals,past,data.through,fee.value,g.january?.[j]);
+ if(!vals){
+   const i=g.labels.indexOf(id('focus').value);
+   const note=document.createElement('p');
+   note.textContent='Daily return pending. No forward leader until the first scored trades.';
+   id('cards').append(note);
+   if(i>=0)id('cards').append(guide.button(i));
+   return;
+ }
  const order=g.labels.map((_,i)=>i).sort((a,b)=>vals[b][0]-vals[a][0]),limit=past?1:3;
  for(const i of [order.length,...order]){
  const [v,r,d,c]=vals[i],node=document.createElement('article'),label=document.createElement('b');
@@ -357,8 +370,8 @@ mode.onchange=()=>{manual=true;if(data)draw()};id("focus").onchange=menu.onchang
 </style>
 <p><b>20,667,956 simulations on file</b> · This includes repeated tests under different conditions.</p><p><a href="tests.html">Explore all model tests</a></p>
 <footer>Research only · No real trades · Historical results cannot predict future returns.<br>Updated 2026-12-21 · <a href="history.html#sources">Research sources</a></footer></main>
-<script id="research-data" type="application/json">{"generated": "2026-12-21T23:28:16+00:00", "format": "aggregate-v1"}</script>
+<script id="research-data" type="application/json">{"generated": "2026-12-21T23:30:10+00:00", "format": "aggregate-v1"}</script>
 <script>
-document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797895696000);a.href=u.href});
-setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797895696000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
+document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797895810000);a.href=u.href});
+setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797895810000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
 </script></body></html>
