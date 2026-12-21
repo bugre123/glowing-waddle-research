@@ -211,12 +211,12 @@ mode.onchange=()=>{manual=true;if(data)draw()};id("focus").onchange=menu.onchang
 })();
 </script>
 <style>
-:is(#protectStudy,#assetStudy,#dipStudy,#bridgeStudy,#autoMix,#qualityStudy,#stockHold,#tradeRate,#pairReview,#anchorReview,#mixReview,#riskReview,#switchReview,#review){
+:is(#hedgeStudy,#protectStudy,#assetStudy,#dipStudy,#bridgeStudy,#autoMix,#qualityStudy,#stockHold,#tradeRate,#pairReview,#anchorReview,#mixReview,#riskReview,#switchReview,#review){
  background:#101e36;color:#eef5ff;border:1px solid #304561;border-radius:18px;padding:clamp(15px,2vw,26px);margin:20px 0!important;min-width:0;overflow-wrap:anywhere;line-height:1.55}
-:is(#protectStudy,#assetStudy,#dipStudy,#bridgeStudy,#autoMix,#qualityStudy,#stockHold,#tradeRate,#pairReview,#anchorReview,#mixReview,#riskReview,#switchReview,#review) :is(h2,b,strong){color:#f1f6ff}
-:is(#protectStudy,#assetStudy,#dipStudy,#bridgeStudy,#autoMix,#qualityStudy,#stockHold,#tradeRate,#pairReview,#anchorReview,#mixReview,#riskReview,#switchReview,#review) p{margin:10px 0 16px;color:#c1d1e8;max-width:82ch}
-:is(#protectStudy,#assetStudy,#dipStudy,#bridgeStudy,#autoMix,#qualityStudy,#stockHold,#tradeRate,#pairReview,#anchorReview,#mixReview,#riskReview,#switchReview,#review) :is(summary,a){color:#a7d5ff;font-weight:650;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-:is(#protectStudy,#assetStudy,#dipStudy,#bridgeStudy,#autoMix,#qualityStudy,#stockHold,#tradeRate,#review) select{background:#192c49;border:1px solid #597394;border-radius:10px;color:white;font:inherit;padding:9px;max-width:100%;min-width:0}
+:is(#hedgeStudy,#protectStudy,#assetStudy,#dipStudy,#bridgeStudy,#autoMix,#qualityStudy,#stockHold,#tradeRate,#pairReview,#anchorReview,#mixReview,#riskReview,#switchReview,#review) :is(h2,b,strong){color:#f1f6ff}
+:is(#hedgeStudy,#protectStudy,#assetStudy,#dipStudy,#bridgeStudy,#autoMix,#qualityStudy,#stockHold,#tradeRate,#pairReview,#anchorReview,#mixReview,#riskReview,#switchReview,#review) p{margin:10px 0 16px;color:#c1d1e8;max-width:82ch}
+:is(#hedgeStudy,#protectStudy,#assetStudy,#dipStudy,#bridgeStudy,#autoMix,#qualityStudy,#stockHold,#tradeRate,#pairReview,#anchorReview,#mixReview,#riskReview,#switchReview,#review) :is(summary,a){color:#a7d5ff;font-weight:650;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+:is(#hedgeStudy,#protectStudy,#assetStudy,#dipStudy,#bridgeStudy,#autoMix,#qualityStudy,#stockHold,#tradeRate,#review) select{background:#192c49;border:1px solid #597394;border-radius:10px;color:white;font:inherit;padding:9px;max-width:100%;min-width:0}
 .studyGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,186px),1fr));gap:12px;margin:16px 0;align-items:stretch}
 .studyGrid article.studyItem{display:grid;grid-template-rows:subgrid;grid-row:span 8;gap:6px;margin:0;padding:14px;background:#142844;color:#d1def1;border:1px solid #405879;border-radius:14px;font-size:14px;min-width:0;overflow-wrap:anywhere}
 .studyGrid article.spy,.studyRow.spy{border-color:#8db9ff;background:#172e51}
@@ -247,7 +247,10 @@ mode.onchange=()=>{manual=true;if(data)draw()};id("focus").onchange=menu.onchang
 #qualityStudy .studyPick label{margin:0}
 @supports not (grid-template-rows:subgrid){.studyGrid article.studyItem{display:flex;flex-direction:column;grid-row:auto}}
 </style>
-<section id="protectStudy" data-spy="SPY · 2006–2025 · $607,491 ending · 55.43% drawdown">
+<section id="hedgeStudy"><h2>Would hedging P13 help?</h2>
+<p class="studyFact"><b>Experimental only.</b> A steady short position against a technology-heavy index cut losses, but also gave up much of the growth. No hedge tested reached a 15% drop and passed every rolling check.</p>
+<p>These are estimates from closing prices. We used 64 random combinations of 0.50–1% trading charges and 3–10 sessions of delay. Median balances include $10,000 plus $500 monthly through 2025. A pass requires beating SPY with and without deposits and falling less across five schedules in all 11 overlapping decades.</p>
+<p>We used Cboe benchmark histories for puts, covered calls and put-spread collars, carrying forward three missing closes. Short positions use fund returns and bill interest to approximate futures. No actual option quotes, futures contracts, margin calls or contract sizes were modeled. These tests are excluded from the main rankings.</p><a href="tests.html#hedgeStudy">Explore the hedge experiments →</a></section><section id="protectStudy" data-spy="SPY · 2006–2025 · $607,491 ending · 55.43% drawdown">
 <h2>Can P13 lose less in a downturn?</h2>
 <p>We tested 24 ways to shift part of P13 into a more defensive model. Some waited for sustained weakness or a sharp fall. Others gradually reduced risk as the market fell from its high.</p>
 <p class="studyFact"><b>408 cost and delay combinations</b> · 0.50–1% per side and 3–10 sessions of delay, tested in random order. Median balances start with $10,000 plus $500 monthly. Both periods end in 2025.</p>
@@ -508,10 +511,10 @@ mode.onchange=()=>{manual=true;if(data)draw()};id("focus").onchange=menu.onchang
 <div class="studyTrack"><i style="width:38.660%"></i></div>
 <div>14.50% biggest drop</div><div>$119,776 after 10 years</div>
 <div class="studyTags"><span class="lowLoss">Smallest 20-year drop</span></div><small>0/40 trials passed all 11 periods · No wider check</small></article></div>
-<p>All four examples start with $10,000 plus $500 each month. These four examples use fixed deposits regardless of calculator settings. We show middle results for 2016–2025 and 2006–2025. The smallest drop came with a lower balance than SPY.</p><a href="tests.html#riskReview">Compare all 39 candidates →</a></section><p><b>16,780,340 simulations on file</b> · This includes repeated tests under different conditions.</p><p><a href="tests.html">Explore all model tests</a></p>
+<p>All four examples start with $10,000 plus $500 each month. These four examples use fixed deposits regardless of calculator settings. We show middle results for 2016–2025 and 2006–2025. The smallest drop came with a lower balance than SPY.</p><a href="tests.html#riskReview">Compare all 39 candidates →</a></section><p><b>16,822,580 simulations on file</b> · This includes repeated tests under different conditions.</p><p><a href="tests.html">Explore all model tests</a></p>
 <footer>Research only · No real trades · Historical results cannot predict future returns.<br>Updated 2026-12-21 · <a href="history.html#sources">Research sources</a></footer></main>
-<script id="research-data" type="application/json">{"generated": "2026-12-21T12:10:05+00:00", "format": "aggregate-v1"}</script>
+<script id="research-data" type="application/json">{"generated": "2026-12-21T12:13:59+00:00", "format": "aggregate-v1"}</script>
 <script>
-document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797855005000);a.href=u.href});
-setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797855005000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
+document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797855239000);a.href=u.href});
+setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797855239000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
 </script></body></html>
