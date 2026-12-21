@@ -1,0 +1,112 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Overview · Glowing Waddle</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 90% 0,#172647,transparent 60%),#070f1e;color:#eff5ff;font:16px/1.55 system-ui,sans-serif}main,nav{width:min(1100px,94%);margin:auto}nav{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:15px 0}nav strong{margin-right:auto}nav strong:before{content:'◉';margin-right:8px;color:#65ebcb}a,summary{color:#a9ccff;text-underline-offset:4px}summary,button{cursor:pointer}a[aria-current]{color:#6ff2ce;text-decoration-thickness:3px}
+h1,h2,h3{line-height:1.2;text-wrap:balance}h1{font-size:clamp(30px,4vw,48px);letter-spacing:-.04em}h2{margin-top:6px;font-size:1.35rem}p{color:#c0d0e8;max-width:80ch}b{color:#f2f7ff}section,article{background:#101e36;border:1px solid #304561;border-radius:18px;padding:clamp(15px,2vw,26px);margin:16px 0;min-width:0}summary{font-weight:700;padding:9px 0}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(275px,100%),1fr));gap:14px}.tiles article{margin:0}select,button{background:#192c49;color:white;font:inherit;padding:9px;border-radius:9px;border:1px solid #596f91;max-width:100%}small{color:#bdcee5}.tag{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:#64eac7}footer{margin:32px auto;color:#bdcee5}.bar{height:8px;background:#233954;border-radius:7px;overflow:hidden}.bar i{display:block;height:100%;background:#69e3c4}label{display:inline-grid;gap:5px;max-width:100%;margin:4px 10px 10px 0}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #ffd578}details{margin:12px 0}strong.big{display:block;font-size:1.55rem;margin:10px 0}nav a{font-size:.92rem}article p:last-child,section p:last-child{margin-bottom:0}
+@media(max-width:740px){nav{display:grid;grid-template-columns:1fr 1fr;gap:8px}nav strong{grid-column:1/-1}body{font-size:15px}nav a{font-size:.85rem}}
+</style></head><body><nav> <strong>Glowing Waddle</strong><a href="index.html" aria-current="page">Overview</a><a href="tests.html">Model Tests</a><a href="history.html">Research History</a><a href="gaps.html">Gaps & Next Steps</a></nav><main><style>
+body:has(#plainHome) .benchmark-dock,body:has(#plainHome) .click-guide{display:none}
+#plainHome{--mint:#57e5c6;--blue:#98beff;--quiet:#bacce5;--edge:#304561;--tile:#101e36;color:#f2f7ff;background:radial-gradient(ellipse at 90% 0,#233c63,transparent 52%),#0b162b;border:1px solid var(--edge);border-radius:24px;padding:clamp(16px,3vw,38px);margin:22px auto}
+#plainHome :is(h1,h2,h3,p){color:inherit;margin:0;line-height:1.45}
+#plainHome h1{font-size:clamp(29px,3.65vw,47px);text-wrap:balance;letter-spacing:-.045em;line-height:1.08;margin:12px 0}
+#plainHome h2{font-size:1.21rem;letter-spacing:-.02em}
+#plainHome p,#plainHome small{color:var(--quiet);font-size:.94rem}
+#plainHome .readerTop{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#plainHome .readerTag{font-size:.78rem;letter-spacing:.12em;color:var(--mint);font-weight:800;text-transform:uppercase}
+#plainHome .readerChoices{display:flex;gap:8px;flex-wrap:wrap}
+#plainHome :is(button,select){border-radius:10px;padding:10px 14px;color:white;background:#162a48;border:1px solid #506689;max-width:100%;min-width:0;font-weight:650}
+#plainHome button[aria-pressed=true]{background:var(--mint);color:#0a2330;border-color:var(--mint)}
+#plainHome .readerGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(285px,100%),1fr));gap:14px;margin:20px 0}
+#plainHome .readerBox{padding:18px;background:var(--tile);border:1px solid var(--edge);border-radius:16px;min-width:0}
+#plainHome .readerLine{display:flex;gap:6px;justify-content:space-between;align-items:baseline;flex-wrap:wrap;margin-top:16px}
+#plainHome .readerLine strong{font-size:1.35rem;font-variant-numeric:tabular-nums}
+#plainHome .rail{height:10px;border-radius:8px;background:#263957;margin:5px 0 10px;overflow:hidden}
+#plainHome .rail i{display:block;height:100%;border-radius:8px}
+#plainHome details,.readerMore{border:1px solid var(--edge,#38516d);border-radius:14px;margin:12px 0;padding:0 16px}
+#plainHome summary,.readerMore>summary{padding:16px 0;font-weight:700;cursor:pointer}
+#plainHome details p{margin-bottom:14px}
+#plainHome details b{color:#fff}
+#plainHome a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.readerMore>summary{font-size:1.08rem}
+.readerMore[open]{padding-bottom:16px}
+.readerMore>section{scroll-margin-top:16px}
+@media(max-width:560px){.readerMore[open]{padding:0 4px 10px}#plainHome .readerBox{padding:13px}#plainHome .readerLine strong{font-size:1.08rem}}
+</style>
+<div id="plainHome">
+<div class="readerTop"><span class="readerTag">Historical test · No real trades</span><small id="studyDate"></small></div>
+<h1>How did our strategy compare with SPY?</h1>
+<p>SPY is a fund that follows the S&amp;P 500. We compared buying and holding it with a strategy that moves some money out of stocks when markets look risky.</p>
+<div class="readerTop" style="margin-top:20px"><div class="readerChoices"><button data-span="20" aria-pressed="true">20 years</button><button data-span="10" aria-pressed="false">10 years</button></div><small id="readerFunding"></small></div>
+<div id="readerCards" class="readerGrid"></div>
+<div style="border-left:3px solid var(--mint);padding-left:14px;margin-bottom:20px"><h2 id="readerHeadline" aria-live="polite"></h2><p id="readerTrade"></p></div>
+<details><summary>What does our strategy own?</summary>
+<p><b>Shelter</b> is our name for the part of the strategy that adjusts risk. It can move between stock funds, government debt, gold and cash. The rest of the strategy aims to capture stock market growth. Both can lose money.</p><p><b>Our strategy</b> means the reference model in this study. It is a simulation, not a live account or the highest result we found.</p></details>
+<details><summary>How do I read the numbers?</summary>
+<p><b>Money added</b> includes the initial $10,000 and $500 deposited at the end of every month. <b>Ending balance</b> includes those deposits, reinvested dividends and investment gains or losses after simulated trading costs. <b>Investment gain</b> is the balance minus deposits. Taxes are excluded.</p>
+<p><b>Biggest drop</b>, also called maximum drawdown, measures the fall from an earlier high before recovery. We remove deposits from this calculation so adding money cannot hide losses. Smaller is better. The $10,000 example shows the same drop at an easy-to-compare scale.</p>
+<p><b>Typical result</b> means the middle value when results are sorted. We take the middle of five different trading calendars, then the middle across 40 trials. A trial uses one cost between 0.50% and 1% of each purchase or sale and a delay of 3 to 10 trading days. The balance and drop can come from different trials.</p></details>
+<details><summary>Did we beat SPY consistently?</summary>
+<p id="readerSweep"></p><p>A pass means finishing with more money than SPY both with and without monthly deposits, and experiencing a smaller drop, on all five trading calendars. We tested 11 overlapping ten-year periods, starting with 2006–2015 and ending with 2016–2025.</p>
+<p>The wider check repeats those periods and the full 20 years using 88 combinations of costs and delays. These tests reuse history we used to design the strategy. They cannot tell us how often it will win in the future.</p></details>
+<div class="readerTop"><a href="#forward">See the paper test ↓</a><a href="tests.html">Explore model tests →</a></div>
+</div>
+<script>
+(()=>{
+const data={"rows": [{"balance": 174459, "dd": 0.3369981366, "years": 10, "allwins": 0, "passes": 0, "name": "SPY"}, {"balance": 195378, "dd": 0.2140066415, "years": 10, "allwins": 40, "passes": 40, "name": "Reference"}, {"balance": 607519, "dd": 0.5543482711, "years": 20, "allwins": 0, "passes": 0, "name": "SPY"}, {"balance": 801316, "dd": 0.2601329272, "years": 20, "allwins": 40, "passes": 40, "name": "Reference"}], "grid": {"Reference": 88}},id=x=>document.getElementById(x),money=n=>'$'+Math.round(n).toLocaleString('en-US'),pct=x=>(x*100).toFixed(2)+'%';
+let years=20;
+function line(label,value,ratio,color){
+return '<div class="readerLine" style="color:'+color+'"><b>'+label+'</b><strong>'+value+'</strong></div><div class="rail"><i style="width:'+ratio*100+'%;background:'+color+'"></i></div>'}
+function draw(){
+ const [spy,base,...options]=data.rows.filter(x=>x.years===years),paid=10000+6000*years;
+ const names=['Our strategy','SPY'],colors=['var(--mint)','var(--blue)'];
+ id('readerFunding').textContent=(2026-years)+'–2025 · '+money(paid)+' added to each account';
+ const box=(title,copy,k,fmt,foot)=>'<div class="readerBox"><h2>'+title+'</h2><p>'+copy+'</p>'+[base,spy].map((r,i)=>line(names[i],fmt(r[k]),r[k]/Math.max(base[k],spy[k]),colors[i])).join('')+'<p>'+foot+'</p></div>';
+ id('readerCards').innerHTML=box('Ending balance','Typical result after trading costs. Higher is better.','balance',money,'Investment gain after subtracting deposits was '+money(base.balance-paid)+' for our strategy and '+money(spy.balance-paid)+' for SPY.')+box('Biggest drop','Fall from a previous high. Smaller is better.','dd',pct,'At a $10,000 high, that would mean losing '+money(base.dd*10000)+' with our strategy or '+money(spy.dd*10000)+' with SPY.');
+ id('readerHeadline').textContent='Our strategy finished '+money(Math.abs(base.balance-spy.balance))+(base.balance>=spy.balance?' ahead of':' behind')+' SPY.';
+ id('readerTrade').textContent='The biggest drop was '+pct(base.dd)+'. Our goal is 10–15%. '+(base.dd>.15?'We still have work to do.':'');
+ id('readerSweep').textContent='Our strategy passed all 11 periods in '+base.allwins+' of 40 trials and '+data.grid[base.name]+' of 88 wider checks.';
+}
+document.querySelectorAll('#plainHome button[data-span]').forEach(b=>b.onclick=()=>{years=+b.dataset.span;document.querySelectorAll('#plainHome button[data-span]').forEach(c=>c.setAttribute('aria-pressed',String(c===b)));draw()});
+draw();
+})();
+</script>
+<p><b>15,710,060 simulations on file</b> · This includes repeated tests under different conditions.</p><p><a href="tests.html">What changed in the latest 30 tests?</a></p><section id="forward"><span class="tag">Paper trading · No real money</span><h2>How are the models doing on new days?</h2>
+<p>Paper trading records imaginary trades. A replay uses past prices that helped us choose models. Only the forward test uses days after a model joined. The accounts here are separate from the historical comparison above.</p>
+<label>Results<select id="paper-mode"><option value="forward">Forward test</option><option value="replay">January 2026 replay + ongoing</option></select></label>
+<label>Start date<select id="paper-group"></select></label>
+<label>Cost per purchase or sale<select id="paper-fee"><option>0.75%</option><option>0.80%</option><option>1.00%</option><option>0.10%</option></select></label>
+<p id="paper-status" role="status">Checking the latest scores…</p><div class="tiles" id="paper-cards"></div>
+<details id="rest" hidden><summary>Compare the other models</summary><div class="tiles" id="paper-all"></div></details>
+<details><summary>How to read these accounts</summary><p>Each starts with $10,000 and adds $500 monthly. Balance is the value after costs. Return shows investment growth with the effect of deposits removed. Biggest drop is the fall from an earlier high. Costs are estimated trading charges. The highest balance can differ from the highest return because deposits arrive at different times.</p><p>Names identify research versions. We rank models that started together by balance after costs and keep SPY visible. Rankings update as new scores arrive. Leading the table does not qualify a model for live trading.</p></details></section>
+<script>
+(()=>{
+const id=k=>document.getElementById('paper-'+k),mode=id('mode'),menu=id('group'),fee=id('fee'),usd=x=>x.toLocaleString('en-US',{style:'currency',currency:'USD'});
+let data,manual=false;
+function draw(){
+ const j=fee.selectedIndex,groups=data.winners.groups,group=groups[menu.selectedIndex],has=group?.scores?.[j],replay=groups.find(g=>g.january?.[j]);
+ if(!manual)mode.value=has?'forward':'replay';
+ const past=mode.value==='replay',g=past?replay:group,vals=past?g?.january?.[j]:has;
+ menu.disabled=past;id('cards').replaceChildren();id('all').replaceChildren();document.getElementById('rest').hidden=true;
+ id('status').textContent=(data.paused?'Updates paused. ':'')+'Data through '+data.through+'. '+(past?'Historical replay. '+(!has?'No forward leader yet. ':''):group.count+' trading days recorded. ')+(vals?'':'No scored trades available.');
+ if(!vals)return;
+ const order=g.labels.map((_,i)=>i).sort((a,b)=>vals[b][0]-vals[a][0]),limit=past?1:3;
+ for(const i of [order.length,...order]){
+ const [v,r,d,c]=vals[i],node=document.createElement('article'),label=document.createElement('b');
+ label.textContent=g.labels[i]||'SPY · comparison';node.append(label);
+ if(i===order[0]){node.style.borderColor='#ffcd60';label.textContent+=past?' · Replay leader':' · Forward leader'}
+ const value=document.createElement('strong');value.className='big';value.textContent=usd(v);node.append(value);
+ const info=document.createElement('small');info.textContent=r.toFixed(2)+'% return · '+d.toFixed(2)+'% biggest drop · '+usd(c)+' costs';node.append(info);
+ id(order.indexOf(i)<limit?'cards':'all').append(node)
+ }
+ document.getElementById('rest').hidden=order.length<=limit;
+}
+async function refresh(){try{const r=await fetch('forward.json',{cache:'no-store'});data=await r.json();const prev=menu.value;menu.replaceChildren(...data.winners.groups.map(g=>new Option(g.start,g.start)));if(prev&&[...menu.options].some(o=>o.value===prev))menu.value=prev;draw()}catch{id('status').textContent='Paper scores unavailable. Retrying automatically.'}}
+mode.onchange=()=>{manual=true;if(data)draw()};menu.onchange=fee.onchange=()=>{if(data)draw()};refresh();setInterval(refresh,300000);
+})();
+</script>
+
+<footer>Research only · No real trades · Historical results cannot predict future returns.<br>Updated 2026-12-21 · <a href="history.html#sources">Research sources</a></footer></main>
+<script id="research-data" type="application/json">{"generated": "2026-12-21T09:47:04+00:00", "format": "aggregate-v1"}</script>
+<script>
+document.querySelectorAll('nav a').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797846424000);a.href=u.href});
+setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797846424000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
+</script></body></html>
