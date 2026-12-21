@@ -202,12 +202,12 @@ mode.onchange=()=>{manual=true;if(data)draw()};id("focus").onchange=menu.onchang
 })();
 </script>
 <style>
-:is(#dipStudy,#bridgeStudy,#autoMix,#qualityStudy,#stockHold,#tradeRate,#pairReview,#anchorReview,#mixReview,#riskReview,#switchReview,#review){
+:is(#assetStudy,#dipStudy,#bridgeStudy,#autoMix,#qualityStudy,#stockHold,#tradeRate,#pairReview,#anchorReview,#mixReview,#riskReview,#switchReview,#review){
  background:#101e36;color:#eef5ff;border:1px solid #304561;border-radius:18px;padding:clamp(15px,2vw,26px);margin:20px 0!important;min-width:0;overflow-wrap:anywhere;line-height:1.55}
-:is(#dipStudy,#bridgeStudy,#autoMix,#qualityStudy,#stockHold,#tradeRate,#pairReview,#anchorReview,#mixReview,#riskReview,#switchReview,#review) :is(h2,b,strong){color:#f1f6ff}
-:is(#dipStudy,#bridgeStudy,#autoMix,#qualityStudy,#stockHold,#tradeRate,#pairReview,#anchorReview,#mixReview,#riskReview,#switchReview,#review) p{margin:10px 0 16px;color:#c1d1e8;max-width:82ch}
-:is(#dipStudy,#bridgeStudy,#autoMix,#qualityStudy,#stockHold,#tradeRate,#pairReview,#anchorReview,#mixReview,#riskReview,#switchReview,#review) :is(summary,a){color:#a7d5ff;font-weight:650;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-:is(#dipStudy,#bridgeStudy,#autoMix,#qualityStudy,#stockHold,#tradeRate,#review) select{background:#192c49;border:1px solid #597394;border-radius:10px;color:white;font:inherit;padding:9px;max-width:100%;min-width:0}
+:is(#assetStudy,#dipStudy,#bridgeStudy,#autoMix,#qualityStudy,#stockHold,#tradeRate,#pairReview,#anchorReview,#mixReview,#riskReview,#switchReview,#review) :is(h2,b,strong){color:#f1f6ff}
+:is(#assetStudy,#dipStudy,#bridgeStudy,#autoMix,#qualityStudy,#stockHold,#tradeRate,#pairReview,#anchorReview,#mixReview,#riskReview,#switchReview,#review) p{margin:10px 0 16px;color:#c1d1e8;max-width:82ch}
+:is(#assetStudy,#dipStudy,#bridgeStudy,#autoMix,#qualityStudy,#stockHold,#tradeRate,#pairReview,#anchorReview,#mixReview,#riskReview,#switchReview,#review) :is(summary,a){color:#a7d5ff;font-weight:650;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+:is(#assetStudy,#dipStudy,#bridgeStudy,#autoMix,#qualityStudy,#stockHold,#tradeRate,#review) select{background:#192c49;border:1px solid #597394;border-radius:10px;color:white;font:inherit;padding:9px;max-width:100%;min-width:0}
 .studyGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,186px),1fr));gap:12px;margin:16px 0;align-items:stretch}
 .studyGrid article.studyItem{display:grid;grid-template-rows:subgrid;grid-row:span 8;gap:6px;margin:0;padding:14px;background:#142844;color:#d1def1;border:1px solid #405879;border-radius:14px;font-size:14px;min-width:0;overflow-wrap:anywhere}
 .studyGrid article.spy,.studyRow.spy{border-color:#8db9ff;background:#172e51}
@@ -238,7 +238,31 @@ mode.onchange=()=>{manual=true;if(data)draw()};id("focus").onchange=menu.onchang
 #qualityStudy .studyPick label{margin:0}
 @supports not (grid-template-rows:subgrid){.studyGrid article.studyItem{display:flex;flex-direction:column;grid-row:auto}}
 </style>
-<section id="dipStudy" data-spy="SPY · 2006–2025 · $607,491 ending · 55.43% drawdown">
+<section id="assetStudy" data-spy="SPY · 2006–2025 · $607,494 ending · 55.43% drawdown">
+<h2>How quickly should L12 return to stocks?</h2>
+<p>After an extended decline, we waited for a rebound before moving part or all of the defensive allocation back into stocks. We tested short and intermediate Treasury funds, modeled Treasury bills, cash, gold and a mix of gold and Treasuries.</p>
+<p class="studyFact"><b>440 randomized trials</b> · $10,000 plus $500 monthly. Costs ranged from 0.50% to 1% per side with 3–10 sessions of delay. Balances and biggest drops are medians for periods ending in 2025. Turnover adds up the share of the account bought and sold over 20 years.</p>
+<p>A rolling pass means beating SPY with and without deposits and falling less across all five schedules in all 11 overlapping decades. New costs and delays reuse the same historical prices.</p><p class="studyFact"><b>P13 passed every check.</b> It shifted some defensive money into gold and returned to stocks gradually. Its median 20-year drop was 23.22%, above our 15% goal. The 440 draws included 266 distinct cost and delay pairs. A separate P13 check passed all 408 pairs in the full range at one basis point and one session increments.</p><div class="studyGrid"><article class="studyItem spy ">
+<b>SPY</b><strong>$607,494</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:70.631%"></i></div>
+<div>55.43% biggest drop</div><div>$174,441 after 10 years</div>
+<div class="studyTags"><span>SPY benchmark</span></div><small>Buy and hold</small></article><article class="studyItem strategy ">
+<b>L12</b><strong>$815,626</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:94.829%"></i></div>
+<div>21.47% biggest drop</div><div>$194,708 after 10 years</div>
+<div class="studyTags"><span class="lowLoss">Smallest 20-year drop</span></div><small>434/440 passed all decades · 440/440 passed 20 years · 38.4× turnover</small></article><article class="studyItem strategy ">
+<b>B01</b><strong>$827,180</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:96.173%"></i></div>
+<div>25.81% biggest drop</div><div>$197,698 after 10 years</div>
+<div class="studyTags"></div><small>440/440 passed all decades · 440/440 passed 20 years · 37.6× turnover</small></article><article class="studyItem strategy ">
+<b>P13</b><strong>$840,455</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:97.716%"></i></div>
+<div>23.22% biggest drop</div><div>$199,452 after 10 years</div>
+<div class="studyTags"></div><small>440/440 passed all decades · 440/440 passed 20 years · 42.0× turnover</small></article><article class="studyItem strategy leader">
+<b>P07</b><strong>$860,100</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:100.000%"></i></div>
+<div>24.50% biggest drop</div><div>$203,914 after 10 years</div>
+<div class="studyTags"><span class="topAmount">★ Highest 20-year balance</span><span class="topAmount">★ Highest 10-year balance</span></div><small>439/440 passed all decades · 440/440 passed 20 years · 39.2× turnover</small></article></div><p>P07 earned more with a larger gold allocation and the original recovery rules, but missed one rolling check. B01 is the growth comparison and L12 is the starting model.</p><a href="tests.html#assetStudy">Compare other defensive assets and recovery speeds →</a></section><section id="dipStudy" data-spy="SPY · 2006–2025 · $607,491 ending · 55.43% drawdown">
 <h2>Short dip or prolonged downturn?</h2>
 <p>We waited for repeated weakness and a falling long-term trend before treating a dip as prolonged. We tested small shifts to cash during downturns and averaged routine trading decisions to avoid reacting to short dips. Emergency reviews stayed active.</p>
 <p class="studyFact"><b>360 randomized trials</b> · $10,000 plus $500 monthly, 0.50–1% per side and 3–10 sessions of delay. Both periods end in 2025. Turnover adds up the share of the account traded over 20 years, counting buys and sells.</p>
@@ -451,10 +475,10 @@ mode.onchange=()=>{manual=true;if(data)draw()};id("focus").onchange=menu.onchang
 <div class="studyTrack"><i style="width:38.660%"></i></div>
 <div>14.50% biggest drop</div><div>$119,776 after 10 years</div>
 <div class="studyTags"><span class="lowLoss">Smallest 20-year drop</span></div><small>0/40 trials passed all 11 periods · No wider check</small></article></div>
-<p>All four examples start with $10,000 plus $500 each month. These four examples use fixed deposits regardless of calculator settings. We show middle results for 2016–2025 and 2006–2025. The smallest drop came with a lower balance than SPY.</p><a href="tests.html#riskReview">Compare all 39 candidates →</a></section><p><b>16,402,676 simulations on file</b> · This includes repeated tests under different conditions.</p><p><a href="tests.html">Explore all model tests</a></p>
+<p>All four examples start with $10,000 plus $500 each month. These four examples use fixed deposits regardless of calculator settings. We show middle results for 2016–2025 and 2006–2025. The smallest drop came with a lower balance than SPY.</p><a href="tests.html#riskReview">Compare all 39 candidates →</a></section><p><b>16,638,356 simulations on file</b> · This includes repeated tests under different conditions.</p><p><a href="tests.html">Explore all model tests</a></p>
 <footer>Research only · No real trades · Historical results cannot predict future returns.<br>Updated 2026-12-21 · <a href="history.html#sources">Research sources</a></footer></main>
-<script id="research-data" type="application/json">{"generated": "2026-12-21T11:54:04+00:00", "format": "aggregate-v1"}</script>
+<script id="research-data" type="application/json">{"generated": "2026-12-21T12:00:21+00:00", "format": "aggregate-v1"}</script>
 <script>
-document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797854044000);a.href=u.href});
-setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797854044000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
+document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797854421000);a.href=u.href});
+setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797854421000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
 </script></body></html>
