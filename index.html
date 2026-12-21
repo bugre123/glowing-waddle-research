@@ -197,7 +197,11 @@ async function refresh(){try{const r=await fetch('forward.json',{cache:'no-store
 mode.onchange=()=>{manual=true;if(data)draw()};id("focus").onchange=menu.onchange=fee.onchange=()=>{if(data)draw()};refresh();setInterval(refresh,300000);
 })();
 </script>
-<section id="tradeRate" style="margin:20px 0">
+<section id="stockHold" style="margin:22px 0">
+<h2>Did holding winning stocks longer help?</h2>
+<p>We kept the original R84 · Cooling 06 portfolio as a comparison and moved a small starting share into individual stocks in separate simulations. <b>R84 alone finished ahead of all 18 stock versions</b> over both 10 and 20 years, measured by median ending balance.</p>
+<p>With 10% initially in stocks, giving winners up to 21 extra trading days cut typical stock sales from 1,086 to 1,016 over 20 years. It improved the balance in 65 of 80 ten-year trials but just 23 of 80 twenty-year trials compared with selling on the original signal.</p>
+<a href="tests.html#stockHold">Compare all 18 stock tests →</a></section><section id="tradeRate" style="margin:20px 0">
 <h2>Does trading less leave more money?</h2>
 <p>Monthly reviews beat daily reviews for all four models in all 40 cost and delay trials over 20 years. Extending the wait further gave up some of those gains. Checking the portfolio does not always trigger a trade.</p>
 <p>For R84 · Cooling 06, the typical 20-year balance rose from <b>$808,449</b> with daily reviews to <b>$824,029</b> with monthly reviews. A strict 42-day wait that also blocked urgent trades cut it to <b>$728,042</b>.</p>
@@ -222,8 +226,8 @@ mode.onchange=()=>{manual=true;if(data)draw()};id("focus").onchange=menu.onchang
 <span style="color:#62e6cc">14.50% biggest drop</span><br>$119,776 in 10 years<br>0/40 trials passed all 11 periods · No wider check</div></div>
 <p>All four examples start with $10,000 plus $500 each month. These four examples use fixed deposits regardless of calculator settings. We show middle results for 2016–2025 and 2006–2025. The smallest drop came with a lower balance than SPY.</p><a href="tests.html#riskReview">Compare all 39 candidates →</a></section><p><b>15,886,196 simulations on file</b> · This includes repeated tests under different conditions.</p><p><a href="tests.html">Explore all model tests</a></p>
 <footer>Research only · No real trades · Historical results cannot predict future returns.<br>Updated 2026-12-21 · <a href="history.html#sources">Research sources</a></footer></main>
-<script id="research-data" type="application/json">{"generated": "2026-12-21T11:22:38+00:00", "format": "aggregate-v1"}</script>
+<script id="research-data" type="application/json">{"generated": "2026-12-21T11:29:10+00:00", "format": "aggregate-v1"}</script>
 <script>
-document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797852158000);a.href=u.href});
-setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797852158000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
+document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797852550000);a.href=u.href});
+setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797852550000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
 </script></body></html>
