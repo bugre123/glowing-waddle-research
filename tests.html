@@ -62,12 +62,12 @@ return {compare,show,title};
 })();
 </script>
 <style>
-:is(#bridgeStudy,#autoMix,#qualityStudy,#stockHold,#tradeRate,#pairReview,#anchorReview,#mixReview,#riskReview,#switchReview,#review){
+:is(#dipStudy,#bridgeStudy,#autoMix,#qualityStudy,#stockHold,#tradeRate,#pairReview,#anchorReview,#mixReview,#riskReview,#switchReview,#review){
  background:#101e36;color:#eef5ff;border:1px solid #304561;border-radius:18px;padding:clamp(15px,2vw,26px);margin:20px 0!important;min-width:0;overflow-wrap:anywhere;line-height:1.55}
-:is(#bridgeStudy,#autoMix,#qualityStudy,#stockHold,#tradeRate,#pairReview,#anchorReview,#mixReview,#riskReview,#switchReview,#review) :is(h2,b,strong){color:#f1f6ff}
-:is(#bridgeStudy,#autoMix,#qualityStudy,#stockHold,#tradeRate,#pairReview,#anchorReview,#mixReview,#riskReview,#switchReview,#review) p{margin:10px 0 16px;color:#c1d1e8;max-width:82ch}
-:is(#bridgeStudy,#autoMix,#qualityStudy,#stockHold,#tradeRate,#pairReview,#anchorReview,#mixReview,#riskReview,#switchReview,#review) :is(summary,a){color:#a7d5ff;font-weight:650;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-:is(#bridgeStudy,#autoMix,#qualityStudy,#stockHold,#tradeRate,#review) select{background:#192c49;border:1px solid #597394;border-radius:10px;color:white;font:inherit;padding:9px;max-width:100%;min-width:0}
+:is(#dipStudy,#bridgeStudy,#autoMix,#qualityStudy,#stockHold,#tradeRate,#pairReview,#anchorReview,#mixReview,#riskReview,#switchReview,#review) :is(h2,b,strong){color:#f1f6ff}
+:is(#dipStudy,#bridgeStudy,#autoMix,#qualityStudy,#stockHold,#tradeRate,#pairReview,#anchorReview,#mixReview,#riskReview,#switchReview,#review) p{margin:10px 0 16px;color:#c1d1e8;max-width:82ch}
+:is(#dipStudy,#bridgeStudy,#autoMix,#qualityStudy,#stockHold,#tradeRate,#pairReview,#anchorReview,#mixReview,#riskReview,#switchReview,#review) :is(summary,a){color:#a7d5ff;font-weight:650;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+:is(#dipStudy,#bridgeStudy,#autoMix,#qualityStudy,#stockHold,#tradeRate,#review) select{background:#192c49;border:1px solid #597394;border-radius:10px;color:white;font:inherit;padding:9px;max-width:100%;min-width:0}
 .studyGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,186px),1fr));gap:12px;margin:16px 0;align-items:stretch}
 .studyGrid article.studyItem{display:grid;grid-template-rows:subgrid;grid-row:span 8;gap:6px;margin:0;padding:14px;background:#142844;color:#d1def1;border:1px solid #405879;border-radius:14px;font-size:14px;min-width:0;overflow-wrap:anywhere}
 .studyGrid article.spy,.studyRow.spy{border-color:#8db9ff;background:#172e51}
@@ -98,7 +98,79 @@ return {compare,show,title};
 #qualityStudy .studyPick label{margin:0}
 @supports not (grid-template-rows:subgrid){.studyGrid article.studyItem{display:flex;flex-direction:column;grid-row:auto}}
 </style>
-<section id="bridgeStudy" data-spy="SPY · 2006–2025 · $607,494 ending · 55.43% drawdown">
+<section id="dipStudy" data-spy="SPY · 2006–2025 · $607,491 ending · 55.43% drawdown">
+<h2>Short dip or prolonged downturn?</h2>
+<p>We waited for repeated weakness and a falling long-term trend before treating a dip as prolonged. We tested small shifts to cash during downturns and averaged routine trading decisions to avoid reacting to short dips. Emergency reviews stayed active.</p>
+<p class="studyFact"><b>360 randomized trials</b> · $10,000 plus $500 monthly, 0.50–1% per side and 3–10 sessions of delay. Both periods end in 2025. Turnover adds up the share of the account traded over 20 years, counting buys and sells.</p>
+<p>A pass requires beating SPY with and without deposits and a smaller drop on all five schedules. Each rolling check covers 11 overlapping decades. The same historical prices were reused.</p><p><b>J09 traded slightly less than B01 and passed every check.</b> It moved a small share into cash after persistent weakness. Its biggest drop improved by half a percentage point, at a cost of $20,567 in median ending balance. J15 reduced losses further but traded more. No variant reached 15%.</p><div class="studyGrid"><article class="studyItem spy ">
+<b>SPY</b><strong>$607,491</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:73.369%"></i></div>
+<div>55.43% biggest drop</div><div>$174,488 after 10 years</div>
+<div class="studyTags"><span>SPY benchmark</span></div><small>Buy and hold</small></article><article class="studyItem strategy leader">
+<b>B01</b><strong>$827,991</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:100.000%"></i></div>
+<div>25.97% biggest drop</div><div>$197,734 after 10 years</div>
+<div class="studyTags"><span class="topAmount">★ Highest 20-year balance</span><span class="topAmount">★ Highest 10-year balance</span></div><small>360/360 passed all decades · 360/360 passed 20 years · 37.6× turnover</small></article><article class="studyItem strategy ">
+<b>J09</b><strong>$807,424</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:97.516%"></i></div>
+<div>25.47% biggest drop</div><div>$194,107 after 10 years</div>
+<div class="studyTags"></div><small>360/360 passed all decades · 360/360 passed 20 years · 37.2× turnover</small></article><article class="studyItem strategy ">
+<b>J15</b><strong>$807,851</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:97.568%"></i></div>
+<div>25.17% biggest drop</div><div>$194,469 after 10 years</div>
+<div class="studyTags"></div><small>360/360 passed all decades · 360/360 passed 20 years · 38.0× turnover</small></article><article class="studyItem strategy ">
+<b>L12</b><strong>$817,002</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:98.673%"></i></div>
+<div>21.47% biggest drop</div><div>$195,015 after 10 years</div>
+<div class="studyTags"><span class="lowLoss">Smallest 20-year drop</span></div><small>355/360 passed all decades · 360/360 passed 20 years · 38.4× turnover</small></article></div><details><summary>Last 40 trials · new costs and delays</summary><p>Same historical prices and rules. J05 applies a small reserve to L12. J14 smooths routine decisions on B01.</p><div class="studyGrid"><article class="studyItem spy ">
+<b>SPY</b><strong>$607,487</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:71.873%"></i></div>
+<div>55.43% biggest drop</div><div>$174,416 after 10 years</div>
+<div class="studyTags"><span>SPY benchmark</span></div><small>Buy and hold</small></article><article class="studyItem strategy ">
+<b>L12</b><strong>$832,046</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:98.441%"></i></div>
+<div>21.37% biggest drop</div><div>$196,489 after 10 years</div>
+<div class="studyTags"></div><small>38/40 passed all decades · 40/40 passed 20 years · 38.4× turnover</small></article><article class="studyItem strategy ">
+<b>J05</b><strong>$811,260</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:95.982%"></i></div>
+<div>21.34% biggest drop</div><div>$193,114 after 10 years</div>
+<div class="studyTags"><span class="lowLoss">Smallest 20-year drop</span></div><small>37/40 passed all decades · 40/40 passed 20 years · 38.3× turnover</small></article><article class="studyItem strategy leader">
+<b>B01</b><strong>$845,224</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:100.000%"></i></div>
+<div>25.53% biggest drop</div><div>$199,236 after 10 years</div>
+<div class="studyTags"><span class="topAmount">★ Highest 20-year balance</span><span class="topAmount">★ Highest 10-year balance</span></div><small>40/40 passed all decades · 40/40 passed 20 years · 37.6× turnover</small></article><article class="studyItem strategy ">
+<b>J09</b><strong>$822,918</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:97.361%"></i></div>
+<div>25.14% biggest drop</div><div>$195,111 after 10 years</div>
+<div class="studyTags"></div><small>40/40 passed all decades · 40/40 passed 20 years · 37.2× turnover</small></article><article class="studyItem strategy ">
+<b>J14</b><strong>$815,676</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:96.504%"></i></div>
+<div>25.28% biggest drop</div><div>$195,562 after 10 years</div>
+<div class="studyTags"></div><small>40/40 passed all decades · 40/40 passed 20 years · 37.2× turnover</small></article><article class="studyItem strategy ">
+<b>J15</b><strong>$820,476</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:97.072%"></i></div>
+<div>24.74% biggest drop</div><div>$195,871 after 10 years</div>
+<div class="studyTags"></div><small>40/40 passed all decades · 40/40 passed 20 years · 38.0× turnover</small></article></div></details><details><summary>First 320 trials · replacing defensive holdings with cash</summary><p>H07 and H19 held more cash outside sustained declines. They traded less by dollar volume, but both ended with less money than their starting models.</p><div class="studyGrid"><article class="studyItem spy ">
+<b>SPY</b><strong>$607,492</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:73.441%"></i></div>
+<div>55.43% biggest drop</div><div>$174,492 after 10 years</div>
+<div class="studyTags"><span>SPY benchmark</span></div><small>Buy and hold</small></article><article class="studyItem strategy ">
+<b>L12</b><strong>$815,808</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:98.625%"></i></div>
+<div>21.48% biggest drop</div><div>$194,679 after 10 years</div>
+<div class="studyTags"><span class="lowLoss">Smallest 20-year drop</span></div><small>317/320 passed all decades · 320/320 passed 20 years · 38.4× turnover</small></article><article class="studyItem strategy ">
+<b>H07</b><strong>$759,484</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:91.816%"></i></div>
+<div>21.88% biggest drop</div><div>$186,760 after 10 years</div>
+<div class="studyTags"></div><small>275/320 passed all decades · 320/320 passed 20 years · 36.7× turnover</small></article><article class="studyItem strategy leader">
+<b>B01</b><strong>$827,180</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:100.000%"></i></div>
+<div>25.97% biggest drop</div><div>$197,610 after 10 years</div>
+<div class="studyTags"><span class="topAmount">★ Highest 20-year balance</span><span class="topAmount">★ Highest 10-year balance</span></div><small>320/320 passed all decades · 320/320 passed 20 years · 37.6× turnover</small></article><article class="studyItem strategy ">
+<b>H19</b><strong>$729,082</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:88.141%"></i></div>
+<div>26.95% biggest drop</div><div>$183,836 after 10 years</div>
+<div class="studyTags"></div><small>265/320 passed all decades · 320/320 passed 20 years · 35.0× turnover</small></article></div></details></section><section id="bridgeStudy" data-spy="SPY · 2006–2025 · $607,494 ending · 55.43% drawdown">
 <h2>What caused L12’s biggest losses?</h2>
 <p>In 525 of 800 simulated paths the biggest decline started in late 2021. The other 275 bottomed in 2008. Stocks drove both losses. Defensive holdings helped in 2008 but lost money in the later decline.</p>
 <p class="studyFact"><b>December 28, 2021 to December 28, 2022</b> · Stocks cost 16.79 percentage points, other holdings 0.52 and trading 2.87. This breakdown averages five schedules with a 0.75% charge per side and five sessions of delay.</p>
@@ -1091,8 +1163,8 @@ years.onchange=menu.onchange=draw;draw()})();
 </script>
 
 <footer>Research only · No real trades · Historical results cannot predict future returns.<br>Updated 2026-12-21 · <a href="history.html#sources">Research sources</a></footer></main>
-<script id="snapshot" type="application/json">{"generated": "2026-12-21T11:49:45+00:00", "format": "aggregate-v1"}</script>
+<script id="snapshot" type="application/json">{"generated": "2026-12-21T11:54:04+00:00", "format": "aggregate-v1"}</script>
 <script>
-document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797853785000);a.href=u.href});
-setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797853785000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
+document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797854044000);a.href=u.href});
+setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797854044000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
 </script></body></html>
