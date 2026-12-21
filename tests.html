@@ -15,7 +15,7 @@ nav .guest{background:#62e5c8;color:#08162a;text-decoration:none;padding:8px 14p
 <dialog id="modelGuide" aria-labelledby="guideName"><h3 id="guideName"></h3><p></p><p></p><p></p><form method="dialog"><button>Close</button></form></dialog>
 <script>
 window.modelGuide=(()=>{
-const catalog={"Research P13":["P13 · Recovery blend","Historical research finalist. Earlier Cash Growth uses a separate paper ID."],"Research K03":["K03 · Gold defense","A historical balance leader with more gold exposure."],"Growth": ["P01 · Growth baseline", "Favors growth and serves as the reference for later models."], "Full reserve": ["P02 · Full defense", "Moves more money into reserves when conditions weaken."], "Stress switch": ["P03 · Stress response", "Cuts market exposure when stress rises."], "Recovery blend": ["P04 · Gradual recovery", "Returns to the market in stages after a decline."], "Growth recovery": ["P05 · Growth recovery", "Leans toward growth as markets recover."], "Rapid reserve": ["P06 · Pulse Quick defense", "Adjusts exposure as market stress changes."], "Pulse reserve": ["P07 · Pulse Reserve focus", "Adjusts exposure as market stress changes."], "Steady pulse": ["P08 · Pulse Steady exposure", "Adjusts exposure as market stress changes."], "Pulse growth": ["P09 · Pulse Growth focus", "Adjusts exposure as market stress changes."], "Cash rapid plus": ["P10 · Cash Rapid plus", "Uses idle cash to avoid repeated purchases and sales of Treasury bills."], "Cash reserve": ["P11 · Cash Reserve", "Uses idle cash to avoid repeated purchases and sales of Treasury bills."], "Cash steady": ["P12 · Cash Steady", "Uses idle cash to avoid repeated purchases and sales of Treasury bills."], "Cash growth": ["P13 · Cash Growth", "Uses idle cash to avoid repeated purchases and sales of Treasury bills."], "Cash rapid": ["P14 · Cash Rapid", "Uses idle cash to avoid repeated purchases and sales of Treasury bills."], "Yield steady": ["P15 · Yield Steady", "Weighs possible interest against trading costs when choosing cash or Treasury bills."], "Yield stride": ["P16 · Yield Balanced stride", "Weighs possible interest against trading costs when choosing cash or Treasury bills."], "Yield plus": ["P17 · Yield Plus", "Weighs possible interest against trading costs when choosing cash or Treasury bills."], "Yield guard": ["P18 · Yield Defensive", "Weighs possible interest against trading costs when choosing cash or Treasury bills."], "Yield blend": ["P19 · Yield Mixed", "Weighs possible interest against trading costs when choosing cash or Treasury bills."], "Yield growth": ["P20 · Yield Growth", "Weighs possible interest against trading costs when choosing cash or Treasury bills."], "Yield rapid": ["P21 · Yield Rapid", "Weighs possible interest against trading costs when choosing cash or Treasury bills."], "Stride balance": ["P22 · Stride Balanced", "Balances growth and protection as market conditions change."], "Stride shelter": ["P23 · Stride Protection", "Balances growth and protection as market conditions change."], "Stride annual": ["P24 · Stride Annual", "Balances growth and protection as market conditions change."], "Stride growth": ["P25 · Stride Growth", "Balances growth and protection as market conditions change."], "Stride core": ["P26 · Stride Core", "Balances growth and protection as market conditions change."], "Stride margin": ["P27 · Stride Margin", "Balances growth and protection as market conditions change."], "Trio fixed": ["P28 · Trio Fixed mix", "Keeps a fixed mix of strategies."], "Trio rotation": ["P29 · Trio Rotation", "Rotates between strategies as conditions change."], "Trio relative": ["P30 · Trio Relative strength", "Compares recent relative performance to adjust the mix."], "Calm": ["F01 · Calm · Quiet markets", "Earlier paper comparison model."], "Hybrid": ["F02 · Hybrid · Staged protection", "Earlier paper comparison model."], "Rally": ["F03 · Rally · Sustained growth", "Earlier paper comparison model."], "Defensive": ["F04 · Defensive · Reduced growth", "Earlier paper comparison model."], "Adaptive": ["F05 · Adaptive · Monthly review", "Earlier paper comparison model."], "10-year leader": ["F06 · 10-year leader · Rebound support", "Earlier paper comparison model."], "Dynamic": ["F07 · Dynamic · Flexible mix", "Earlier paper comparison model."], "Dynamic 20Y": ["F08 · Dynamic 20Y · Long-term mix", "Earlier paper comparison model."], "Dynamic 10Y": ["F09 · Dynamic 10Y · Decade mix", "Earlier paper comparison model."]},box=document.getElementById('modelGuide'),money=v=>v.toLocaleString('en-US',{style:'currency',currency:'USD'});
+const catalog={"Research BP2":["BP2 · Recovery blend","Unhedged mix of P13 and K03. Historical results are separate from paper returns."],"Research P13":["P13 · Recovery blend","Historical research finalist. Earlier Cash Growth uses a separate paper ID."],"Research K03":["K03 · Gold defense","A historical balance leader with more gold exposure."],"Growth": ["P01 · Growth baseline", "Favors growth and serves as the reference for later models."], "Full reserve": ["P02 · Full defense", "Moves more money into reserves when conditions weaken."], "Stress switch": ["P03 · Stress response", "Cuts market exposure when stress rises."], "Recovery blend": ["P04 · Gradual recovery", "Returns to the market in stages after a decline."], "Growth recovery": ["P05 · Growth recovery", "Leans toward growth as markets recover."], "Rapid reserve": ["P06 · Pulse Quick defense", "Adjusts exposure as market stress changes."], "Pulse reserve": ["P07 · Pulse Reserve focus", "Adjusts exposure as market stress changes."], "Steady pulse": ["P08 · Pulse Steady exposure", "Adjusts exposure as market stress changes."], "Pulse growth": ["P09 · Pulse Growth focus", "Adjusts exposure as market stress changes."], "Cash rapid plus": ["P10 · Cash Rapid plus", "Uses idle cash to avoid repeated purchases and sales of Treasury bills."], "Cash reserve": ["P11 · Cash Reserve", "Uses idle cash to avoid repeated purchases and sales of Treasury bills."], "Cash steady": ["P12 · Cash Steady", "Uses idle cash to avoid repeated purchases and sales of Treasury bills."], "Cash growth": ["P13 · Cash Growth", "Uses idle cash to avoid repeated purchases and sales of Treasury bills."], "Cash rapid": ["P14 · Cash Rapid", "Uses idle cash to avoid repeated purchases and sales of Treasury bills."], "Yield steady": ["P15 · Yield Steady", "Weighs possible interest against trading costs when choosing cash or Treasury bills."], "Yield stride": ["P16 · Yield Balanced stride", "Weighs possible interest against trading costs when choosing cash or Treasury bills."], "Yield plus": ["P17 · Yield Plus", "Weighs possible interest against trading costs when choosing cash or Treasury bills."], "Yield guard": ["P18 · Yield Defensive", "Weighs possible interest against trading costs when choosing cash or Treasury bills."], "Yield blend": ["P19 · Yield Mixed", "Weighs possible interest against trading costs when choosing cash or Treasury bills."], "Yield growth": ["P20 · Yield Growth", "Weighs possible interest against trading costs when choosing cash or Treasury bills."], "Yield rapid": ["P21 · Yield Rapid", "Weighs possible interest against trading costs when choosing cash or Treasury bills."], "Stride balance": ["P22 · Stride Balanced", "Balances growth and protection as market conditions change."], "Stride shelter": ["P23 · Stride Protection", "Balances growth and protection as market conditions change."], "Stride annual": ["P24 · Stride Annual", "Balances growth and protection as market conditions change."], "Stride growth": ["P25 · Stride Growth", "Balances growth and protection as market conditions change."], "Stride core": ["P26 · Stride Core", "Balances growth and protection as market conditions change."], "Stride margin": ["P27 · Stride Margin", "Balances growth and protection as market conditions change."], "Trio fixed": ["P28 · Trio Fixed mix", "Keeps a fixed mix of strategies."], "Trio rotation": ["P29 · Trio Rotation", "Rotates between strategies as conditions change."], "Trio relative": ["P30 · Trio Relative strength", "Compares recent relative performance to adjust the mix."], "Calm": ["F01 · Calm · Quiet markets", "Earlier paper comparison model."], "Hybrid": ["F02 · Hybrid · Staged protection", "Earlier paper comparison model."], "Rally": ["F03 · Rally · Sustained growth", "Earlier paper comparison model."], "Defensive": ["F04 · Defensive · Reduced growth", "Earlier paper comparison model."], "Adaptive": ["F05 · Adaptive · Monthly review", "Earlier paper comparison model."], "10-year leader": ["F06 · 10-year leader · Rebound support", "Earlier paper comparison model."], "Dynamic": ["F07 · Dynamic · Flexible mix", "Earlier paper comparison model."], "Dynamic 20Y": ["F08 · Dynamic 20Y · Long-term mix", "Earlier paper comparison model."], "Dynamic 10Y": ["F09 · Dynamic 10Y · Decade mix", "Earlier paper comparison model."]},box=document.getElementById('modelGuide'),money=v=>v.toLocaleString('en-US',{style:'currency',currency:'USD'});
 const title=n=>catalog[n]?.[0]||n;
 function show(n,...lines){
  box.querySelector('h3').textContent=title(n);
@@ -99,7 +99,134 @@ return {compare,show,title};
 #qualityStudy .studyPick label{margin:0}
 @supports not (grid-template-rows:subgrid){.studyGrid article.studyItem{display:flex;flex-direction:column;grid-row:auto}}
 </style>
-<section id="techRotation"><h2>Does reducing technology exposure help AL1?</h2>
+<section id="bkStudy"><h2>Can the older models improve recovery?</h2>
+<p>We added B01 and K03 to AL1 (BA models) and P13 (BP models). Fixed blends keep the same mix. Switches favor K03 during weakness and B01 when prices rebound. The original crash rules stay in place.</p>
+<p>Annual returns exclude deposits and carry holdings into January. Balances include $10,000 upfront and $500 monthly. We show medians across 408 cost and delay settings for 2016–2025 and 2006–2025. The drop covers the entire 20 years.</p>
+<p>A rolling pass requires more money than SPY with and without deposits and smaller declines on five schedules in all 11 overlapping decades. We added 128 random settings within 0.50–1% costs per side and 3–10 sessions of delay. We designed the test after seeing 2022. The added settings reuse the same years.</p><p><b>BP2 earned the most among the new blends that passed every check.</b> Adding K03 to P13 improved both 2022 and 2023, but the 20-year drawdown rose from 23.18% to 24.06%. No adaptive switch passed every setting. No blend reached 15%.</p><div class="studyGrid"><article class="studyItem spy ">
+<b>SPY</b><strong>$607,491</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:71.151%"></i></div>
+<div>55.43% biggest drop</div><div>$174,422 after 10 years</div>
+<div class="studyTags"><span>SPY benchmark</span></div><small>Buy and hold</small></article><article class="studyItem strategy ">
+<b>AL1</b><strong>$840,711</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:98.466%"></i></div>
+<div>23.06% biggest drop</div><div>$199,517 after 10 years</div>
+<div class="studyTags"><span class="lowLoss">Smallest 20-year drop</span></div><small>2022 -20.89% · 2023 +34.65% · rolling 408/408 + 128/128 · full period 536/536</small></article><article class="studyItem strategy ">
+<b>P13</b><strong>$842,342</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:98.657%"></i></div>
+<div>23.18% biggest drop</div><div>$199,776 after 10 years</div>
+<div class="studyTags"></div><small>2022 -20.97% · 2023 +34.71% · rolling 408/408 + 128/128 · full period 536/536</small></article><article class="studyItem strategy ">
+<b>BA2</b><strong>$852,897</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.893%"></i></div>
+<div>24.01% biggest drop</div><div>$202,191 after 10 years</div>
+<div class="studyTags"></div><small>2022 -20.63% · 2023 +35.01% · rolling 408/408 + 128/128 · full period 536/536</small></article><article class="studyItem strategy leader">
+<b>BP2</b><strong>$853,811</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:100.000%"></i></div>
+<div>24.06% biggest drop</div><div>$202,274 after 10 years</div>
+<div class="studyTags"><span class="topAmount">★ Highest 20-year balance</span><span class="topAmount">★ Highest 10-year balance</span></div><small>2022 -20.69% · 2023 +35.05% · rolling 408/408 + 128/128 · full period 536/536</small></article><article class="studyItem strategy ">
+<b>BA5</b><strong>$817,232</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:95.716%"></i></div>
+<div>25.20% biggest drop</div><div>$197,469 after 10 years</div>
+<div class="studyTags"></div><small>2022 -21.79% · 2023 +34.84% · rolling 379/408 + 115/128 · full period 536/536</small></article></div><h3>Original recovery models</h3><div class="studyGrid"><article class="studyItem spy ">
+<b>SPY</b><strong>$607,491</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:68.244%"></i></div>
+<div>55.43% biggest drop</div><div>$174,422 after 10 years</div>
+<div class="studyTags"><span>SPY benchmark</span></div><small>Buy and hold</small></article><article class="studyItem strategy ">
+<b>B01</b><strong>$829,514</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:93.186%"></i></div>
+<div>25.84% biggest drop</div><div>$197,933 after 10 years</div>
+<div class="studyTags"><span class="lowLoss">Smallest 20-year drop</span></div><small>2022 -19.47% · 2023 +34.50% · rolling 408/408 + 128/128 · full period 536/536</small></article><article class="studyItem strategy leader">
+<b>K03</b><strong>$890,170</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:100.000%"></i></div>
+<div>27.16% biggest drop</div><div>$210,227 after 10 years</div>
+<div class="studyTags"><span class="topAmount">★ Highest 20-year balance</span><span class="topAmount">★ Highest 10-year balance</span></div><small>2022 -19.91% · 2023 +36.08% · rolling 401/408 + 125/128 · full period 536/536</small></article></div><h3>AL1 · fixed blends</h3><p>In order, the three blends add B01, K03 and then both together.</p><div class="studyGrid"><article class="studyItem spy ">
+<b>SPY</b><strong>$607,491</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:71.227%"></i></div>
+<div>55.43% biggest drop</div><div>$174,422 after 10 years</div>
+<div class="studyTags"><span>SPY benchmark</span></div><small>Buy and hold</small></article><article class="studyItem strategy ">
+<b>AL1</b><strong>$840,711</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:98.571%"></i></div>
+<div>23.06% biggest drop</div><div>$199,517 after 10 years</div>
+<div class="studyTags"><span class="lowLoss">Smallest 20-year drop</span></div><small>2022 -20.89% · 2023 +34.65% · rolling 408/408 + 128/128 · full period 536/536</small></article><article class="studyItem strategy ">
+<b>BA1</b><strong>$837,244</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:98.165%"></i></div>
+<div>23.55% biggest drop</div><div>$198,938 after 10 years</div>
+<div class="studyTags"></div><small>2022 -20.57% · 2023 +34.65% · rolling 408/408 + 128/128 · full period 536/536</small></article><article class="studyItem strategy leader">
+<b>BA2</b><strong>$852,897</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:100.000%"></i></div>
+<div>24.01% biggest drop</div><div>$202,191 after 10 years</div>
+<div class="studyTags"><span class="topAmount">★ Highest 20-year balance</span><span class="topAmount">★ Highest 10-year balance</span></div><small>2022 -20.63% · 2023 +35.01% · rolling 408/408 + 128/128 · full period 536/536</small></article><article class="studyItem strategy ">
+<b>BA3</b><strong>$845,410</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.122%"></i></div>
+<div>23.72% biggest drop</div><div>$200,526 after 10 years</div>
+<div class="studyTags"></div><small>2022 -20.60% · 2023 +34.83% · rolling 405/408 + 127/128 · full period 536/536</small></article></div><h3>AL1 · adaptive switches</h3><p>Versions 4–7 give the selected model progressively more control.</p><div class="studyGrid"><article class="studyItem spy ">
+<b>SPY</b><strong>$607,491</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:72.259%"></i></div>
+<div>55.43% biggest drop</div><div>$174,422 after 10 years</div>
+<div class="studyTags"><span>SPY benchmark</span></div><small>Buy and hold</small></article><article class="studyItem strategy leader">
+<b>AL1</b><strong>$840,711</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:100.000%"></i></div>
+<div>23.06% biggest drop</div><div>$199,517 after 10 years</div>
+<div class="studyTags"><span class="topAmount">★ Highest 20-year balance</span><span class="topAmount">★ Highest 10-year balance</span><span class="lowLoss">Smallest 20-year drop</span></div><small>2022 -20.89% · 2023 +34.65% · rolling 408/408 + 128/128 · full period 536/536</small></article><article class="studyItem strategy ">
+<b>BA4</b><strong>$834,860</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.304%"></i></div>
+<div>23.90% biggest drop</div><div>$199,339 after 10 years</div>
+<div class="studyTags"></div><small>2022 -21.14% · 2023 +34.74% · rolling 400/408 + 125/128 · full period 536/536</small></article><article class="studyItem strategy ">
+<b>BA5</b><strong>$817,232</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:97.207%"></i></div>
+<div>25.20% biggest drop</div><div>$197,469 after 10 years</div>
+<div class="studyTags"></div><small>2022 -21.79% · 2023 +34.84% · rolling 379/408 + 115/128 · full period 536/536</small></article><article class="studyItem strategy ">
+<b>BA6</b><strong>$785,834</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:93.473%"></i></div>
+<div>26.99% biggest drop</div><div>$194,580 after 10 years</div>
+<div class="studyTags"></div><small>2022 -23.00% · 2023 +34.99% · rolling 336/408 + 104/128 · full period 536/536</small></article><article class="studyItem strategy ">
+<b>BA7</b><strong>$717,011</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:85.286%"></i></div>
+<div>30.96% biggest drop</div><div>$187,212 after 10 years</div>
+<div class="studyTags"></div><small>2022 -25.85% · 2023 +35.21% · rolling 215/408 + 59/128 · full period 475/536</small></article></div><h3>P13 · fixed blends</h3><p>In order, the three blends add B01, K03 and then both together.</p><div class="studyGrid"><article class="studyItem spy ">
+<b>SPY</b><strong>$607,491</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:71.151%"></i></div>
+<div>55.43% biggest drop</div><div>$174,422 after 10 years</div>
+<div class="studyTags"><span>SPY benchmark</span></div><small>Buy and hold</small></article><article class="studyItem strategy ">
+<b>P13</b><strong>$842,342</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:98.657%"></i></div>
+<div>23.18% biggest drop</div><div>$199,776 after 10 years</div>
+<div class="studyTags"><span class="lowLoss">Smallest 20-year drop</span></div><small>2022 -20.97% · 2023 +34.71% · rolling 408/408 + 128/128 · full period 536/536</small></article><article class="studyItem strategy ">
+<b>BP1</b><strong>$838,079</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:98.157%"></i></div>
+<div>23.64% biggest drop</div><div>$199,007 after 10 years</div>
+<div class="studyTags"></div><small>2022 -20.63% · 2023 +34.68% · rolling 408/408 + 128/128 · full period 536/536</small></article><article class="studyItem strategy leader">
+<b>BP2</b><strong>$853,811</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:100.000%"></i></div>
+<div>24.06% biggest drop</div><div>$202,274 after 10 years</div>
+<div class="studyTags"><span class="topAmount">★ Highest 20-year balance</span><span class="topAmount">★ Highest 10-year balance</span></div><small>2022 -20.69% · 2023 +35.05% · rolling 408/408 + 128/128 · full period 536/536</small></article><article class="studyItem strategy ">
+<b>BP3</b><strong>$846,183</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.107%"></i></div>
+<div>23.86% biggest drop</div><div>$200,542 after 10 years</div>
+<div class="studyTags"></div><small>2022 -20.66% · 2023 +34.87% · rolling 406/408 + 127/128 · full period 536/536</small></article></div><h3>P13 · adaptive switches</h3><p>Versions 4–7 give the selected model progressively more control.</p><div class="studyGrid"><article class="studyItem spy ">
+<b>SPY</b><strong>$607,491</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:72.119%"></i></div>
+<div>55.43% biggest drop</div><div>$174,422 after 10 years</div>
+<div class="studyTags"><span>SPY benchmark</span></div><small>Buy and hold</small></article><article class="studyItem strategy leader">
+<b>P13</b><strong>$842,342</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:100.000%"></i></div>
+<div>23.18% biggest drop</div><div>$199,776 after 10 years</div>
+<div class="studyTags"><span class="topAmount">★ Highest 20-year balance</span><span class="topAmount">★ Highest 10-year balance</span><span class="lowLoss">Smallest 20-year drop</span></div><small>2022 -20.97% · 2023 +34.71% · rolling 408/408 + 128/128 · full period 536/536</small></article><article class="studyItem strategy ">
+<b>BP4</b><strong>$835,664</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.207%"></i></div>
+<div>23.99% biggest drop</div><div>$199,461 after 10 years</div>
+<div class="studyTags"></div><small>2022 -21.22% · 2023 +34.79% · rolling 401/408 + 125/128 · full period 536/536</small></article><article class="studyItem strategy ">
+<b>BP5</b><strong>$817,638</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:97.067%"></i></div>
+<div>25.30% biggest drop</div><div>$197,625 after 10 years</div>
+<div class="studyTags"></div><small>2022 -21.86% · 2023 +34.88% · rolling 379/408 + 117/128 · full period 536/536</small></article><article class="studyItem strategy ">
+<b>BP6</b><strong>$786,444</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:93.364%"></i></div>
+<div>27.03% biggest drop</div><div>$194,650 after 10 years</div>
+<div class="studyTags"></div><small>2022 -23.05% · 2023 +35.02% · rolling 337/408 + 104/128 · full period 536/536</small></article><article class="studyItem strategy ">
+<b>BP7</b><strong>$717,081</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:85.129%"></i></div>
+<div>30.97% biggest drop</div><div>$187,233 after 10 years</div>
+<div class="studyTags"></div><small>2022 -25.87% · 2023 +35.22% · rolling 215/408 + 59/128 · full period 475/536</small></article></div></section><section id="techRotation"><h2>Does reducing technology exposure help AL1?</h2>
 <p>We tested 12 initial and six follow-up ways to move some of the tech-heavy fund into the broader market or short-term bills. The broad fund still owns technology stocks. The original AL1 is unchanged. No derivatives or synthetic crashes count toward these scores.</p>
 <p class="studyFact"><b>AL1 had the smallest median decline among models passing every check at 23.06%.</b> We require a higher ending balance than SPY with and without deposits and a smaller decline on all five schedules in all 11 overlapping decades. The full 20 years are checked separately.</p>
 <p>Starting with $10,000 and adding $500 monthly, cards show median balances over 2016–2025 and 2006–2025 and the median 20-year drawdown across 408 combinations. Costs range from 0.50% to 1% per side with 3–10 sessions of delay. The additional 128 random draws test execution uncertainty on the same history. The worst drop covers every schedule and setting.</p><p>Only TL01 and TL02 passed every check alongside AL1. Both reproduced AL1’s ending balances exactly. TL04 narrowly reduced the typical drop but missed the lump-sum comparison in 2009–2018 and 2010–2019. None reached 15%.</p><div class="studyGrid"><article class="studyItem spy ">
@@ -2053,8 +2180,8 @@ years.onchange=menu.onchange=draw;draw()})();
 </script>
 
 <footer>Research only · No real trades · Historical results cannot predict future returns.<br>Updated 2026-12-21 · <a href="history.html#sources">Research sources</a></footer></main>
-<script id="snapshot" type="application/json">{"generated": "2026-12-21T13:11:41+00:00", "format": "aggregate-v1"}</script>
+<script id="snapshot" type="application/json">{"generated": "2026-12-21T13:43:32+00:00", "format": "aggregate-v1"}</script>
 <script>
-document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797858701000);a.href=u.href});
-setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797858701000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
+document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797860612000);a.href=u.href});
+setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797860612000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
 </script></body></html>
