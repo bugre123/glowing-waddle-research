@@ -107,12 +107,65 @@ document.querySelectorAll('#plainHome button[data-span]').forEach(b=>b.onclick=(
 draw();
 })();
 </script>
+<style>
+.guideLink,#reviewInfo{background:none;color:#a9d5ff;text-decoration:underline;text-underline-offset:4px;border:0;padding:4px 0;font:inherit;font-weight:700;cursor:pointer;text-align:left}
+#modelGuide{background:#101e35;color:#edf5ff;border:1px solid #6290bc;border-radius:18px;width:min(420px,86vw);padding:20px;box-sizing:border-box;line-height:1.55}
+#modelGuide::backdrop{background:#030a19ba}
+#modelGuide h3{color:#74efdc;margin:0}
+#modelGuide button{padding:8px 16px;background:#193752;color:white;border:1px solid #91b8de;border-radius:10px;cursor:pointer}
+#paper-focus,#winnerFocus{max-width:100%}
+</style>
+<dialog id="modelGuide" aria-labelledby="guideName"><h3 id="guideName"></h3><p></p><p></p><p></p><form method="dialog"><button>Close</button></form></dialog>
+<script>
+window.modelGuide=(()=>{
+const catalog={"Growth": ["P01 · Growth baseline", "Favors growth and serves as the reference for later models."], "Full reserve": ["P02 · Full defense", "Moves more money into reserves when conditions weaken."], "Stress switch": ["P03 · Stress response", "Cuts market exposure when stress rises."], "Recovery blend": ["P04 · Gradual recovery", "Returns to the market in stages after a decline."], "Growth recovery": ["P05 · Growth recovery", "Leans toward growth as markets recover."], "Rapid reserve": ["P06 · Pulse Quick defense", "Adjusts exposure as market stress changes."], "Pulse reserve": ["P07 · Pulse Reserve focus", "Adjusts exposure as market stress changes."], "Steady pulse": ["P08 · Pulse Steady exposure", "Adjusts exposure as market stress changes."], "Pulse growth": ["P09 · Pulse Growth focus", "Adjusts exposure as market stress changes."], "Cash rapid plus": ["P10 · Cash Rapid plus", "Uses idle cash to avoid repeated purchases and sales of Treasury bills."], "Cash reserve": ["P11 · Cash Reserve", "Uses idle cash to avoid repeated purchases and sales of Treasury bills."], "Cash steady": ["P12 · Cash Steady", "Uses idle cash to avoid repeated purchases and sales of Treasury bills."], "Cash growth": ["P13 · Cash Growth", "Uses idle cash to avoid repeated purchases and sales of Treasury bills."], "Cash rapid": ["P14 · Cash Rapid", "Uses idle cash to avoid repeated purchases and sales of Treasury bills."], "Yield steady": ["P15 · Yield Steady", "Weighs possible interest against trading costs when choosing cash or Treasury bills."], "Yield stride": ["P16 · Yield Balanced stride", "Weighs possible interest against trading costs when choosing cash or Treasury bills."], "Yield plus": ["P17 · Yield Plus", "Weighs possible interest against trading costs when choosing cash or Treasury bills."], "Yield guard": ["P18 · Yield Defensive", "Weighs possible interest against trading costs when choosing cash or Treasury bills."], "Yield blend": ["P19 · Yield Mixed", "Weighs possible interest against trading costs when choosing cash or Treasury bills."], "Yield growth": ["P20 · Yield Growth", "Weighs possible interest against trading costs when choosing cash or Treasury bills."], "Yield rapid": ["P21 · Yield Rapid", "Weighs possible interest against trading costs when choosing cash or Treasury bills."], "Stride balance": ["P22 · Stride Balanced", "Balances growth and protection as market conditions change."], "Stride shelter": ["P23 · Stride Protection", "Balances growth and protection as market conditions change."], "Stride annual": ["P24 · Stride Annual", "Balances growth and protection as market conditions change."], "Stride growth": ["P25 · Stride Growth", "Balances growth and protection as market conditions change."], "Stride core": ["P26 · Stride Core", "Balances growth and protection as market conditions change."], "Stride margin": ["P27 · Stride Margin", "Balances growth and protection as market conditions change."], "Trio fixed": ["P28 · Trio Fixed mix", "Keeps a fixed mix of strategies."], "Trio rotation": ["P29 · Trio Rotation", "Rotates between strategies as conditions change."], "Trio relative": ["P30 · Trio Relative strength", "Compares recent relative performance to adjust the mix."]},box=document.getElementById('modelGuide'),money=v=>v.toLocaleString('en-US',{style:'currency',currency:'USD'});
+const title=n=>catalog[n]?.[0]||n;
+function show(n,...lines){
+ box.querySelector('h3').textContent=title(n);
+ box.querySelectorAll('p').forEach((e,i)=>e.textContent=lines[i]||'');
+ box.showModal();
+}
+function compare(menu,g,values,past,date,fee){
+ const old=menu.value,labels=g.labels,spy=values?.[labels.length],indices=labels.map((_,i)=>i);
+ const max=values&&Math.max(...indices.map(i=>values[i][0])),min=values&&Math.min(...indices.map(i=>values[i][2]));
+ let previous=[];
+ if(values&&date)try{
+  const key=JSON.stringify(['paper-v1',past,g.start,fee,labels]),last=JSON.parse(localStorage.getItem(key)||'null');
+  const leaders=indices.filter(i=>values[i][0]===max);
+  if(last&&date>=last.date)previous=date===last.date?last.previous:last.leaders;
+  if(!last||date>=last.date)localStorage.setItem(key,JSON.stringify({date,leaders,previous}));
+ }catch{}
+ function badges(i){
+  if(!values||i>=labels.length)return '';
+  return [values[i][0]===max?'★ '+(past?'Replay leader':'Forward leader'):'',values[i][2]===min?'Smallest drop':'',previous.includes(i)?'Previous leader':''].filter(Boolean).join(' · ');
+ }
+ menu.replaceChildren(new Option('Choose a model',''),...labels.map((n,i)=>new Option([title(n),badges(i)].filter(Boolean).join(' · '),n)));
+ if(labels.includes(old))menu.value=old;
+ const pick=labels.indexOf(menu.value);
+ function button(i){
+  const n=labels[i]||'SPY',b=document.createElement('button'),wrap=document.createElement('div');
+  b.className='guideLink';b.type='button';b.textContent=title(n)+' ⓘ';
+  b.onclick=()=>{
+   const s=values?.[i];
+   show(n,catalog[n]?'Also called '+n+'. '+catalog[n][1]:n==='SPY'?'SPY is the buy-and-hold benchmark with the same deposits.':'Paper research model.',
+    (past?'January replay including development data':'Forward test from '+g.start)+' through '+date+' · '+fee+' per side.',
+    s?money(s[0])+' after costs. '+(n==='SPY'?'':money(Math.abs(s[0]-spy[0]))+(s[0]>=spy[0]?' ahead of':' behind')+' SPY. ')+s[1].toFixed(2)+'% return excluding deposits. Biggest fall from a peak was '+s[2].toFixed(2)+'% versus '+spy[2].toFixed(2)+'% for SPY. Estimated costs were '+money(s[3])+'.':'Waiting for scored trades.');
+  };
+  wrap.append(b);
+  const tags=document.createElement('div');tags.style.cssText='color:#ffda82;font-size:.85rem';tags.textContent=[i===pick?'Selected model':'',badges(i)].filter(Boolean).join(' · ');wrap.append(tags);
+  return wrap;
+ }
+ return {pick,button,pinned:i=>i===pick||previous.includes(i)||(values&&i<labels.length&&values[i][2]===min)};
+}
+return {compare,show,title};
+})();
+</script>
 <section id="forward"><span class="tag">Paper trading · No real money</span><h2>How are the models doing on new days?</h2>
 <p>Paper trading records imaginary trades. A replay uses past prices that helped us choose models. Only the forward test uses days after a model joined. The accounts here are separate from the historical comparison above.</p>
 <label>Results<select id="paper-mode"><option value="forward">Forward test</option><option value="replay">January 2026 replay + ongoing</option></select></label>
 <label>Start date<select id="paper-group"></select></label>
 <label>Cost per purchase or sale<select id="paper-fee"><option>0.75%</option><option>0.80%</option><option>1.00%</option><option>0.10%</option></select></label>
-<p id="paper-status" role="status">Checking the latest scores…</p><div class="tiles" id="paper-cards"></div>
+<label>Keep beside SPY<select id="paper-focus"></select></label><p>Click a name for details. Among paper models, the leader has the highest balance after costs. Smallest drop measures the least loss from a peak. Previous leader uses the last earlier date viewed here on this device with the same settings. SPY is shown separately.</p><p id="paper-status" role="status">Checking the latest scores…</p><div class="tiles" id="paper-cards"></div>
 <details id="rest" hidden><summary>Compare the other models</summary><div class="tiles" id="paper-all"></div></details>
 <details><summary>How to read these accounts</summary><p>Each starts with $10,000 and adds $500 monthly. Balance is the value after costs. Return shows investment growth with the effect of deposits removed. Biggest drop is the fall from an earlier high. Costs are estimated trading charges. The highest balance can differ from the highest return because deposits arrive at different times.</p><p>Names identify research versions. We rank models that started together by balance after costs and keep SPY visible. Rankings update as new scores arrive. Leading the table does not qualify a model for live trading.</p></details></section>
 <script>
@@ -125,23 +178,27 @@ function draw(){
  const past=mode.value==='replay',g=past?replay:group,vals=past?g?.january?.[j]:has;
  menu.disabled=past;id('cards').replaceChildren();id('all').replaceChildren();document.getElementById('rest').hidden=true;
  id('status').textContent=(data.paused?'Updates paused. ':'')+'Data through '+data.through+'. '+(past?'Historical replay. '+(!has?'No forward leader yet. ':''):group.count+' trading days recorded. ')+(vals?'':'No scored trades available.');
- if(!vals)return;
+ id('focus').disabled=!vals;
+ if(!vals){id('focus').replaceChildren();return}
+ const guide=modelGuide.compare(id('focus'),g,vals,past,data.through,fee.value);
  const order=g.labels.map((_,i)=>i).sort((a,b)=>vals[b][0]-vals[a][0]),limit=past?1:3;
  for(const i of [order.length,...order]){
  const [v,r,d,c]=vals[i],node=document.createElement('article'),label=document.createElement('b');
- label.textContent=g.labels[i]||'SPY · comparison';node.append(label);
- if(i===order[0]){node.style.borderColor='#ffcd60';label.textContent+=past?' · Replay leader':' · Forward leader'}
+ label.append(guide.button(i));node.append(label);
+ if(i===order[0]){node.style.borderColor='#ffcd60'}
  const value=document.createElement('strong');value.className='big';value.textContent=usd(v);node.append(value);
  const info=document.createElement('small');info.textContent=r.toFixed(2)+'% return · '+d.toFixed(2)+'% biggest drop · '+usd(c)+' costs';node.append(info);
- id(order.indexOf(i)<limit?'cards':'all').append(node)
+ id(guide.pinned(i)||order.indexOf(i)<limit?'cards':'all').append(node)
  }
- document.getElementById('rest').hidden=order.length<=limit;
+ document.getElementById('rest').hidden=!id("all").childElementCount;
 }
 async function refresh(){try{const r=await fetch('forward.json',{cache:'no-store'});data=await r.json();const prev=menu.value;menu.replaceChildren(...data.winners.groups.map(g=>new Option(g.start,g.start)));if(prev&&[...menu.options].some(o=>o.value===prev))menu.value=prev;draw()}catch{id('status').textContent='Paper scores unavailable. Retrying automatically.'}}
-mode.onchange=()=>{manual=true;if(data)draw()};menu.onchange=fee.onchange=()=>{if(data)draw()};refresh();setInterval(refresh,300000);
+mode.onchange=()=>{manual=true;if(data)draw()};id("focus").onchange=menu.onchange=fee.onchange=()=>{if(data)draw()};refresh();setInterval(refresh,300000);
 })();
 </script>
-<section id="anchorReview" style="margin:22px 0"><h2>Can we catch more of a recovery?</h2>
+<section id="pairReview" style="margin:24px 0"><h2>Did switching between Blends 05 and 07 help?</h2>
+<p>We tried 12 ways to shift between the two models and 10 more that return to growth as markets calm. Cooling 06 finished with the most money in this comparison. Its biggest drop was still above 15%. The growth finalist remained more consistent under stress. No paper model was replaced.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:12px"><article style="border:1px solid #436286;padding:14px;border-radius:14px"><b>SPY</b><p>$607,519 over 20 years<br>55.43% biggest drop<br>$174,459 over 10 years</p><small>Benchmark</small></article><article style="border:1px solid #436286;padding:14px;border-radius:14px"><b>Growth finalist</b><p>$793,545 over 20 years<br>25.42% biggest drop<br>$194,873 over 10 years</p><small>120/120 randomized · 88/88 fixed checks</small></article><article style="border:1px solid #436286;padding:14px;border-radius:14px"><b>Blend 05</b><p>$793,748 over 20 years<br>24.51% biggest drop<br>$194,533 over 10 years</p><small>119/120 randomized · 87/88 fixed checks</small></article><article style="border:1px solid #436286;padding:14px;border-radius:14px"><b>Blend 07</b><p>$791,871 over 20 years<br>21.49% biggest drop<br>$192,566 over 10 years</p><small>115/120 randomized · 83/88 fixed checks</small></article><article style="border:1px solid #ffce60;padding:14px;border-radius:14px"><b>Cooling 06</b><p>$794,666 over 20 years<br>23.15% biggest drop<br>$193,955 over 10 years</p><small>118/120 randomized · 87/88 fixed checks</small></article></div><p>Typical balances from the initial 40 trials with $10,000 plus $500 monthly for 2016–2025 and 2006–2025. Drops cover the full 20 years. Each randomized check requires more money than SPY with and without deposits and a smaller decline across five schedules in all 11 overlapping decades. We varied costs from 0.5% to 1% per trade side and delays from 3 to 10 sessions. Two repeat batches changed the stress conditions. These years were also used in development.</p>
+<details><summary>Why Blend 05 missed a check</summary><p>In 2009–2018, one schedule at 1% per side and a ten-session delay ended about $150 behind SPY per $10,000 without deposits. The model traded 58 times versus once for SPY. With the same delay and no fees it led by about $5,872. Monthly deposits changed the result to a $3,377 lead at full cost. Both funding methods must pass.</p></details><a href="tests.html#pairReview">Compare all 22 new models →</a></section><section id="anchorReview" style="margin:22px 0"><h2>Previous random draws · Can we catch more of a recovery?</h2>
 <p>We tested 26 ways to combine automatic selection with the growth finalist. Blends 05 and 10 passed all 120 randomized trials. Both cut the biggest drop to 24.51% but missed one of 88 wider checks.</p><p>Blend 07 reduced the biggest drop from 25.42% to 21.49% while giving up $1,674 over 20 years. Our 15% goal remains out of reach in these tests.</p>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px"><div style="background:#142746;border:1px solid #395475;border-radius:14px;padding:14px"><b style="color:#a8c9ff">SPY</b><br><strong style="font-size:1.3rem">$607,519</strong> · 20 years<br><span style="color:#65ebcb">55.43% biggest drop</span><br>$174,459 · 10 years<br>Benchmark</div><div style="background:#142746;border:1px solid #395475;border-radius:14px;padding:14px"><b style="color:#a8c9ff">Growth finalist</b><br><strong style="font-size:1.3rem">$793,545</strong> · 20 years<br><span style="color:#65ebcb">25.42% biggest drop</span><br>$194,873 · 10 years<br>All 11 decades · 40/40 initial · 40/40 repeat · 88/88 wider checks · 40/40 third round</div><div style="background:#142746;border:1px solid #395475;border-radius:14px;padding:14px"><b style="color:#a8c9ff">Original selector</b><br><strong style="font-size:1.3rem">$740,455</strong> · 20 years<br><span style="color:#65ebcb">19.03% biggest drop</span><br>$186,605 · 10 years<br>All 11 decades · 6/40 initial · 7/40 repeat · Did not advance · 2/40 third round</div><div style="background:#142746;border:1px solid #395475;border-radius:14px;padding:14px"><b style="color:#a8c9ff">Blend 05</b><br><strong style="font-size:1.3rem">$793,748</strong> · 20 years<br><span style="color:#65ebcb">24.51% biggest drop</span><br>$194,533 · 10 years<br>All 11 decades · 40/40 initial · 40/40 repeat · 87/88 wider checks · 40/40 third round</div><div style="background:#142746;border:1px solid #395475;border-radius:14px;padding:14px"><b style="color:#a8c9ff">Blend 07</b><br><strong style="font-size:1.3rem">$791,871</strong> · 20 years<br><span style="color:#65ebcb">21.49% biggest drop</span><br>$192,566 · 10 years<br>All 11 decades · 40/40 initial · 40/40 repeat · 83/88 wider checks · 37/40 third round</div></div>
 <p>Blend 07 passed all 11 decades in both initial rounds, then passed 37/40 trials in another round and 83 of 88 wider checks. We kept the growth finalist. These are historical results for $10,000 plus $500 monthly. Balances cover 2016–2025 and 2006–2025. Drops cover 20 years.</p><a href="tests.html#anchorReview">See the 2009 breakdown and all 26 blends →</a></section><section id="switchReview" style="margin:22px 0"><h2>Should the strategy choose its own mix?</h2><p>We tried 18 ways to choose a model, pick a mix or adjust weights using earlier results. The highest balance from each group is shown below. None passed every trial. The finalist still leads this comparison.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px"><div style="background:#142746;padding:14px;border-radius:14px"><b style="color:#a8c9ff">SPY</b><br><strong style="font-size:1.3rem">$607,519</strong> · 20 years<br><span style="color:#65ebcb">55.43% biggest drop</span><br>$174,459 · 10 years<br>Benchmark</div><div style="background:#142746;padding:14px;border-radius:14px"><b style="color:#a8c9ff">Finalist</b><br><strong style="font-size:1.3rem">$793,545</strong> · 20 years<br><span style="color:#65ebcb">25.42% biggest drop</span><br>$194,873 · 10 years<br>All 11 decades · 40/40 trials · 40/40 repeat</div><div style="background:#142746;padding:14px;border-radius:14px"><b style="color:#a8c9ff">Model selection 04</b><br><strong style="font-size:1.3rem">$740,455</strong> · 20 years<br><span style="color:#65ebcb">19.03% biggest drop</span><br>$186,605 · 10 years<br>All 11 decades · 6/40 trials · 3/40 repeat</div><div style="background:#142746;padding:14px;border-radius:14px"><b style="color:#a8c9ff">Mix selection 10</b><br><strong style="font-size:1.3rem">$729,976</strong> · 20 years<br><span style="color:#65ebcb">19.03% biggest drop</span><br>$185,231 · 10 years<br>All 11 decades · 5/40 trials · 3/40 repeat</div><div style="background:#142746;padding:14px;border-radius:14px"><b style="color:#a8c9ff">Adaptive weights 18</b><br><strong style="font-size:1.3rem">$579,914</strong> · 20 years<br><span style="color:#65ebcb">22.05% biggest drop</span><br>$166,785 · 10 years<br>All 11 decades · 0/40 trials · 0/40 repeat</div></div><p>Fixed example with $10,000 upfront and $500 monthly. The 20-year results cover 2006–2025 and the 10-year results cover 2016–2025. Biggest drops cover 20 years. The repeat uses different costs and delays on the same historical data.</p><a href="tests.html#switchReview">Compare all 18 automatic approaches →</a></section><section id="mixReview" style="margin:22px 0"><h2>Does switching to a safer model help?</h2>
@@ -157,10 +214,10 @@ mode.onchange=()=>{manual=true;if(data)draw()};menu.onchange=fee.onchange=()=>{i
 <span style="color:#62e6cc">25.42% biggest drop</span><br>$194,873 in 10 years<br>40/40 trials passed all 11 periods · 88/88 wider checks</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
 <b style="color:#a6c9ff">Candidate 01</b><br><strong style="font-size:1.35rem">$309,787</strong> in 20 years<br>
 <span style="color:#62e6cc">14.50% biggest drop</span><br>$119,776 in 10 years<br>0/40 trials passed all 11 periods · No wider check</div></div>
-<p>All four examples start with $10,000 plus $500 each month. These four examples use fixed deposits regardless of calculator settings. We show middle results for 2016–2025 and 2006–2025. The smallest drop came with a lower balance than SPY.</p><a href="tests.html#riskReview">Compare all 39 candidates →</a></section><p><b>15,836,012 simulations on file</b> · This includes repeated tests under different conditions.</p><p><a href="tests.html">Explore all model tests</a></p>
+<p>All four examples start with $10,000 plus $500 each month. These four examples use fixed deposits regardless of calculator settings. We show middle results for 2016–2025 and 2006–2025. The smallest drop came with a lower balance than SPY.</p><a href="tests.html#riskReview">Compare all 39 candidates →</a></section><p><b>15,886,196 simulations on file</b> · This includes repeated tests under different conditions.</p><p><a href="tests.html">Explore all model tests</a></p>
 <footer>Research only · No real trades · Historical results cannot predict future returns.<br>Updated 2026-12-21 · <a href="history.html#sources">Research sources</a></footer></main>
-<script id="research-data" type="application/json">{"generated": "2026-12-21T10:47:37+00:00", "format": "aggregate-v1"}</script>
+<script id="research-data" type="application/json">{"generated": "2026-12-21T10:58:50+00:00", "format": "aggregate-v1"}</script>
 <script>
-document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797850057000);a.href=u.href});
-setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797850057000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
+document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797850730000);a.href=u.href});
+setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797850730000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
 </script></body></html>
