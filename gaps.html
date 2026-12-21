@@ -4,7 +4,7 @@
 h1,h2,h3{line-height:1.2;text-wrap:balance}h1{font-size:clamp(30px,4vw,48px);letter-spacing:-.04em}h2{margin-top:6px;font-size:1.35rem}p{color:#c0d0e8;max-width:80ch}b{color:#f2f7ff}section,article{background:#101e36;border:1px solid #304561;border-radius:18px;padding:clamp(15px,2vw,26px);margin:16px 0;min-width:0}summary{font-weight:700;padding:9px 0}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(275px,100%),1fr));gap:14px}.tiles article{margin:0}select,button{background:#192c49;color:white;font:inherit;padding:9px;border-radius:9px;border:1px solid #596f91;max-width:100%}small{color:#bdcee5}.tag{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:#64eac7}footer{margin:32px auto;color:#bdcee5}.bar{height:8px;background:#233954;border-radius:7px;overflow:hidden}.bar i{display:block;height:100%;background:#69e3c4}label{display:inline-grid;gap:5px;max-width:100%;margin:4px 10px 10px 0}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #ffd578}details{margin:12px 0}strong.big{display:block;font-size:1.55rem;margin:10px 0}nav a{font-size:.92rem}article p:last-child,section p:last-child{margin-bottom:0}
 nav .guest{background:#62e5c8;color:#08162a;text-decoration:none;padding:8px 14px;border-radius:10px;font-weight:750;text-align:center}nav .guest:hover,nav .guest:focus-visible{background:#9cffe7;text-decoration:underline}
 @media(max-width:740px){nav .guest{grid-column:1/-1}nav{display:grid;grid-template-columns:1fr 1fr;gap:8px}nav strong{grid-column:1/-1}body{font-size:15px}nav a{font-size:.85rem}}
-</style></head><body><nav> <strong>Glowing Waddle</strong><a href="index.html">Overview</a><a href="tests.html">Model Tests</a><a href="history.html">Research History</a><a href="gaps.html" aria-current="page">Gaps & Next Steps</a><a class="guest" href="https://glowing-waddle-guest.tmpir-3xetn.workers.dev/" referrerpolicy="no-referrer">Guest sign in <span aria-hidden="true">→</span></a><a class="guest" href="https://glowing-waddle-guest.tmpir-3xetn.workers.dev/#request" referrerpolicy="no-referrer">Request guest access</a></nav><main><span class="tag">Gaps &amp; next steps</span><h1>How much confidence should we have?</h1><section id="recentNotes" style="background:#10213b;color:#eff6ff;border:1px solid #365577;border-radius:16px;padding:20px;margin:18px 0"><h2>How close did we get to a 15% decline?</h2><p>In Batch 1 · Faster rebound after tech weakness, R1-PC05 had the smallest typical 20-year decline among the new variants at 23.91%. It finished at $836,542 and passed all eleven decades in 536 of 536 settings. Its median simulated tech loss was -22.75% versus -14.89% for SPY.</p><p>We still need to test sustained losses and the recovery that follows. A single shock measures the immediate impact on holdings. Trying more combinations also increases the chance of a lucky result. We keep the paper test separate to measure what happens on new days.</p><a href="tests.html#recentLab" style="color:#93ccff">Compare these results with SPY →</a></section><style>
+</style></head><body><nav> <strong>Glowing Waddle</strong><a href="index.html">Overview</a><a href="tests.html">Model Tests</a><a href="history.html">Research History</a><a href="gaps.html" aria-current="page">Gaps & Next Steps</a><a class="guest" href="https://glowing-waddle-guest.tmpir-3xetn.workers.dev/" referrerpolicy="no-referrer">Guest sign in <span aria-hidden="true">→</span></a><a class="guest" href="https://glowing-waddle-guest.tmpir-3xetn.workers.dev/#request" referrerpolicy="no-referrer">Request guest access</a></nav><main><span class="tag">Gaps &amp; next steps</span><h1>How much confidence should we have?</h1><section id="recentNotes" style="background:#10213b;color:#eff6ff;border:1px solid #365577;border-radius:16px;padding:20px;margin:18px 0"><h2>How close did we get to a 15% decline?</h2><p>In Batch 2 · Review frequency and weights, R2-PC2 had the smallest typical 20-year decline among the new variants at 23.14%. It finished at $788,435 and passed all eleven decades in 468 of 536 settings. Its median simulated tech loss was -21.94% versus -14.89% for SPY.</p><p>We still need to test sustained losses and the recovery that follows. A single shock measures the immediate impact on holdings. Trying more combinations also increases the chance of a lucky result. We keep the paper test separate to measure what happens on new days.</p><a href="tests.html#recentLab" style="color:#93ccff">Compare these results with SPY →</a></section><style>
 .paperClock{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:10px;margin:14px 0}
 .paperClock>div{padding:12px 15px;border-radius:12px;background:#172c49;border:1px solid #345579;color:#d1e0f4;font-size:.9rem;line-height:1.55}
 .paperClock b{color:#67e5ce;display:block}
@@ -21,8 +21,12 @@ window.paperClock=(node,g,date,next)=>{
 </script>
 <style>
 #promotedPaper{margin:1.4rem 0;padding:clamp(14px,2vw,24px);background:#101d33;border:1px solid #324967;border-radius:18px;color:#edf5ff}
-#promotedPaper [hidden]{display:none}
-#promotedPaper select{max-width:100%;padding:7px;margin:4px;background:#182d4b;color:inherit;border:1px solid #48638a;border-radius:8px}
+#promotedPaper [hidden],#forwardWrap[hidden]{display:none!important}
+#promotedPaper #forward{margin:0!important;padding:0;border:0;background:transparent}
+#promotedPaper #forward>h2,#promotedPaper #forward>.tag,#promotedPaper #forward>h2+p{display:none}
+#promotedPaper #familyNote{border-left:3px solid #65e4c8;padding-left:12px;color:#d3e2fa}
+#promotedPaper #paperFamily{font-weight:700;color:#82efdd}
+#promotedPaper select{box-sizing:border-box;max-width:100%;padding:7px;margin:4px 0;background:#182d4b;color:inherit;border:1px solid #48638a;border-radius:8px}
 #promotedPaper p,#promotedPaper details{font-size:.93rem;color:#bfd0e7}
 #promoGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:9px;margin:14px 0}
 #promoGrid div{padding:12px;border-radius:12px;border:1px solid #365573}
@@ -34,7 +38,11 @@ window.paperClock=(node,g,date,next)=>{
 </style>
 <section id="promotedPaper" hidden>
 <span class="tag">Paper trading · No real money</span>
-<h2>New models vs SPY</h2>
+<h2>Paper trading vs SPY</h2>
+<p>Each model starts with $10,000 and receives $500 a month. Compare it with SPY in the same group so the start date and trading assumptions match.</p>
+<label id="groupSwitch" hidden>Model group <select id="paperFamily"><option value="new">New models · daily opening prices</option><option value="original">Original models · minute prices</option></select></label>
+<p id="familyNote"></p>
+<div id="newAccounts">
 
 <label>Group start <select id="promoDate"></select></label>
 <label>Results <select id="promoMode"><option value="paper">Forward test</option><option value="replay">January 2026 replay</option></select></label>
@@ -43,11 +51,34 @@ window.paperClock=(node,g,date,next)=>{
 <details><summary>How models join and when trades count</summary>
 <p>We add models that pass our historical stress checks and improve growth, reduce losses or lower trading costs. Each group starts fresh alongside SPY with $10,000 and adds $500 monthly. Past results help select models, so the January replay is separate from the forward score.</p>
 <p>Each signal waits five trading sessions. New groups use daily opening prices and simulated costs of 0.75% per side. The original group uses minute bars. Daily and total returns exclude deposits. The biggest drop measures the fall from a previous peak.</p>
-<p id="promoCoverage"></p></details></section>
+<p id="promoCoverage"></p></details></div></section>
 <script>
 (()=>{
 const el=k=>document.getElementById(k),dates=el('promoDate'),mode=el('promoMode'),grid=el('promoGrid');
 let feed;
+function connect(){
+ const host=el('promotedPaper'),original=el('forward'),family=el('paperFamily');
+ if(original&&!host.contains(original)){
+   host.append(original);
+   if(el('forwardWrap'))el('forwardWrap').hidden=true;
+   el('groupSwitch').hidden=false;
+   const originalMode=el('paper-mode')||el('winnerMode');
+   if(originalMode){
+     originalMode.selectedIndex=el('paper-mode')?0:1;
+     originalMode.dispatchEvent(new Event('change'));
+   }
+   family.value=location.hash==='#forward'?'original':'new';
+ }
+ function change(){
+   const first=family.value==='original';
+   el('newAccounts').hidden=first;
+   if(original)original.hidden=!first;
+   el('familyNote').textContent=first?'Original group · We kept these rules fixed to measure performance over time. Forward trades use one-minute prices and volume limits.':'New group · Recent research winners join on their own start dates. Forward trades use daily opening prices. The original group keeps running unchanged.';
+ }
+ family.onchange=change;
+ change();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{if(feed)connect()});
 function show(){
  const f=feed.promotions,g=f.groups.find(x=>x.start===dates.value),past=mode.value==='replay',n=feed.sessions??feed.count;
  window.paperClock(el('promoTiming'),g,f.through,f.next);
@@ -88,7 +119,7 @@ async function refresh(){
  const old=dates.value,latest=dates.selectedIndex<=0;
  feed=data;dates.replaceChildren(...groups.slice().sort((a,b)=>b.start.localeCompare(a.start)).map(g=>new Option(g.start,g.start)));
  if(!latest&&groups.some(g=>g.start===old))dates.value=old;
- show();el('promotedPaper').hidden=false;
+ show();if(document.readyState!=='loading')connect();el('promotedPaper').hidden=false;
 }
 el('promoPick').onchange=dates.onchange=mode.onchange=show;
 const load=()=>refresh().catch(()=>console.warn('Paper update unavailable'));
@@ -110,8 +141,8 @@ load();setInterval(load,300000)
 <script>for(let row=0;row<2;row++)for(let i=0;i<11;i++){const bar=document.createElement('span');bar.style.cssText='height:22px;border-radius:4px;background:'+(i>=row&&i<10+row?(row?'#67e7ce':'#98baff'):'#233956');bar.title=String(2006+i);document.getElementById('overlap').append(bar)}</script>
 
 <footer>Research only · No real trades · Historical results cannot predict future returns.<br>Updated 2026-12-21 · <a href="history.html#sources">Research sources</a></footer></main>
-<script id="snapshot" type="application/json">{"generated": "2026-12-21T23:30:10+00:00", "format": "aggregate-v1"}</script>
+<script id="snapshot" type="application/json">{"generated": "2026-12-21T23:36:18+00:00", "format": "aggregate-v1"}</script>
 <script>
-document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797895810000);a.href=u.href});
-setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797895810000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
+document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797896178000);a.href=u.href});
+setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797896178000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
 </script></body></html>
