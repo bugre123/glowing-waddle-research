@@ -6,6 +6,7 @@ nav .guest{background:#62e5c8;color:#08162a;text-decoration:none;padding:8px 14p
 @media(max-width:740px){nav .guest{grid-column:1/-1}nav{display:grid;grid-template-columns:1fr 1fr;gap:8px}nav strong{grid-column:1/-1}body{font-size:15px}nav a{font-size:.85rem}}
 </style></head><body><nav> <strong>Glowing Waddle</strong><a href="index.html">Overview</a><a href="tests.html">Model Tests</a><a href="history.html">Research History</a><a href="gaps.html" aria-current="page">Gaps & Next Steps</a><a class="guest" href="https://glowing-waddle-guest.tmpir-3xetn.workers.dev/" referrerpolicy="no-referrer">Guest sign in <span aria-hidden="true">→</span></a><a class="guest" href="https://glowing-waddle-guest.tmpir-3xetn.workers.dev/#request" referrerpolicy="no-referrer">Request guest access</a></nav><main><span class="tag">Gaps &amp; next steps</span><h1>How much confidence should we have?</h1>
 <p>Our historical results show how these rules behaved on the available data. The strongest remaining test is performance on new days after the rules have been fixed.</p>
+<section><h2>What is missing from the earnings test?</h2><p>Quarterly filings start partway through 2009 and later coverage remains incomplete. When reports were missing, the filtered accounts kept more of the original portfolio. That changes how much risk they took during the financial crisis.</p><a href="tests.html#qualityStudy">See the earnings comparison →</a></section>
 <section><h2>One market history, many starting dates</h2><p>These two ten-year tests share nine years. Both include the same financial crisis.</p>
 <div style="display:grid;grid-template-columns:repeat(11,1fr);gap:3px" id="overlap"></div>
 <p><b>2006–2015</b> in blue and <b>2007–2016</b> in green. Changing the start date helps identify fragile results. Counting 11 overlapping windows as 11 independent experiments would overstate confidence.</p></section>
@@ -18,8 +19,8 @@ nav .guest{background:#62e5c8;color:#08162a;text-decoration:none;padding:8px 14p
 <script>for(let row=0;row<2;row++)for(let i=0;i<11;i++){const bar=document.createElement('span');bar.style.cssText='height:22px;border-radius:4px;background:'+(i>=row&&i<10+row?(row?'#67e7ce':'#98baff'):'#233956');bar.title=String(2006+i);document.getElementById('overlap').append(bar)}</script>
 
 <footer>Research only · No real trades · Historical results cannot predict future returns.<br>Updated 2026-12-21 · <a href="history.html#sources">Research sources</a></footer></main>
-<script id="snapshot" type="application/json">{"generated": "2026-12-21T11:29:10+00:00", "format": "aggregate-v1"}</script>
+<script id="snapshot" type="application/json">{"generated": "2026-12-21T11:36:00+00:00", "format": "aggregate-v1"}</script>
 <script>
-document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797852550000);a.href=u.href});
-setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797852550000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
+document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797852960000);a.href=u.href});
+setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797852960000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
 </script></body></html>

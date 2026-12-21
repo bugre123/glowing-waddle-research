@@ -49,7 +49,11 @@ function compare(menu,g,values,past,date,fee){
     s?money(s[0])+' after costs. '+(n==='SPY'?'':money(Math.abs(s[0]-spy[0]))+(s[0]>=spy[0]?' ahead of':' behind')+' SPY. ')+s[1].toFixed(2)+'% return excluding deposits. Biggest fall from a peak was '+s[2].toFixed(2)+'% versus '+spy[2].toFixed(2)+'% for SPY. Estimated costs were '+money(s[3])+'.':'Waiting for scored trades.');
   };
   wrap.append(b);
-  const tags=document.createElement('div');tags.style.cssText='color:#ffda82;font-size:.85rem';tags.textContent=[i===pick?'Selected model':'',badges(i)].filter(Boolean).join(' · ');wrap.append(tags);
+  const tags=document.createElement('div');tags.className='studyTags';
+  for(const t of [i===pick?'Selected model':'',...badges(i).split(' · ')].filter(Boolean)){
+   const pill=document.createElement('span');pill.className=t.startsWith('★')?'topAmount':t==='Smallest drop'?'lowLoss':'';
+   pill.textContent=t;tags.append(pill);
+  }wrap.append(tags);
   return wrap;
  }
  return {pick,button,pinned:i=>i===pick||previous.includes(i)||(values&&i<labels.length&&(values[i][2]===min||values[i][0]===max))};
@@ -57,6 +61,86 @@ function compare(menu,g,values,past,date,fee){
 return {compare,show,title};
 })();
 </script>
+<style>
+:is(#qualityStudy,#stockHold,#tradeRate,#pairReview,#anchorReview,#mixReview,#riskReview,#switchReview,#review){
+ background:#101e36;color:#eef5ff;border:1px solid #304561;border-radius:18px;padding:clamp(15px,2vw,26px);margin:20px 0!important;min-width:0;overflow-wrap:anywhere;line-height:1.55}
+:is(#qualityStudy,#stockHold,#tradeRate,#pairReview,#anchorReview,#mixReview,#riskReview,#switchReview,#review) :is(h2,b,strong){color:#f1f6ff}
+:is(#qualityStudy,#stockHold,#tradeRate,#pairReview,#anchorReview,#mixReview,#riskReview,#switchReview,#review) p{margin:10px 0 16px;color:#c1d1e8;max-width:82ch}
+:is(#qualityStudy,#stockHold,#tradeRate,#pairReview,#anchorReview,#mixReview,#riskReview,#switchReview,#review) :is(summary,a){color:#a7d5ff;font-weight:650;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+:is(#qualityStudy,#stockHold,#tradeRate,#review) select{background:#192c49;border:1px solid #597394;border-radius:10px;color:white;font:inherit;padding:9px;max-width:100%;min-width:0}
+.studyGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,186px),1fr));gap:12px;margin:16px 0;align-items:stretch}
+.studyGrid article.studyItem{display:grid;grid-template-rows:subgrid;grid-row:span 8;gap:6px;margin:0;padding:14px;background:#142844;color:#d1def1;border:1px solid #405879;border-radius:14px;font-size:14px;min-width:0;overflow-wrap:anywhere}
+.studyGrid article.spy,.studyRow.spy{border-color:#8db9ff;background:#172e51}
+.studyGrid article.leader,.studyRow.leader,#compare article.leader{border-color:#ffcf71;box-shadow:inset 0 3px #ffcf71}
+.studyGrid .studyItem>b{font-size:15px;line-height:1.4}
+.studyGrid .studyItem>strong{font-size:1.35rem;font-variant-numeric:tabular-nums}
+.studyGrid .studyItem small{font-size:13px;color:#bdcde6}
+.studyTags{display:flex;align-items:start;flex-wrap:wrap;gap:5px;margin:4px 0}
+.studyTags span,.topAmount,.lowLoss{display:inline-block;background:#243e65;color:#badaff;padding:4px 8px;border-radius:8px;font-size:12px;font-weight:750;line-height:1.4}
+.studyTags .topAmount,.topAmount{background:#49391e;color:#ffda81}
+.studyTags .lowLoss,.lowLoss{background:#10423f;color:#80f4d5}
+.studyTrack{height:9px;border-radius:8px;background:#29405f;overflow:hidden;margin:5px 0}
+.studyTrack i{display:block;height:100%;background:#60e4c5}
+.spy .studyTrack i{background:#98bfff}
+.studyRow{margin:12px 0;padding:14px;border:1px solid #405879;border-radius:14px;background:#142844;color:#d1def1}
+.studyHead{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}
+#qualityStudy .studyPick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:12px}
+#qualityStudy .studyPick select{display:block;width:100%;margin-top:6px}
+#qualityStudy .studyPick label{min-width:0}
+#qualityStudy .studyPick label:last-child{grid-column:1/-1}
+#qualityStudy .studyFact{padding:12px 15px;background:#172e51;border-left:4px solid #91bcff;border-radius:9px}
+#plainHome .readerLine .topAmount{color:#ffda81}
+#rateRows>div.studyRow,#stockChart>div.studyRow{margin:12px 0;padding:14px;border:1px solid #405879;background:#142844;border-radius:14px}
+#rateRows>div.spy,#stockChart>div.spy{background:#172e51;border-color:#8db9ff}
+#rateRows>div.leader,#stockChart>div.leader{border-color:#ffcf71}
+#forward article.winner,#paper-cards article:has(.topAmount){box-shadow:inset 0 3px #ffcf71}
+#paper-cards article:first-child{border-color:#8db9ff}
+#qualityStudy .studyPick label{margin:0}
+@supports not (grid-template-rows:subgrid){.studyGrid article.studyItem{display:flex;flex-direction:column;grid-row:auto}}
+</style>
+<section id="qualityStudy">
+<h2>Should strong stocks also have strong earnings?</h2>
+<p>We added stocks that had outperformed SPY and tested four ways to screen their earnings. R84 · Cooling 06 alone kept more money over both periods than every stock mix we tested.</p>
+<p class="studyFact"><b>Closest earnings-filtered model · Q04</b><br>Starting with 2% in stocks with recent earnings and sales growth, Q04 finished with $808,828 after 20 years. R84 finished with $819,877 and SPY with $607,515. Q04 passed all 11 overlapping decades in 78 of 80 trials. R84 passed all 80.</p>
+<p>Our quarterly filing coverage starts partway through 2009. Filtered accounts followed R84 when no stocks qualified, including throughout 2006–2008. Their 20-year drops reflect that protection.</p>
+<!-- full -->
+<div class="studyPick">
+<label>Investment period<select id="qualityYears"><option value="20">2006–2025</option><option value="10">2016–2025</option></select></label>
+<label>Starting stock allocation<select id="qualityWeight"><option value="2">2%</option><option value="5">5%</option><option value="10">10%</option><option value="20">20%</option></select></label>
+<label>Earnings screen<select id="qualityFilter"></select></label>
+</div>
+<div class="studyTags" id="qualityTags"></div><p>Each account starts with $10,000 and receives $500 monthly. Bars show median ending balances. Gold marks the highest balance shown. Mint marks the smallest drop, including ties at the precision shown.</p>
+<div id="qualityRows" aria-live="polite"></div>
+<p id="qualityNote" class="studyFact"></p>
+<details><summary>How did we separate earnings quality from data availability?</summary>
+<p>Stocks had to outperform SPY before entry. The strength-only comparison uses the same starting allocation without requiring financial reports. We also compared two versions that both required recent reports. At a 5% allocation, buying only when profits and sales grew helped in 80 of 80 matched ten-year trials and 28 of 80 twenty-year trials.</p>
+<p>Only quarterly reports available at least two trading sessions after filing were used. We compared figures from the same filing with the prior-year quarter. The filter applies when buying. Crash exits and recovery reviews remain active. Empty positions follow R84. Holdings may drift from the initial weight.</p>
+<p>Each of 80 cost and delay trials used five trading schedules. Costs ranged from 0.50% to 1% per side with delays of 3–10 trading days. A pass requires higher balances than SPY both with and without deposits and a smaller drop on every schedule. Rolling passes require that result across all 11 overlapping decades. Historical years were reused. Incomplete filings, ticker changes, missing prices and modeled fills limit the conclusions.</p></details>
+<script>
+(()=>{
+const data=[{"id": "SPY", "title": "Buy and hold", "weight": -1, "years": 10, "balance": 174509, "dd": 33.7, "sales": 0, "passed": 0, "rolling": 0, "beat": 0, "better": 0, "paired": -21604}, {"id": "SPY", "title": "Buy and hold", "weight": -1, "years": 20, "balance": 607515, "dd": 55.43, "sales": 0, "passed": 0, "rolling": 0, "beat": 0, "better": 0, "paired": -212575}, {"id": "R84", "title": "Cooling 06", "weight": 0, "years": 10, "balance": 196723, "dd": 21.12, "sales": 0, "passed": 80, "rolling": 80, "beat": 0, "better": 0, "paired": 0}, {"id": "R84", "title": "Cooling 06", "weight": 0, "years": 20, "balance": 819877, "dd": 22.93, "sales": 0, "passed": 80, "rolling": 80, "beat": 0, "better": 0, "paired": 0}, {"id": "Q04", "title": "Recent growth report", "weight": 2, "years": 10, "balance": 194609, "dd": 21.33, "sales": 433, "passed": 80, "rolling": 78, "beat": 0, "better": 33, "paired": -28}, {"id": "Q04", "title": "Recent growth report", "weight": 2, "years": 20, "balance": 808828, "dd": 22.93, "sales": 700, "passed": 80, "rolling": 78, "beat": 0, "better": 0, "paired": -2973}, {"id": "Q03", "title": "Earnings and sales growth", "weight": 2, "years": 10, "balance": 194561, "dd": 21.28, "sales": 542, "passed": 80, "rolling": 78, "beat": 0, "better": 0, "paired": -207}, {"id": "Q03", "title": "Earnings and sales growth", "weight": 2, "years": 20, "balance": 808176, "dd": 22.93, "sales": 834, "passed": 80, "rolling": 78, "beat": 0, "better": 0, "paired": -3534}, {"id": "Q05", "title": "Sustained strength and growth", "weight": 2, "years": 10, "balance": 194583, "dd": 21.27, "sales": 539, "passed": 80, "rolling": 78, "beat": 0, "better": 0, "paired": -190}, {"id": "Q05", "title": "Sustained strength and growth", "weight": 2, "years": 20, "balance": 808224, "dd": 22.93, "sales": 820, "passed": 80, "rolling": 78, "beat": 0, "better": 0, "paired": -3675}, {"id": "Q02", "title": "Positive earnings", "weight": 2, "years": 10, "balance": 194442, "dd": 21.25, "sales": 538, "passed": 80, "rolling": 78, "beat": 0, "better": 0, "paired": -300}, {"id": "Q02", "title": "Positive earnings", "weight": 2, "years": 20, "balance": 808389, "dd": 22.93, "sales": 846, "passed": 80, "rolling": 78, "beat": 0, "better": 0, "paired": -3237}, {"id": "Q01", "title": "Strength alone", "weight": 2, "years": 10, "balance": 194775, "dd": 21.24, "sales": 533, "passed": 80, "rolling": 75, "beat": 0, "better": 0, "paired": 0}, {"id": "Q01", "title": "Strength alone", "weight": 2, "years": 20, "balance": 811132, "dd": 23.46, "sales": 1086, "passed": 80, "rolling": 75, "beat": 0, "better": 0, "paired": 0}, {"id": "Q09", "title": "Recent growth report", "weight": 5, "years": 10, "balance": 191537, "dd": 21.7, "sales": 433, "passed": 80, "rolling": 70, "beat": 0, "better": 36, "paired": -37}, {"id": "Q09", "title": "Recent growth report", "weight": 5, "years": 20, "balance": 792187, "dd": 22.93, "sales": 700, "passed": 80, "rolling": 70, "beat": 0, "better": 0, "paired": -7365}, {"id": "Q08", "title": "Earnings and sales growth", "weight": 5, "years": 10, "balance": 191290, "dd": 21.56, "sales": 542, "passed": 80, "rolling": 67, "beat": 0, "better": 0, "paired": -502}, {"id": "Q08", "title": "Earnings and sales growth", "weight": 5, "years": 20, "balance": 790548, "dd": 22.93, "sales": 834, "passed": 80, "rolling": 67, "beat": 0, "better": 0, "paired": -8725}, {"id": "Q10", "title": "Sustained strength and growth", "weight": 5, "years": 10, "balance": 191314, "dd": 21.54, "sales": 539, "passed": 80, "rolling": 66, "beat": 0, "better": 0, "paired": -474}, {"id": "Q10", "title": "Sustained strength and growth", "weight": 5, "years": 20, "balance": 790668, "dd": 22.93, "sales": 820, "passed": 80, "rolling": 66, "beat": 0, "better": 0, "paired": -8930}, {"id": "Q07", "title": "Positive earnings", "weight": 5, "years": 10, "balance": 190999, "dd": 21.5, "sales": 538, "passed": 80, "rolling": 65, "beat": 0, "better": 0, "paired": -742}, {"id": "Q07", "title": "Positive earnings", "weight": 5, "years": 20, "balance": 791069, "dd": 22.93, "sales": 846, "passed": 80, "rolling": 65, "beat": 0, "better": 0, "paired": -7999}, {"id": "S01", "title": "Strength alone", "weight": 5, "years": 10, "balance": 191796, "dd": 21.43, "sales": 533, "passed": 80, "rolling": 59, "beat": 0, "better": 0, "paired": 0}, {"id": "S01", "title": "Strength alone", "weight": 5, "years": 20, "balance": 797876, "dd": 24.28, "sales": 1086, "passed": 80, "rolling": 59, "beat": 0, "better": 0, "paired": 0}, {"id": "Q14", "title": "Recent growth report", "weight": 10, "years": 10, "balance": 186258, "dd": 22.29, "sales": 433, "passed": 75, "rolling": 47, "beat": 0, "better": 39, "paired": -26}, {"id": "Q14", "title": "Recent growth report", "weight": 10, "years": 20, "balance": 762924, "dd": 22.93, "sales": 700, "passed": 80, "rolling": 47, "beat": 0, "better": 0, "paired": -14510}, {"id": "Q13", "title": "Earnings and sales growth", "weight": 10, "years": 10, "balance": 185778, "dd": 22.01, "sales": 542, "passed": 75, "rolling": 43, "beat": 0, "better": 0, "paired": -1003}, {"id": "Q13", "title": "Earnings and sales growth", "weight": 10, "years": 20, "balance": 760957, "dd": 22.93, "sales": 834, "passed": 80, "rolling": 43, "beat": 0, "better": 0, "paired": -17233}, {"id": "Q15", "title": "Sustained strength and growth", "weight": 10, "years": 10, "balance": 185892, "dd": 21.95, "sales": 539, "passed": 75, "rolling": 43, "beat": 0, "better": 0, "paired": -942}, {"id": "Q15", "title": "Sustained strength and growth", "weight": 10, "years": 20, "balance": 760810, "dd": 22.93, "sales": 820, "passed": 80, "rolling": 43, "beat": 0, "better": 0, "paired": -17802}, {"id": "Q12", "title": "Positive earnings", "weight": 10, "years": 10, "balance": 185317, "dd": 21.92, "sales": 538, "passed": 75, "rolling": 38, "beat": 0, "better": 0, "paired": -1475}, {"id": "Q12", "title": "Positive earnings", "weight": 10, "years": 20, "balance": 761959, "dd": 22.93, "sales": 846, "passed": 80, "rolling": 38, "beat": 0, "better": 0, "paired": -15763}, {"id": "S07", "title": "Strength alone", "weight": 10, "years": 10, "balance": 186866, "dd": 21.78, "sales": 533, "passed": 78, "rolling": 28, "beat": 0, "better": 0, "paired": 0}, {"id": "S07", "title": "Strength alone", "weight": 10, "years": 20, "balance": 775323, "dd": 25.69, "sales": 1086, "passed": 80, "rolling": 28, "beat": 0, "better": 0, "paired": 0}, {"id": "Q19", "title": "Recent growth report", "weight": 20, "years": 10, "balance": 176339, "dd": 23.7, "sales": 433, "passed": 35, "rolling": 6, "beat": 0, "better": 42, "paired": 104}, {"id": "Q19", "title": "Recent growth report", "weight": 20, "years": 20, "balance": 703371, "dd": 23.11, "sales": 700, "passed": 80, "rolling": 6, "beat": 0, "better": 0, "paired": -28339}, {"id": "Q18", "title": "Earnings and sales growth", "weight": 20, "years": 10, "balance": 174465, "dd": 23.16, "sales": 542, "passed": 28, "rolling": 4, "beat": 0, "better": 0, "paired": -2050}, {"id": "Q18", "title": "Earnings and sales growth", "weight": 20, "years": 20, "balance": 699282, "dd": 22.98, "sales": 834, "passed": 80, "rolling": 4, "beat": 0, "better": 0, "paired": -34060}, {"id": "Q20", "title": "Sustained strength and growth", "weight": 20, "years": 10, "balance": 174684, "dd": 22.97, "sales": 539, "passed": 28, "rolling": 4, "beat": 0, "better": 0, "paired": -1944}, {"id": "Q20", "title": "Sustained strength and growth", "weight": 20, "years": 20, "balance": 699027, "dd": 22.96, "sales": 820, "passed": 80, "rolling": 4, "beat": 0, "better": 0, "paired": -34687}, {"id": "Q17", "title": "Positive earnings", "weight": 20, "years": 10, "balance": 173670, "dd": 22.92, "sales": 538, "passed": 28, "rolling": 3, "beat": 0, "better": 0, "paired": -2888}, {"id": "Q17", "title": "Positive earnings", "weight": 20, "years": 20, "balance": 701753, "dd": 22.96, "sales": 846, "passed": 80, "rolling": 3, "beat": 0, "better": 0, "paired": -31328}, {"id": "S13", "title": "Strength alone", "weight": 20, "years": 10, "balance": 176596, "dd": 22.59, "sales": 533, "passed": 31, "rolling": 0, "beat": 0, "better": 0, "paired": 0}, {"id": "S13", "title": "Strength alone", "weight": 20, "years": 20, "balance": 729658, "dd": 28.54, "sales": 1086, "passed": 80, "rolling": 0, "beat": 0, "better": 0, "paired": 0}],get=id=>document.getElementById(id),years=get('qualityYears'),weight=get('qualityWeight'),filter=get('qualityFilter'),money=x=>'$'+x.toLocaleString('en-US');
+function draw(){
+ const sample=data.filter(r=>r.years===+years.value),find=id=>sample.find(r=>r.id===id),spy=find('SPY'),base=find('R84');
+ const options=sample.filter(r=>r.weight===+weight.value).sort((a,b)=>a.id.localeCompare(b.id)),control=options.shift(),prev=filter.value;
+ const top=Math.max(...options.map(r=>r.balance)),low=Math.min(...options.map(r=>r.dd));
+ filter.replaceChildren(...options.map(r=>new Option(r.id+' · '+r.title+(r.balance===top?' ★ Best filtered balance':'')+(r.dd===low?' · Smallest filtered drop':''),r.title)));
+ filter.value=prev||options.find(r=>r.balance===top).title;
+ const pick=options.find(r=>r.title===filter.value),shown=[spy,base,control,pick],high=Math.max(...shown.map(r=>r.balance)),safe=Math.min(...shown.map(r=>r.dd));
+ get('qualityTags').innerHTML='<span>'+pick.id+' · '+pick.title+'</span>'+(pick.balance===top?'<span class="topAmount">★ Best filtered balance at this weight</span>':'')+(pick.dd===low?'<span class="lowLoss">Smallest filtered drop</span>':'');
+ get('qualityStudy').dataset.spy=years.value+' years · '+money(spy.balance)+' ending · '+spy.dd.toFixed(2)+'% biggest drop';
+ if(typeof refreshBenchmark==='function')refreshBenchmark();
+ get('qualityRows').replaceChildren(...shown.map(r=>{
+ const box=document.createElement('div'),winner=r.balance===high;
+ box.className='studyRow'+(winner?' leader':'')+(r===spy?' spy':'');
+ box.innerHTML='<div class="studyHead"><b>'+r.id+' · '+r.title+'</b><strong>'+money(r.balance)+'</strong></div><div class="studyTrack"><i style="width:'+100*r.balance/high+'%"></i></div>'+r.dd.toFixed(2)+'% biggest drop'+(r===spy?'':' · '+r.passed+'/80 period passes · '+r.rolling+'/80 rolling passes')+(r.weight>0?' · '+r.sales+' typical stock sales':'')+'<div class="studyTags">'+(winner?'<span class="topAmount">★ Highest balance</span>':'')+(r.dd===safe?'<span class="lowLoss">Smallest drop</span>':'')+(r===pick?'<span>Selected</span>':'')+'</div>';
+ return box;
+ }));
+ get('qualityNote').textContent=pick.id+' finished '+money(Math.abs(pick.balance-base.balance))+(pick.balance>=base.balance?' above ':' below ')+'R84 by median balance. It beat R84 in '+pick.beat+' of 80 matched trials and the strength-only version in '+pick.better+' of 80.';
+}
+years.onchange=weight.onchange=filter.onchange=draw;draw()
+})();
+</script>
+</section>
 <section id="stockHold" style="margin:22px 0">
 <h2>Did holding winning stocks longer help?</h2>
 <p>We kept the original R84 · Cooling 06 portfolio as a comparison and moved a small starting share into individual stocks in separate simulations. <b>R84 alone finished ahead of all 18 stock versions</b> over both 10 and 20 years, measured by median ending balance.</p>
@@ -99,8 +183,8 @@ function draw(){
  if(typeof refreshBenchmark==='function')refreshBenchmark();
  get('stockChart').replaceChildren(...shown.map(r=>{
  const box=document.createElement('div');
- if(r.balance===max)box.style.borderColor='#ffcf73';
- box.innerHTML='<div class="stockHead"><b>'+label(r)+'</b><strong>'+money(r.balance)+'</strong></div>'+(r.balance===max?'<div class="gold">★ Highest balance</div>':'')+'<div class="stockRail"><i style="width:'+100*r.balance/max+'%;background:'+(r===spy?'#96bcff':r===core?'#64e6cb':r===base?'#cab5ff':'#ff9e93')+'"></i></div>'+r.dd.toFixed(2)+'% biggest drop'+(r===spy?'':' · '+r.passes+'/80 period passes · '+r.rolling+'/80 rolling passes')+(r.share>0?'<br>'+r.sales.toLocaleString('en-US')+' typical sales · '+r.hold+' days per completed hold':'');
+ box.className='studyRow'+(r===spy?' spy':'')+(r.balance===max?' leader':'');
+ box.innerHTML='<div class="stockHead"><b>'+label(r)+'</b><strong>'+money(r.balance)+'</strong></div>'+(r.balance===max?'<div class="topAmount">★ Highest balance</div>':'')+'<div class="stockRail"><i style="width:'+100*r.balance/max+'%;background:'+(r===spy?'#96bcff':r===core?'#64e6cb':r===base?'#cab5ff':'#ff9e93')+'"></i></div>'+r.dd.toFixed(2)+'% biggest drop'+(r.dd===Math.min(...shown.map(x=>x.dd))?' <span class="lowLoss">Smallest drop</span>':'')+(r===spy?'':' · '+r.passes+'/80 period passes · '+r.rolling+'/80 rolling passes')+(r.share>0?'<br>'+r.sales.toLocaleString('en-US')+' typical sales · '+r.hold+' days per completed hold':'');
  return box;
  }));
  get('stockDifference').textContent=selected.wait?selected.id+' beat '+base.id+' in '+(selected.first+selected.repeat)+' of 80 matched trials ('+selected.first+' then '+selected.repeat+' out of 40). Its median balance was '+money(Math.abs(selected.balance-base.balance))+(selected.balance>=base.balance?' higher.':' lower.'):'Select an extended hold to compare it with this stock portfolio.';
@@ -150,8 +234,8 @@ function draw(){
  el('rateRows').replaceChildren(...[spy,...all].map(r=>{
  const [name,rule,n,,value,drop,trades,wins]=r,box=document.createElement('div'),color=r===spy?'#99bfff':'#63e3c4';
  const label=r===spy?'SPY':rule==='control'?'Monthly baseline · 21 days':n+(n===1?' day':' days')+(rule==='routine'?' between reviews':' minimum wait');
- if(value===max)box.style.borderColor='#ffcb65';
- box.innerHTML='<header><b>'+label+(value===max?' ★ Highest balance':'')+'</b><strong>$'+value.toLocaleString('en-US')+'</strong></header><div class="track"><i style="background:'+color+';width:'+100*value/max+'%"></i></div>'+drop.toFixed(2)+'% biggest drop'+(drop===low?' · Smallest model drop':'')+(r===spy?'':' · '+trades+' rebalances · '+wins+'/40 consistency checks');
+ box.className='studyRow'+(r===spy?' spy':'')+(value===max?' leader':'');
+ box.innerHTML='<header><b>'+label+(value===max?' <span class="topAmount">★ Highest balance</span>':'')+'</b><strong>$'+value.toLocaleString('en-US')+'</strong></header><div class="track"><i style="background:'+color+';width:'+100*value/max+'%"></i></div>'+drop.toFixed(2)+'% biggest drop'+(drop===low?' <span class="lowLoss">Smallest model drop</span>':'')+(r===spy?'':' · '+trades+' rebalances · '+wins+'/40 consistency checks');
  return box;
  }));
 }
@@ -160,102 +244,612 @@ menu.onchange=mode.onchange=years.onchange=draw;draw()
 </script>
 </section>
 <section id="pairReview" style="margin:24px 0"><h2>Did switching between Blends 05 and 07 help?</h2>
-<p>We tried 12 ways to shift between the two models and 10 more that return to growth as markets calm. Cooling 06 finished with the most money in this comparison. Its biggest drop was still above 15%. The growth finalist remained more consistent under stress. No paper model was replaced.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,188px),1fr));gap:12px"><article style="border:1px solid #436286;padding:12px;border-radius:14px;margin:0"><b style="display:block;min-height:5em">SPY</b><p>$607,519 over 20 years<br>55.43% biggest drop<br>$174,459 over 10 years</p><small>Benchmark</small></article><article style="border:1px solid #436286;padding:12px;border-radius:14px;margin:0"><b style="display:block;min-height:5em">R01 · Growth finalist</b><p>$793,545 over 20 years<br>25.42% biggest drop<br>$194,873 over 10 years</p><small>120/120 randomized · 88/88 fixed checks</small></article><article style="border:1px solid #436286;padding:12px;border-radius:14px;margin:0"><b style="display:block;min-height:5em">R45 · Blend 05 · Growth and selection</b><p>$793,748 over 20 years<br>24.51% biggest drop<br>$194,533 over 10 years</p><small>119/120 randomized · 87/88 fixed checks</small></article><article style="border:1px solid #436286;padding:12px;border-radius:14px;margin:0"><b style="display:block;min-height:5em">R47 · Blend 07 · Growth and selection</b><p>$791,871 over 20 years<br>21.49% biggest drop<br>$192,566 over 10 years</p><small>115/120 randomized · 83/88 fixed checks</small></article><article style="border:1px solid #ffce60;padding:12px;border-radius:14px;margin:0"><b style="display:block;min-height:5em">R84 · Cooling 06 · Calmer markets</b><p>$794,666 over 20 years<br>23.15% biggest drop<br>$193,955 over 10 years</p><small>118/120 randomized · 87/88 fixed checks</small></article></div><p>Typical balances from the initial 40 trials with $10,000 plus $500 monthly for 2016–2025 and 2006–2025. Drops cover the full 20 years. Each randomized check requires more money than SPY with and without deposits and a smaller decline across five schedules in all 11 overlapping decades. We varied costs from 0.5% to 1% per trade side and delays from 3 to 10 sessions. Two repeat batches changed the stress conditions. These years were also used in development.</p>
-<details><summary>Why Blend 05 missed a check</summary><p>In 2009–2018, one schedule at 1% per side and a ten-session delay ended about $150 behind SPY per $10,000 without deposits. The model traded 58 times versus once for SPY. With the same delay and no fees it led by about $5,872. Monthly deposits changed the result to a $3,377 lead at full cost. Both funding methods must pass.</p></details><details><summary>Compare all 22 new models</summary><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,188px),1fr));gap:12px"><article style="border:1px solid #436286;padding:12px;border-radius:14px;margin:0"><b style="display:block;min-height:5em">R67 · Pair 01 · Market response</b><p>$792,594 over 20 years<br>23.25% biggest drop<br>$193,883 over 10 years</p><small>118/120 randomized · 86/88 fixed checks</small></article><article style="border:1px solid #436286;padding:12px;border-radius:14px;margin:0"><b style="display:block;min-height:5em">R68 · Pair 02 · Market response</b><p>$790,667 over 20 years<br>23.75% biggest drop<br>$193,986 over 10 years</p><small>116/120 randomized · 86/88 fixed checks</small></article><article style="border:1px solid #436286;padding:12px;border-radius:14px;margin:0"><b style="display:block;min-height:5em">R69 · Pair 03 · Market response</b><p>$790,943 over 20 years<br>23.25% biggest drop<br>$193,734 over 10 years</p><small>116/120 randomized · 86/88 fixed checks</small></article><article style="border:1px solid #436286;padding:12px;border-radius:14px;margin:0"><b style="display:block;min-height:5em">R70 · Pair 04 · Market response</b><p>$790,277 over 20 years<br>22.28% biggest drop<br>$193,415 over 10 years</p><small>115/120 randomized · 83/88 fixed checks</small></article><article style="border:1px solid #436286;padding:12px;border-radius:14px;margin:0"><b style="display:block;min-height:5em">R71 · Pair 05 · Market response</b><p>$787,716 over 20 years<br>23.20% biggest drop<br>$193,570 over 10 years</p><small>115/120 randomized · 84/88 fixed checks</small></article><article style="border:1px solid #436286;padding:12px;border-radius:14px;margin:0"><b style="display:block;min-height:5em">R72 · Pair 06 · Market response</b><p>$788,037 over 20 years<br>22.28% biggest drop<br>$193,189 over 10 years</p><small>113/120 randomized · 83/88 fixed checks</small></article><article style="border:1px solid #436286;padding:12px;border-radius:14px;margin:0"><b style="display:block;min-height:5em">R73 · Pair 07 · Market response</b><p>$792,369 over 20 years<br>23.29% biggest drop<br>$193,967 over 10 years</p><small>118/120 randomized · 86/88 fixed checks</small></article><article style="border:1px solid #436286;padding:12px;border-radius:14px;margin:0"><b style="display:block;min-height:5em">R74 · Pair 08 · Market response</b><p>$790,650 over 20 years<br>23.79% biggest drop<br>$194,080 over 10 years</p><small>116/120 randomized · 86/88 fixed checks</small></article><article style="border:1px solid #436286;padding:12px;border-radius:14px;margin:0"><b style="display:block;min-height:5em">R75 · Pair 09 · Market response</b><p>$791,535 over 20 years<br>23.29% biggest drop<br>$193,822 over 10 years</p><small>118/120 randomized · 86/88 fixed checks</small></article><article style="border:1px solid #436286;padding:12px;border-radius:14px;margin:0"><b style="display:block;min-height:5em">R76 · Pair 10 · Market response</b><p>$790,914 over 20 years<br>21.89% biggest drop<br>$193,490 over 10 years</p><small>115/120 randomized · 83/88 fixed checks</small></article><article style="border:1px solid #436286;padding:12px;border-radius:14px;margin:0"><b style="display:block;min-height:5em">R77 · Pair 11 · Market response</b><p>$789,031 over 20 years<br>22.81% biggest drop<br>$193,569 over 10 years</p><small>115/120 randomized · 84/88 fixed checks</small></article><article style="border:1px solid #436286;padding:12px;border-radius:14px;margin:0"><b style="display:block;min-height:5em">R78 · Pair 12 · Market response</b><p>$789,882 over 20 years<br>21.89% biggest drop<br>$193,286 over 10 years</p><small>113/120 randomized · 83/88 fixed checks</small></article><article style="border:1px solid #436286;padding:12px;border-radius:14px;margin:0"><b style="display:block;min-height:5em">R79 · Cooling 01 · Calmer markets</b><p>$790,625 over 20 years<br>23.84% biggest drop<br>$193,899 over 10 years</p><small>115/120 randomized · 85/88 fixed checks</small></article><article style="border:1px solid #436286;padding:12px;border-radius:14px;margin:0"><b style="display:block;min-height:5em">R80 · Cooling 02 · Calmer markets</b><p>$776,441 over 20 years<br>22.65% biggest drop<br>$191,124 over 10 years</p><small>100/120 randomized · 73/88 fixed checks</small></article><article style="border:1px solid #436286;padding:12px;border-radius:14px;margin:0"><b style="display:block;min-height:5em">R81 · Cooling 03 · Calmer markets</b><p>$773,806 over 20 years<br>23.20% biggest drop<br>$191,280 over 10 years</p><small>107/120 randomized · 76/88 fixed checks</small></article><article style="border:1px solid #436286;padding:12px;border-radius:14px;margin:0"><b style="display:block;min-height:5em">R82 · Cooling 04 · Calmer markets</b><p>$745,851 over 20 years<br>22.21% biggest drop<br>$188,530 over 10 years</p><small>78/120 randomized · 62/88 fixed checks</small></article><article style="border:1px solid #436286;padding:12px;border-radius:14px;margin:0"><b style="display:block;min-height:5em">R83 · Cooling 05 · Calmer markets</b><p>$751,986 over 20 years<br>22.84% biggest drop<br>$187,939 over 10 years</p><small>89/120 randomized · 68/88 fixed checks</small></article><article style="border:1px solid #ffce60;padding:12px;border-radius:14px;margin:0"><b style="display:block;min-height:5em">R84 · Cooling 06 · Calmer markets</b><p>$794,666 over 20 years<br>23.15% biggest drop<br>$193,955 over 10 years</p><small>118/120 randomized · 87/88 fixed checks</small></article><article style="border:1px solid #436286;padding:12px;border-radius:14px;margin:0"><b style="display:block;min-height:5em">R85 · Cooling 07 · Calmer markets</b><p>$782,436 over 20 years<br>22.49% biggest drop<br>$191,006 over 10 years</p><small>114/120 randomized · 82/88 fixed checks</small></article><article style="border:1px solid #436286;padding:12px;border-radius:14px;margin:0"><b style="display:block;min-height:5em">R86 · Cooling 08 · Calmer markets</b><p>$777,366 over 20 years<br>22.86% biggest drop<br>$190,695 over 10 years</p><small>115/120 randomized · 82/88 fixed checks</small></article><article style="border:1px solid #436286;padding:12px;border-radius:14px;margin:0"><b style="display:block;min-height:5em">R87 · Cooling 09 · Calmer markets</b><p>$764,288 over 20 years<br>22.37% biggest drop<br>$188,179 over 10 years</p><small>101/120 randomized · 74/88 fixed checks</small></article><article style="border:1px solid #436286;padding:12px;border-radius:14px;margin:0"><b style="display:block;min-height:5em">R88 · Cooling 10 · Calmer markets</b><p>$758,447 over 20 years<br>22.84% biggest drop<br>$187,612 over 10 years</p><small>107/120 randomized · 78/88 fixed checks</small></article></div></details></section><section id="anchorReview" style="margin:22px 0"><h2>Previous random draws · Can we catch more of a recovery?</h2>
+<p>We tried 12 ways to shift between the two models and 10 more that return to growth as markets calm. Cooling 06 finished with the most money in this comparison. Its biggest drop was still above 15%. The growth finalist remained more consistent under stress. No paper model was replaced.</p><div class="studyGrid"><article class="studyItem spy ">
+<b>SPY</b><strong>$607,519</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:76.450%"></i></div>
+<div>55.43% biggest drop</div><div>$174,459 after 10 years</div>
+<div class="studyTags"><span>SPY benchmark</span></div><small>Buy and hold</small></article><article class="studyItem strategy ">
+<b>R01 · Growth finalist</b><strong>$793,545</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.859%"></i></div>
+<div>25.42% biggest drop</div><div>$194,873 after 10 years</div>
+<div class="studyTags"><span class="topAmount">★ Highest 10-year balance</span></div><small>120/120 randomized · 88/88 fixed checks</small></article><article class="studyItem strategy ">
+<b>R45 · Blend 05 · Growth and selection</b><strong>$793,748</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.884%"></i></div>
+<div>24.51% biggest drop</div><div>$194,533 after 10 years</div>
+<div class="studyTags"></div><small>119/120 randomized · 87/88 fixed checks</small></article><article class="studyItem strategy ">
+<b>R47 · Blend 07 · Growth and selection</b><strong>$791,871</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.648%"></i></div>
+<div>21.49% biggest drop</div><div>$192,566 after 10 years</div>
+<div class="studyTags"><span class="lowLoss">Smallest 20-year drop</span></div><small>115/120 randomized · 83/88 fixed checks</small></article><article class="studyItem strategy leader">
+<b>R84 · Cooling 06 · Calmer markets</b><strong>$794,666</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:100.000%"></i></div>
+<div>23.15% biggest drop</div><div>$193,955 after 10 years</div>
+<div class="studyTags"><span class="topAmount">★ Highest 20-year balance</span></div><small>118/120 randomized · 87/88 fixed checks</small></article></div><p>Typical balances from the initial 40 trials with $10,000 plus $500 monthly for 2016–2025 and 2006–2025. Drops cover the full 20 years. Each randomized check requires more money than SPY with and without deposits and a smaller decline across five schedules in all 11 overlapping decades. We varied costs from 0.5% to 1% per trade side and delays from 3 to 10 sessions. Two repeat batches changed the stress conditions. These years were also used in development.</p>
+<details><summary>Why Blend 05 missed a check</summary><p>In 2009–2018, one schedule at 1% per side and a ten-session delay ended about $150 behind SPY per $10,000 without deposits. The model traded 58 times versus once for SPY. With the same delay and no fees it led by about $5,872. Monthly deposits changed the result to a $3,377 lead at full cost. Both funding methods must pass.</p></details><details><summary>Compare all 22 new models</summary><div class="studyGrid"><article class="studyItem strategy ">
+<b>R67 · Pair 01 · Market response</b><strong>$792,594</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.739%"></i></div>
+<div>23.25% biggest drop</div><div>$193,883 after 10 years</div>
+<div class="studyTags"></div><small>118/120 randomized · 86/88 fixed checks</small></article><article class="studyItem strategy ">
+<b>R68 · Pair 02 · Market response</b><strong>$790,667</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.497%"></i></div>
+<div>23.75% biggest drop</div><div>$193,986 after 10 years</div>
+<div class="studyTags"></div><small>116/120 randomized · 86/88 fixed checks</small></article><article class="studyItem strategy ">
+<b>R69 · Pair 03 · Market response</b><strong>$790,943</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.532%"></i></div>
+<div>23.25% biggest drop</div><div>$193,734 after 10 years</div>
+<div class="studyTags"></div><small>116/120 randomized · 86/88 fixed checks</small></article><article class="studyItem strategy ">
+<b>R70 · Pair 04 · Market response</b><strong>$790,277</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.448%"></i></div>
+<div>22.28% biggest drop</div><div>$193,415 after 10 years</div>
+<div class="studyTags"></div><small>115/120 randomized · 83/88 fixed checks</small></article><article class="studyItem strategy ">
+<b>R71 · Pair 05 · Market response</b><strong>$787,716</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.125%"></i></div>
+<div>23.20% biggest drop</div><div>$193,570 after 10 years</div>
+<div class="studyTags"></div><small>115/120 randomized · 84/88 fixed checks</small></article><article class="studyItem strategy ">
+<b>R72 · Pair 06 · Market response</b><strong>$788,037</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.166%"></i></div>
+<div>22.28% biggest drop</div><div>$193,189 after 10 years</div>
+<div class="studyTags"></div><small>113/120 randomized · 83/88 fixed checks</small></article><article class="studyItem strategy ">
+<b>R73 · Pair 07 · Market response</b><strong>$792,369</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.711%"></i></div>
+<div>23.29% biggest drop</div><div>$193,967 after 10 years</div>
+<div class="studyTags"></div><small>118/120 randomized · 86/88 fixed checks</small></article><article class="studyItem strategy ">
+<b>R74 · Pair 08 · Market response</b><strong>$790,650</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.495%"></i></div>
+<div>23.79% biggest drop</div><div>$194,080 after 10 years</div>
+<div class="studyTags"><span class="topAmount">★ Highest 10-year balance</span></div><small>116/120 randomized · 86/88 fixed checks</small></article><article class="studyItem strategy ">
+<b>R75 · Pair 09 · Market response</b><strong>$791,535</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.606%"></i></div>
+<div>23.29% biggest drop</div><div>$193,822 after 10 years</div>
+<div class="studyTags"></div><small>118/120 randomized · 86/88 fixed checks</small></article><article class="studyItem strategy ">
+<b>R76 · Pair 10 · Market response</b><strong>$790,914</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.528%"></i></div>
+<div>21.89% biggest drop</div><div>$193,490 after 10 years</div>
+<div class="studyTags"><span class="lowLoss">Smallest 20-year drop</span></div><small>115/120 randomized · 83/88 fixed checks</small></article><article class="studyItem strategy ">
+<b>R77 · Pair 11 · Market response</b><strong>$789,031</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.291%"></i></div>
+<div>22.81% biggest drop</div><div>$193,569 after 10 years</div>
+<div class="studyTags"></div><small>115/120 randomized · 84/88 fixed checks</small></article><article class="studyItem strategy ">
+<b>R78 · Pair 12 · Market response</b><strong>$789,882</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.398%"></i></div>
+<div>21.89% biggest drop</div><div>$193,286 after 10 years</div>
+<div class="studyTags"><span class="lowLoss">Smallest 20-year drop</span></div><small>113/120 randomized · 83/88 fixed checks</small></article><article class="studyItem strategy ">
+<b>R79 · Cooling 01 · Calmer markets</b><strong>$790,625</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.491%"></i></div>
+<div>23.84% biggest drop</div><div>$193,899 after 10 years</div>
+<div class="studyTags"></div><small>115/120 randomized · 85/88 fixed checks</small></article><article class="studyItem strategy ">
+<b>R80 · Cooling 02 · Calmer markets</b><strong>$776,441</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:97.707%"></i></div>
+<div>22.65% biggest drop</div><div>$191,124 after 10 years</div>
+<div class="studyTags"></div><small>100/120 randomized · 73/88 fixed checks</small></article><article class="studyItem strategy ">
+<b>R81 · Cooling 03 · Calmer markets</b><strong>$773,806</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:97.375%"></i></div>
+<div>23.20% biggest drop</div><div>$191,280 after 10 years</div>
+<div class="studyTags"></div><small>107/120 randomized · 76/88 fixed checks</small></article><article class="studyItem strategy ">
+<b>R82 · Cooling 04 · Calmer markets</b><strong>$745,851</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:93.857%"></i></div>
+<div>22.21% biggest drop</div><div>$188,530 after 10 years</div>
+<div class="studyTags"></div><small>78/120 randomized · 62/88 fixed checks</small></article><article class="studyItem strategy ">
+<b>R83 · Cooling 05 · Calmer markets</b><strong>$751,986</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:94.629%"></i></div>
+<div>22.84% biggest drop</div><div>$187,939 after 10 years</div>
+<div class="studyTags"></div><small>89/120 randomized · 68/88 fixed checks</small></article><article class="studyItem strategy leader">
+<b>R84 · Cooling 06 · Calmer markets</b><strong>$794,666</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:100.000%"></i></div>
+<div>23.15% biggest drop</div><div>$193,955 after 10 years</div>
+<div class="studyTags"><span class="topAmount">★ Highest 20-year balance</span></div><small>118/120 randomized · 87/88 fixed checks</small></article><article class="studyItem strategy ">
+<b>R85 · Cooling 07 · Calmer markets</b><strong>$782,436</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:98.461%"></i></div>
+<div>22.49% biggest drop</div><div>$191,006 after 10 years</div>
+<div class="studyTags"></div><small>114/120 randomized · 82/88 fixed checks</small></article><article class="studyItem strategy ">
+<b>R86 · Cooling 08 · Calmer markets</b><strong>$777,366</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:97.823%"></i></div>
+<div>22.86% biggest drop</div><div>$190,695 after 10 years</div>
+<div class="studyTags"></div><small>115/120 randomized · 82/88 fixed checks</small></article><article class="studyItem strategy ">
+<b>R87 · Cooling 09 · Calmer markets</b><strong>$764,288</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:96.177%"></i></div>
+<div>22.37% biggest drop</div><div>$188,179 after 10 years</div>
+<div class="studyTags"></div><small>101/120 randomized · 74/88 fixed checks</small></article><article class="studyItem strategy ">
+<b>R88 · Cooling 10 · Calmer markets</b><strong>$758,447</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:95.442%"></i></div>
+<div>22.84% biggest drop</div><div>$187,612 after 10 years</div>
+<div class="studyTags"></div><small>107/120 randomized · 78/88 fixed checks</small></article></div></details></section><section id="anchorReview" style="margin:22px 0"><h2>Previous random draws · Can we catch more of a recovery?</h2>
 <p>We tested 26 ways to combine automatic selection with the growth finalist. Blends 05 and 10 passed all 120 randomized trials. Both cut the biggest drop to 24.51% but missed one of 88 wider checks.</p><p>Blend 07 reduced the biggest drop from 25.42% to 21.49% while giving up $1,674 over 20 years. Our 15% goal remains out of reach in these tests.</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px"><div style="background:#142746;border:1px solid #395475;border-radius:14px;padding:14px"><b style="color:#a8c9ff">SPY</b><br><strong style="font-size:1.3rem">$607,519</strong> · 20 years<br><span style="color:#65ebcb">55.43% biggest drop</span><br>$174,459 · 10 years<br>Benchmark</div><div style="background:#142746;border:1px solid #395475;border-radius:14px;padding:14px"><b style="color:#a8c9ff">R01 · Growth finalist</b><br><strong style="font-size:1.3rem">$793,545</strong> · 20 years<br><span style="color:#65ebcb">25.42% biggest drop</span><br>$194,873 · 10 years<br>All 11 decades · 40/40 initial · 40/40 repeat · 88/88 wider checks · 40/40 third round</div><div style="background:#142746;border:1px solid #395475;border-radius:14px;padding:14px"><b style="color:#a8c9ff">R26 · Model selection 04 · Strategy switch</b><br><strong style="font-size:1.3rem">$740,455</strong> · 20 years<br><span style="color:#65ebcb">19.03% biggest drop</span><br>$186,605 · 10 years<br>All 11 decades · 6/40 initial · 7/40 repeat · Did not advance · 2/40 third round</div><div style="background:#142746;border:1px solid #395475;border-radius:14px;padding:14px"><b style="color:#a8c9ff">R45 · Blend 05 · Growth and selection</b><br><strong style="font-size:1.3rem">$793,748</strong> · 20 years<br><span style="color:#65ebcb">24.51% biggest drop</span><br>$194,533 · 10 years<br>All 11 decades · 40/40 initial · 40/40 repeat · 87/88 wider checks · 40/40 third round</div><div style="background:#142746;border:1px solid #395475;border-radius:14px;padding:14px"><b style="color:#a8c9ff">R47 · Blend 07 · Growth and selection</b><br><strong style="font-size:1.3rem">$791,871</strong> · 20 years<br><span style="color:#65ebcb">21.49% biggest drop</span><br>$192,566 · 10 years<br>All 11 decades · 40/40 initial · 40/40 repeat · 83/88 wider checks · 37/40 third round</div></div>
-<p>Blend 07 passed all 11 decades in both initial rounds, then passed 37/40 trials in another round and 83 of 88 wider checks. We kept the growth finalist. These are historical results for $10,000 plus $500 monthly. Balances cover 2016–2025 and 2006–2025. Drops cover 20 years.</p><p>In 2009 the selector favored defense on three quarters of trading days. At 0.75% per side and five sessions of delay, it returned 14.9% versus 30.1% for the growth finalist. In the 2009–2018 window, the original selector finished ahead of SPY with deposits in 40 of 40 initial trials but only eight without deposits, comparing median balances across calendars.</p><p>A pass requires higher ending balances with and without monthly deposits and a smaller drop on all five calendars in every decade. The planned first blend passed 33 of 40 initial trials. We chose Blend 07 after reviewing the results. The repeats change costs and delays using the same years. The patient variants and Blend 07 share the same last set of random conditions.</p><details><summary>Review 26 blends by ending balance</summary><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px"><div style="background:#142746;border:1px solid #395475;border-radius:14px;padding:14px"><b style="color:#a8c9ff">R53 · Blend 13 · Growth and selection</b><br><strong style="font-size:1.3rem">$795,767</strong> · 20 years<br><span style="color:#65ebcb">21.07% biggest drop</span><br>$193,138 · 10 years<br>All 11 decades · 32/40 initial · 38/40 repeat · Did not advance · 34/40 third round</div><div style="background:#142746;border:1px solid #395475;border-radius:14px;padding:14px"><b style="color:#a8c9ff">R52 · Blend 12 · Growth and selection</b><br><strong style="font-size:1.3rem">$795,398</strong> · 20 years<br><span style="color:#65ebcb">21.22% biggest drop</span><br>$193,571 · 10 years<br>All 11 decades · 39/40 initial · 40/40 repeat · Did not advance · 37/40 third round</div><div style="background:#142746;border:1px solid #395475;border-radius:14px;padding:14px"><b style="color:#a8c9ff">R45 · Blend 05 · Growth and selection</b><br><strong style="font-size:1.3rem">$793,748</strong> · 20 years<br><span style="color:#65ebcb">24.51% biggest drop</span><br>$194,533 · 10 years<br>All 11 decades · 40/40 initial · 40/40 repeat · 87/88 wider checks · 40/40 third round</div><div style="background:#142746;border:1px solid #395475;border-radius:14px;padding:14px"><b style="color:#a8c9ff">R50 · Blend 10 · Growth and selection</b><br><strong style="font-size:1.3rem">$793,523</strong> · 20 years<br><span style="color:#65ebcb">24.51% biggest drop</span><br>$194,581 · 10 years<br>All 11 decades · 40/40 initial · 40/40 repeat · 87/88 wider checks · 40/40 third round</div><div style="background:#142746;border:1px solid #395475;border-radius:14px;padding:14px"><b style="color:#a8c9ff">R51 · Blend 11 · Growth and selection</b><br><strong style="font-size:1.3rem">$793,429</strong> · 20 years<br><span style="color:#65ebcb">23.17% biggest drop</span><br>$194,016 · 10 years<br>All 11 decades · 40/40 initial · 40/40 repeat · 86/88 wider checks · 39/40 third round</div><div style="background:#142746;border:1px solid #395475;border-radius:14px;padding:14px"><b style="color:#a8c9ff">R56 · Patient blend 02 · Fewer switches</b><br><strong style="font-size:1.3rem">$792,765</strong> · 20 years<br><span style="color:#65ebcb">23.19% biggest drop</span><br>$193,718 · 10 years<br>All 11 decades · 40/40 initial · 39/40 repeat · 86/88 wider checks</div><div style="background:#142746;border:1px solid #395475;border-radius:14px;padding:14px"><b style="color:#a8c9ff">R55 · Patient blend 01 · Fewer switches</b><br><strong style="font-size:1.3rem">$792,757</strong> · 20 years<br><span style="color:#65ebcb">23.17% biggest drop</span><br>$193,718 · 10 years<br>All 11 decades · 40/40 initial · 39/40 repeat · 86/88 wider checks</div><div style="background:#142746;border:1px solid #395475;border-radius:14px;padding:14px"><b style="color:#a8c9ff">R57 · Patient blend 03 · Fewer switches</b><br><strong style="font-size:1.3rem">$792,463</strong> · 20 years<br><span style="color:#65ebcb">21.48% biggest drop</span><br>$192,566 · 10 years<br>All 11 decades · 40/40 initial · 37/40 repeat · 83/88 wider checks</div><div style="background:#142746;border:1px solid #395475;border-radius:14px;padding:14px"><b style="color:#a8c9ff">R62 · Patient blend 08 · Fewer switches</b><br><strong style="font-size:1.3rem">$792,428</strong> · 20 years<br><span style="color:#65ebcb">23.19% biggest drop</span><br>$193,625 · 10 years<br>All 11 decades · 40/40 initial · 39/40 repeat · 86/88 wider checks</div><div style="background:#142746;border:1px solid #395475;border-radius:14px;padding:14px"><b style="color:#a8c9ff">R46 · Blend 06 · Growth and selection</b><br><strong style="font-size:1.3rem">$792,425</strong> · 20 years<br><span style="color:#65ebcb">23.17% biggest drop</span><br>$193,718 · 10 years<br>All 11 decades · 40/40 initial · 40/40 repeat · 86/88 wider checks · 39/40 third round</div><div style="background:#142746;border:1px solid #395475;border-radius:14px;padding:14px"><b style="color:#a8c9ff">R58 · Patient blend 04 · Fewer switches</b><br><strong style="font-size:1.3rem">$792,389</strong> · 20 years<br><span style="color:#65ebcb">21.49% biggest drop</span><br>$192,566 · 10 years<br>All 11 decades · 40/40 initial · 37/40 repeat · 83/88 wider checks</div><div style="background:#142746;border:1px solid #395475;border-radius:14px;padding:14px"><b style="color:#a8c9ff">R61 · Patient blend 07 · Fewer switches</b><br><strong style="font-size:1.3rem">$792,274</strong> · 20 years<br><span style="color:#65ebcb">23.17% biggest drop</span><br>$193,625 · 10 years<br>All 11 decades · 40/40 initial · 39/40 repeat · 86/88 wider checks</div><div style="background:#142746;border:1px solid #395475;border-radius:14px;padding:14px"><b style="color:#a8c9ff">R54 · Blend 14 · Growth and selection</b><br><strong style="font-size:1.3rem">$792,241</strong> · 20 years<br><span style="color:#65ebcb">21.42% biggest drop</span><br>$192,764 · 10 years<br>All 11 decades · 28/40 initial · 38/40 repeat · Did not advance · 31/40 third round</div><div style="background:#142746;border:1px solid #395475;border-radius:14px;padding:14px"><b style="color:#a8c9ff">R47 · Blend 07 · Growth and selection</b><br><strong style="font-size:1.3rem">$791,871</strong> · 20 years<br><span style="color:#65ebcb">21.49% biggest drop</span><br>$192,566 · 10 years<br>All 11 decades · 40/40 initial · 40/40 repeat · 83/88 wider checks · 37/40 third round</div><div style="background:#142746;border:1px solid #395475;border-radius:14px;padding:14px"><b style="color:#a8c9ff">R64 · Patient blend 10 · Fewer switches</b><br><strong style="font-size:1.3rem">$791,646</strong> · 20 years<br><span style="color:#65ebcb">21.53% biggest drop</span><br>$192,391 · 10 years<br>All 11 decades · 40/40 initial · 37/40 repeat · 83/88 wider checks</div><div style="background:#142746;border:1px solid #395475;border-radius:14px;padding:14px"><b style="color:#a8c9ff">R63 · Patient blend 09 · Fewer switches</b><br><strong style="font-size:1.3rem">$791,604</strong> · 20 years<br><span style="color:#65ebcb">21.53% biggest drop</span><br>$192,391 · 10 years<br>All 11 decades · 40/40 initial · 37/40 repeat · 83/88 wider checks</div><div style="background:#142746;border:1px solid #395475;border-radius:14px;padding:14px"><b style="color:#a8c9ff">R59 · Patient blend 05 · Fewer switches</b><br><strong style="font-size:1.3rem">$790,988</strong> · 20 years<br><span style="color:#65ebcb">21.91% biggest drop</span><br>$191,477 · 10 years<br>All 11 decades · 38/40 initial · 35/40 repeat · Did not advance</div><div style="background:#142746;border:1px solid #395475;border-radius:14px;padding:14px"><b style="color:#a8c9ff">R60 · Patient blend 06 · Fewer switches</b><br><strong style="font-size:1.3rem">$790,913</strong> · 20 years<br><span style="color:#65ebcb">21.91% biggest drop</span><br>$191,477 · 10 years<br>All 11 decades · 38/40 initial · 35/40 repeat · Did not advance</div><div style="background:#142746;border:1px solid #395475;border-radius:14px;padding:14px"><b style="color:#a8c9ff">R65 · Patient blend 11 · Fewer switches</b><br><strong style="font-size:1.3rem">$790,251</strong> · 20 years<br><span style="color:#65ebcb">21.99% biggest drop</span><br>$191,036 · 10 years<br>All 11 decades · 38/40 initial · 35/40 repeat · Did not advance</div><div style="background:#142746;border:1px solid #395475;border-radius:14px;padding:14px"><b style="color:#a8c9ff">R66 · Patient blend 12 · Fewer switches</b><br><strong style="font-size:1.3rem">$790,141</strong> · 20 years<br><span style="color:#65ebcb">21.99% biggest drop</span><br>$191,036 · 10 years<br>All 11 decades · 38/40 initial · 35/40 repeat · Did not advance</div><div style="background:#142746;border:1px solid #395475;border-radius:14px;padding:14px"><b style="color:#a8c9ff">R48 · Blend 08 · Growth and selection</b><br><strong style="font-size:1.3rem">$790,069</strong> · 20 years<br><span style="color:#65ebcb">21.91% biggest drop</span><br>$191,477 · 10 years<br>All 11 decades · 38/40 initial · 40/40 repeat · Did not advance · 35/40 third round</div><div style="background:#142746;border:1px solid #395475;border-radius:14px;padding:14px"><b style="color:#a8c9ff">R41 · Blend 01 · Growth and selection</b><br><strong style="font-size:1.3rem">$788,195</strong> · 20 years<br><span style="color:#65ebcb">24.51% biggest drop</span><br>$194,051 · 10 years<br>All 11 decades · 40/40 initial · 40/40 repeat · 85/88 wider checks · 39/40 third round</div><div style="background:#142746;border:1px solid #395475;border-radius:14px;padding:14px"><b style="color:#a8c9ff">R49 · Blend 09 · Growth and selection</b><br><strong style="font-size:1.3rem">$787,678</strong> · 20 years<br><span style="color:#65ebcb">22.43% biggest drop</span><br>$189,988 · 10 years<br>All 11 decades · 32/40 initial · 38/40 repeat · Did not advance · 34/40 third round</div><div style="background:#142746;border:1px solid #395475;border-radius:14px;padding:14px"><b style="color:#a8c9ff">R42 · Blend 02 · Growth and selection</b><br><strong style="font-size:1.3rem">$779,075</strong> · 20 years<br><span style="color:#65ebcb">23.17% biggest drop</span><br>$192,851 · 10 years<br>All 11 decades · 33/40 initial · 38/40 repeat · Did not advance · 34/40 third round</div><div style="background:#142746;border:1px solid #395475;border-radius:14px;padding:14px"><b style="color:#a8c9ff">R43 · Blend 03 · Growth and selection</b><br><strong style="font-size:1.3rem">$766,009</strong> · 20 years<br><span style="color:#65ebcb">20.98% biggest drop</span><br>$190,771 · 10 years<br>All 11 decades · 21/40 initial · 27/40 repeat · Did not advance · 23/40 third round</div><div style="background:#142746;border:1px solid #395475;border-radius:14px;padding:14px"><b style="color:#a8c9ff">R44 · Blend 04 · Growth and selection</b><br><strong style="font-size:1.3rem">$752,876</strong> · 20 years<br><span style="color:#65ebcb">19.53% biggest drop</span><br>$188,767 · 10 years<br>All 11 decades · 8/40 initial · 15/40 repeat · Did not advance · 14/40 third round</div></div></details></section><section id="switchReview" style="margin:22px 0"><h2>Should the strategy choose its own mix?</h2><p>We tried 18 ways to choose a model, pick a mix or adjust weights using earlier results. The highest balance from each group is shown below. None passed every trial. The finalist still leads this comparison.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px"><div style="background:#142746;padding:14px;border-radius:14px"><b style="color:#a8c9ff">SPY</b><br><strong style="font-size:1.3rem">$607,519</strong> · 20 years<br><span style="color:#65ebcb">55.43% biggest drop</span><br>$174,459 · 10 years<br>Benchmark</div><div style="background:#142746;padding:14px;border-radius:14px"><b style="color:#a8c9ff">R01 · Growth finalist</b><br><strong style="font-size:1.3rem">$793,545</strong> · 20 years<br><span style="color:#65ebcb">25.42% biggest drop</span><br>$194,873 · 10 years<br>All 11 decades · 40/40 trials · 40/40 repeat</div><div style="background:#142746;padding:14px;border-radius:14px"><b style="color:#a8c9ff">R26 · Model selection 04 · Strategy switch</b><br><strong style="font-size:1.3rem">$740,455</strong> · 20 years<br><span style="color:#65ebcb">19.03% biggest drop</span><br>$186,605 · 10 years<br>All 11 decades · 6/40 trials · 3/40 repeat</div><div style="background:#142746;padding:14px;border-radius:14px"><b style="color:#a8c9ff">R32 · Mix selection 10 · Portfolio switch</b><br><strong style="font-size:1.3rem">$729,976</strong> · 20 years<br><span style="color:#65ebcb">19.03% biggest drop</span><br>$185,231 · 10 years<br>All 11 decades · 5/40 trials · 3/40 repeat</div><div style="background:#142746;padding:14px;border-radius:14px"><b style="color:#a8c9ff">R40 · Adaptive weights 18 · Gradual mix</b><br><strong style="font-size:1.3rem">$579,914</strong> · 20 years<br><span style="color:#65ebcb">22.05% biggest drop</span><br>$166,785 · 10 years<br>All 11 decades · 0/40 trials · 0/40 repeat</div></div><p>Fixed example with $10,000 upfront and $500 monthly. The 20-year results cover 2006–2025 and the 10-year results cover 2016–2025. Biggest drops cover 20 years. The repeat uses different costs and delays on the same historical data.</p><p>2009–2018 was the weak spot. The leading model selector beat SPY with monthly deposits in the median trial but trailed it without them. It traded more often than the finalist. Passing requires beating SPY both ways with a smaller drop across five trading calendars. The primary mix selector passed five of 40 trials and three of 40 repeats.</p><details><summary>Compare all 18 automatic approaches</summary><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px"><div style="background:#142746;padding:14px;border-radius:14px"><b style="color:#a8c9ff">R26 · Model selection 04 · Strategy switch</b><br><strong style="font-size:1.3rem">$740,455</strong> · 20 years<br><span style="color:#65ebcb">19.03% biggest drop</span><br>$186,605 · 10 years<br>All 11 decades · 6/40 trials · 3/40 repeat</div><div style="background:#142746;padding:14px;border-radius:14px"><b style="color:#a8c9ff">R24 · Model selection 02 · Strategy switch</b><br><strong style="font-size:1.3rem">$736,938</strong> · 20 years<br><span style="color:#65ebcb">19.44% biggest drop</span><br>$185,974 · 10 years<br>All 11 decades · 6/40 trials · 3/40 repeat</div><div style="background:#142746;padding:14px;border-radius:14px"><b style="color:#a8c9ff">R32 · Mix selection 10 · Portfolio switch</b><br><strong style="font-size:1.3rem">$729,976</strong> · 20 years<br><span style="color:#65ebcb">19.03% biggest drop</span><br>$185,231 · 10 years<br>All 11 decades · 5/40 trials · 3/40 repeat</div><div style="background:#142746;padding:14px;border-radius:14px"><b style="color:#a8c9ff">R30 · Mix selection 08 · Portfolio switch</b><br><strong style="font-size:1.3rem">$727,772</strong> · 20 years<br><span style="color:#65ebcb">19.39% biggest drop</span><br>$184,599 · 10 years<br>All 11 decades · 5/40 trials · 3/40 repeat</div><div style="background:#142746;padding:14px;border-radius:14px"><b style="color:#a8c9ff">R28 · Model selection 06 · Strategy switch</b><br><strong style="font-size:1.3rem">$674,169</strong> · 20 years<br><span style="color:#65ebcb">25.42% biggest drop</span><br>$178,902 · 10 years<br>All 11 decades · 0/40 trials · 1/40 repeat</div><div style="background:#142746;padding:14px;border-radius:14px"><b style="color:#a8c9ff">R34 · Mix selection 12 · Portfolio switch</b><br><strong style="font-size:1.3rem">$671,391</strong> · 20 years<br><span style="color:#65ebcb">25.42% biggest drop</span><br>$178,214 · 10 years<br>All 11 decades · 0/40 trials · 1/40 repeat</div><div style="background:#142746;padding:14px;border-radius:14px"><b style="color:#a8c9ff">R23 · Model selection 01 · Strategy switch</b><br><strong style="font-size:1.3rem">$659,394</strong> · 20 years<br><span style="color:#65ebcb">19.31% biggest drop</span><br>$171,743 · 10 years<br>All 11 decades · 0/40 trials · 0/40 repeat</div><div style="background:#142746;padding:14px;border-radius:14px"><b style="color:#a8c9ff">R29 · Mix selection 07 · Portfolio switch</b><br><strong style="font-size:1.3rem">$658,142</strong> · 20 years<br><span style="color:#65ebcb">19.31% biggest drop</span><br>$171,728 · 10 years<br>All 11 decades · 0/40 trials · 0/40 repeat</div><div style="background:#142746;padding:14px;border-radius:14px"><b style="color:#a8c9ff">R25 · Model selection 03 · Strategy switch</b><br><strong style="font-size:1.3rem">$610,852</strong> · 20 years<br><span style="color:#65ebcb">19.03% biggest drop</span><br>$163,081 · 10 years<br>All 11 decades · 0/40 trials · 0/40 repeat</div><div style="background:#142746;padding:14px;border-radius:14px"><b style="color:#a8c9ff">R31 · Mix selection 09 · Portfolio switch</b><br><strong style="font-size:1.3rem">$610,852</strong> · 20 years<br><span style="color:#65ebcb">19.03% biggest drop</span><br>$163,081 · 10 years<br>All 11 decades · 0/40 trials · 0/40 repeat</div><div style="background:#142746;padding:14px;border-radius:14px"><b style="color:#a8c9ff">R27 · Model selection 05 · Strategy switch</b><br><strong style="font-size:1.3rem">$609,197</strong> · 20 years<br><span style="color:#65ebcb">25.42% biggest drop</span><br>$166,982 · 10 years<br>All 11 decades · 0/40 trials · 0/40 repeat</div><div style="background:#142746;padding:14px;border-radius:14px"><b style="color:#a8c9ff">R33 · Mix selection 11 · Portfolio switch</b><br><strong style="font-size:1.3rem">$597,658</strong> · 20 years<br><span style="color:#65ebcb">25.42% biggest drop</span><br>$165,085 · 10 years<br>All 11 decades · 0/40 trials · 0/40 repeat</div><div style="background:#142746;padding:14px;border-radius:14px"><b style="color:#a8c9ff">R40 · Adaptive weights 18 · Gradual mix</b><br><strong style="font-size:1.3rem">$579,914</strong> · 20 years<br><span style="color:#65ebcb">22.05% biggest drop</span><br>$166,785 · 10 years<br>All 11 decades · 0/40 trials · 0/40 repeat</div><div style="background:#142746;padding:14px;border-radius:14px"><b style="color:#a8c9ff">R38 · Adaptive weights 16 · Gradual mix</b><br><strong style="font-size:1.3rem">$578,930</strong> · 20 years<br><span style="color:#65ebcb">19.25% biggest drop</span><br>$165,013 · 10 years<br>All 11 decades · 0/40 trials · 0/40 repeat</div><div style="background:#142746;padding:14px;border-radius:14px"><b style="color:#a8c9ff">R36 · Adaptive weights 14 · Gradual mix</b><br><strong style="font-size:1.3rem">$578,364</strong> · 20 years<br><span style="color:#65ebcb">19.19% biggest drop</span><br>$166,577 · 10 years<br>All 11 decades · 0/40 trials · 0/40 repeat</div><div style="background:#142746;padding:14px;border-radius:14px"><b style="color:#a8c9ff">R37 · Adaptive weights 15 · Gradual mix</b><br><strong style="font-size:1.3rem">$536,596</strong> · 20 years<br><span style="color:#65ebcb">18.96% biggest drop</span><br>$159,524 · 10 years<br>All 11 decades · 0/40 trials · 0/40 repeat</div><div style="background:#142746;padding:14px;border-radius:14px"><b style="color:#a8c9ff">R35 · Adaptive weights 13 · Gradual mix</b><br><strong style="font-size:1.3rem">$536,335</strong> · 20 years<br><span style="color:#65ebcb">18.82% biggest drop</span><br>$159,769 · 10 years<br>All 11 decades · 0/40 trials · 0/40 repeat</div><div style="background:#142746;padding:14px;border-radius:14px"><b style="color:#a8c9ff">R39 · Adaptive weights 17 · Gradual mix</b><br><strong style="font-size:1.3rem">$529,388</strong> · 20 years<br><span style="color:#65ebcb">18.65% biggest drop</span><br>$157,106 · 10 years<br>All 11 decades · 0/40 trials · 0/40 repeat</div></div></details></section><section id="mixReview" style="margin:22px 0"><h2>Does switching to a safer model help?</h2>
+<div class="studyGrid"><article class="studyItem spy ">
+<b>SPY</b><strong>$607,519</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:76.538%"></i></div>
+<div>55.43% biggest drop</div><div>$174,459 after 10 years</div>
+<div class="studyTags"><span>SPY benchmark</span></div><small>Buy and hold</small></article><article class="studyItem strategy ">
+<b>R01 · Growth finalist</b><strong>$793,545</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.974%"></i></div>
+<div>25.42% biggest drop</div><div>$194,873 after 10 years</div>
+<div class="studyTags"><span class="topAmount">★ Highest 10-year balance</span></div><small>All 11 decades · 40/40 initial · 40/40 repeat · 88/88 wider checks · 40/40 third round</small></article><article class="studyItem strategy ">
+<b>R26 · Model selection 04 · Strategy switch</b><strong>$740,455</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:93.286%"></i></div>
+<div>19.03% biggest drop</div><div>$186,605 after 10 years</div>
+<div class="studyTags"><span class="lowLoss">Smallest 20-year drop</span></div><small>All 11 decades · 6/40 initial · 7/40 repeat · Did not advance · 2/40 third round</small></article><article class="studyItem strategy leader">
+<b>R45 · Blend 05 · Growth and selection</b><strong>$793,748</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:100.000%"></i></div>
+<div>24.51% biggest drop</div><div>$194,533 after 10 years</div>
+<div class="studyTags"><span class="topAmount">★ Highest 20-year balance</span></div><small>All 11 decades · 40/40 initial · 40/40 repeat · 87/88 wider checks · 40/40 third round</small></article><article class="studyItem strategy ">
+<b>R47 · Blend 07 · Growth and selection</b><strong>$791,871</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.764%"></i></div>
+<div>21.49% biggest drop</div><div>$192,566 after 10 years</div>
+<div class="studyTags"></div><small>All 11 decades · 40/40 initial · 40/40 repeat · 83/88 wider checks · 37/40 third round</small></article></div>
+<p>Blend 07 passed all 11 decades in both initial rounds, then passed 37/40 trials in another round and 83 of 88 wider checks. We kept the growth finalist. These are historical results for $10,000 plus $500 monthly. Balances cover 2016–2025 and 2006–2025. Drops cover 20 years.</p><p>In 2009 the selector favored defense on three quarters of trading days. At 0.75% per side and five sessions of delay, it returned 14.9% versus 30.1% for the growth finalist. In the 2009–2018 window, the original selector finished ahead of SPY with deposits in 40 of 40 initial trials but only eight without deposits, comparing median balances across calendars.</p><p>A pass requires higher ending balances with and without monthly deposits and a smaller drop on all five calendars in every decade. The planned first blend passed 33 of 40 initial trials. We chose Blend 07 after reviewing the results. The repeats change costs and delays using the same years. The patient variants and Blend 07 share the same last set of random conditions.</p><details><summary>Review 26 blends by ending balance</summary><div class="studyGrid"><article class="studyItem strategy leader">
+<b>R53 · Blend 13 · Growth and selection</b><strong>$795,767</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:100.000%"></i></div>
+<div>21.07% biggest drop</div><div>$193,138 after 10 years</div>
+<div class="studyTags"><span class="topAmount">★ Highest 20-year balance</span></div><small>All 11 decades · 32/40 initial · 38/40 repeat · Did not advance · 34/40 third round</small></article><article class="studyItem strategy ">
+<b>R52 · Blend 12 · Growth and selection</b><strong>$795,398</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.954%"></i></div>
+<div>21.22% biggest drop</div><div>$193,571 after 10 years</div>
+<div class="studyTags"></div><small>All 11 decades · 39/40 initial · 40/40 repeat · Did not advance · 37/40 third round</small></article><article class="studyItem strategy ">
+<b>R45 · Blend 05 · Growth and selection</b><strong>$793,748</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.746%"></i></div>
+<div>24.51% biggest drop</div><div>$194,533 after 10 years</div>
+<div class="studyTags"></div><small>All 11 decades · 40/40 initial · 40/40 repeat · 87/88 wider checks · 40/40 third round</small></article><article class="studyItem strategy ">
+<b>R50 · Blend 10 · Growth and selection</b><strong>$793,523</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.718%"></i></div>
+<div>24.51% biggest drop</div><div>$194,581 after 10 years</div>
+<div class="studyTags"><span class="topAmount">★ Highest 10-year balance</span></div><small>All 11 decades · 40/40 initial · 40/40 repeat · 87/88 wider checks · 40/40 third round</small></article><article class="studyItem strategy ">
+<b>R51 · Blend 11 · Growth and selection</b><strong>$793,429</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.706%"></i></div>
+<div>23.17% biggest drop</div><div>$194,016 after 10 years</div>
+<div class="studyTags"></div><small>All 11 decades · 40/40 initial · 40/40 repeat · 86/88 wider checks · 39/40 third round</small></article><article class="studyItem strategy ">
+<b>R56 · Patient blend 02 · Fewer switches</b><strong>$792,765</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.623%"></i></div>
+<div>23.19% biggest drop</div><div>$193,718 after 10 years</div>
+<div class="studyTags"></div><small>All 11 decades · 40/40 initial · 39/40 repeat · 86/88 wider checks</small></article><article class="studyItem strategy ">
+<b>R55 · Patient blend 01 · Fewer switches</b><strong>$792,757</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.622%"></i></div>
+<div>23.17% biggest drop</div><div>$193,718 after 10 years</div>
+<div class="studyTags"></div><small>All 11 decades · 40/40 initial · 39/40 repeat · 86/88 wider checks</small></article><article class="studyItem strategy ">
+<b>R57 · Patient blend 03 · Fewer switches</b><strong>$792,463</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.585%"></i></div>
+<div>21.48% biggest drop</div><div>$192,566 after 10 years</div>
+<div class="studyTags"></div><small>All 11 decades · 40/40 initial · 37/40 repeat · 83/88 wider checks</small></article><article class="studyItem strategy ">
+<b>R62 · Patient blend 08 · Fewer switches</b><strong>$792,428</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.580%"></i></div>
+<div>23.19% biggest drop</div><div>$193,625 after 10 years</div>
+<div class="studyTags"></div><small>All 11 decades · 40/40 initial · 39/40 repeat · 86/88 wider checks</small></article><article class="studyItem strategy ">
+<b>R46 · Blend 06 · Growth and selection</b><strong>$792,425</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.580%"></i></div>
+<div>23.17% biggest drop</div><div>$193,718 after 10 years</div>
+<div class="studyTags"></div><small>All 11 decades · 40/40 initial · 40/40 repeat · 86/88 wider checks · 39/40 third round</small></article><article class="studyItem strategy ">
+<b>R58 · Patient blend 04 · Fewer switches</b><strong>$792,389</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.576%"></i></div>
+<div>21.49% biggest drop</div><div>$192,566 after 10 years</div>
+<div class="studyTags"></div><small>All 11 decades · 40/40 initial · 37/40 repeat · 83/88 wider checks</small></article><article class="studyItem strategy ">
+<b>R61 · Patient blend 07 · Fewer switches</b><strong>$792,274</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.561%"></i></div>
+<div>23.17% biggest drop</div><div>$193,625 after 10 years</div>
+<div class="studyTags"></div><small>All 11 decades · 40/40 initial · 39/40 repeat · 86/88 wider checks</small></article><article class="studyItem strategy ">
+<b>R54 · Blend 14 · Growth and selection</b><strong>$792,241</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.557%"></i></div>
+<div>21.42% biggest drop</div><div>$192,764 after 10 years</div>
+<div class="studyTags"></div><small>All 11 decades · 28/40 initial · 38/40 repeat · Did not advance · 31/40 third round</small></article><article class="studyItem strategy ">
+<b>R47 · Blend 07 · Growth and selection</b><strong>$791,871</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.510%"></i></div>
+<div>21.49% biggest drop</div><div>$192,566 after 10 years</div>
+<div class="studyTags"></div><small>All 11 decades · 40/40 initial · 40/40 repeat · 83/88 wider checks · 37/40 third round</small></article><article class="studyItem strategy ">
+<b>R64 · Patient blend 10 · Fewer switches</b><strong>$791,646</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.482%"></i></div>
+<div>21.53% biggest drop</div><div>$192,391 after 10 years</div>
+<div class="studyTags"></div><small>All 11 decades · 40/40 initial · 37/40 repeat · 83/88 wider checks</small></article><article class="studyItem strategy ">
+<b>R63 · Patient blend 09 · Fewer switches</b><strong>$791,604</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.477%"></i></div>
+<div>21.53% biggest drop</div><div>$192,391 after 10 years</div>
+<div class="studyTags"></div><small>All 11 decades · 40/40 initial · 37/40 repeat · 83/88 wider checks</small></article><article class="studyItem strategy ">
+<b>R59 · Patient blend 05 · Fewer switches</b><strong>$790,988</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.399%"></i></div>
+<div>21.91% biggest drop</div><div>$191,477 after 10 years</div>
+<div class="studyTags"></div><small>All 11 decades · 38/40 initial · 35/40 repeat · Did not advance</small></article><article class="studyItem strategy ">
+<b>R60 · Patient blend 06 · Fewer switches</b><strong>$790,913</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.390%"></i></div>
+<div>21.91% biggest drop</div><div>$191,477 after 10 years</div>
+<div class="studyTags"></div><small>All 11 decades · 38/40 initial · 35/40 repeat · Did not advance</small></article><article class="studyItem strategy ">
+<b>R65 · Patient blend 11 · Fewer switches</b><strong>$790,251</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.307%"></i></div>
+<div>21.99% biggest drop</div><div>$191,036 after 10 years</div>
+<div class="studyTags"></div><small>All 11 decades · 38/40 initial · 35/40 repeat · Did not advance</small></article><article class="studyItem strategy ">
+<b>R66 · Patient blend 12 · Fewer switches</b><strong>$790,141</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.293%"></i></div>
+<div>21.99% biggest drop</div><div>$191,036 after 10 years</div>
+<div class="studyTags"></div><small>All 11 decades · 38/40 initial · 35/40 repeat · Did not advance</small></article><article class="studyItem strategy ">
+<b>R48 · Blend 08 · Growth and selection</b><strong>$790,069</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.284%"></i></div>
+<div>21.91% biggest drop</div><div>$191,477 after 10 years</div>
+<div class="studyTags"></div><small>All 11 decades · 38/40 initial · 40/40 repeat · Did not advance · 35/40 third round</small></article><article class="studyItem strategy ">
+<b>R41 · Blend 01 · Growth and selection</b><strong>$788,195</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.048%"></i></div>
+<div>24.51% biggest drop</div><div>$194,051 after 10 years</div>
+<div class="studyTags"></div><small>All 11 decades · 40/40 initial · 40/40 repeat · 85/88 wider checks · 39/40 third round</small></article><article class="studyItem strategy ">
+<b>R49 · Blend 09 · Growth and selection</b><strong>$787,678</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:98.983%"></i></div>
+<div>22.43% biggest drop</div><div>$189,988 after 10 years</div>
+<div class="studyTags"></div><small>All 11 decades · 32/40 initial · 38/40 repeat · Did not advance · 34/40 third round</small></article><article class="studyItem strategy ">
+<b>R42 · Blend 02 · Growth and selection</b><strong>$779,075</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:97.902%"></i></div>
+<div>23.17% biggest drop</div><div>$192,851 after 10 years</div>
+<div class="studyTags"></div><small>All 11 decades · 33/40 initial · 38/40 repeat · Did not advance · 34/40 third round</small></article><article class="studyItem strategy ">
+<b>R43 · Blend 03 · Growth and selection</b><strong>$766,009</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:96.260%"></i></div>
+<div>20.98% biggest drop</div><div>$190,771 after 10 years</div>
+<div class="studyTags"></div><small>All 11 decades · 21/40 initial · 27/40 repeat · Did not advance · 23/40 third round</small></article><article class="studyItem strategy ">
+<b>R44 · Blend 04 · Growth and selection</b><strong>$752,876</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:94.610%"></i></div>
+<div>19.53% biggest drop</div><div>$188,767 after 10 years</div>
+<div class="studyTags"><span class="lowLoss">Smallest 20-year drop</span></div><small>All 11 decades · 8/40 initial · 15/40 repeat · Did not advance · 14/40 third round</small></article></div></details></section><section id="switchReview" style="margin:22px 0"><h2>Should the strategy choose its own mix?</h2><p>We tried 18 ways to choose a model, pick a mix or adjust weights using earlier results. The highest balance from each group is shown below. None passed every trial. The finalist still leads this comparison.</p><div class="studyGrid"><article class="studyItem spy ">
+<b>SPY</b><strong>$607,519</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:76.558%"></i></div>
+<div>55.43% biggest drop</div><div>$174,459 after 10 years</div>
+<div class="studyTags"><span>SPY benchmark</span></div><small>Buy and hold</small></article><article class="studyItem strategy leader">
+<b>R01 · Growth finalist</b><strong>$793,545</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:100.000%"></i></div>
+<div>25.42% biggest drop</div><div>$194,873 after 10 years</div>
+<div class="studyTags"><span class="topAmount">★ Highest 20-year balance</span><span class="topAmount">★ Highest 10-year balance</span></div><small>All 11 decades · 40/40 trials · 40/40 repeat</small></article><article class="studyItem strategy ">
+<b>R26 · Model selection 04 · Strategy switch</b><strong>$740,455</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:93.310%"></i></div>
+<div>19.03% biggest drop</div><div>$186,605 after 10 years</div>
+<div class="studyTags"><span class="lowLoss">Smallest 20-year drop</span></div><small>All 11 decades · 6/40 trials · 3/40 repeat</small></article><article class="studyItem strategy ">
+<b>R32 · Mix selection 10 · Portfolio switch</b><strong>$729,976</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:91.989%"></i></div>
+<div>19.03% biggest drop</div><div>$185,231 after 10 years</div>
+<div class="studyTags"><span class="lowLoss">Smallest 20-year drop</span></div><small>All 11 decades · 5/40 trials · 3/40 repeat</small></article><article class="studyItem strategy ">
+<b>R40 · Adaptive weights 18 · Gradual mix</b><strong>$579,914</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:73.079%"></i></div>
+<div>22.05% biggest drop</div><div>$166,785 after 10 years</div>
+<div class="studyTags"></div><small>All 11 decades · 0/40 trials · 0/40 repeat</small></article></div><p>Fixed example with $10,000 upfront and $500 monthly. The 20-year results cover 2006–2025 and the 10-year results cover 2016–2025. Biggest drops cover 20 years. The repeat uses different costs and delays on the same historical data.</p><p>2009–2018 was the weak spot. The leading model selector beat SPY with monthly deposits in the median trial but trailed it without them. It traded more often than the finalist. Passing requires beating SPY both ways with a smaller drop across five trading calendars. The primary mix selector passed five of 40 trials and three of 40 repeats.</p><details><summary>Compare all 18 automatic approaches</summary><div class="studyGrid"><article class="studyItem strategy leader">
+<b>R26 · Model selection 04 · Strategy switch</b><strong>$740,455</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:100.000%"></i></div>
+<div>19.03% biggest drop</div><div>$186,605 after 10 years</div>
+<div class="studyTags"><span class="topAmount">★ Highest 20-year balance</span><span class="topAmount">★ Highest 10-year balance</span></div><small>All 11 decades · 6/40 trials · 3/40 repeat</small></article><article class="studyItem strategy ">
+<b>R24 · Model selection 02 · Strategy switch</b><strong>$736,938</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.525%"></i></div>
+<div>19.44% biggest drop</div><div>$185,974 after 10 years</div>
+<div class="studyTags"></div><small>All 11 decades · 6/40 trials · 3/40 repeat</small></article><article class="studyItem strategy ">
+<b>R32 · Mix selection 10 · Portfolio switch</b><strong>$729,976</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:98.585%"></i></div>
+<div>19.03% biggest drop</div><div>$185,231 after 10 years</div>
+<div class="studyTags"></div><small>All 11 decades · 5/40 trials · 3/40 repeat</small></article><article class="studyItem strategy ">
+<b>R30 · Mix selection 08 · Portfolio switch</b><strong>$727,772</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:98.287%"></i></div>
+<div>19.39% biggest drop</div><div>$184,599 after 10 years</div>
+<div class="studyTags"></div><small>All 11 decades · 5/40 trials · 3/40 repeat</small></article><article class="studyItem strategy ">
+<b>R28 · Model selection 06 · Strategy switch</b><strong>$674,169</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:91.048%"></i></div>
+<div>25.42% biggest drop</div><div>$178,902 after 10 years</div>
+<div class="studyTags"></div><small>All 11 decades · 0/40 trials · 1/40 repeat</small></article><article class="studyItem strategy ">
+<b>R34 · Mix selection 12 · Portfolio switch</b><strong>$671,391</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:90.673%"></i></div>
+<div>25.42% biggest drop</div><div>$178,214 after 10 years</div>
+<div class="studyTags"></div><small>All 11 decades · 0/40 trials · 1/40 repeat</small></article><article class="studyItem strategy ">
+<b>R23 · Model selection 01 · Strategy switch</b><strong>$659,394</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:89.053%"></i></div>
+<div>19.31% biggest drop</div><div>$171,743 after 10 years</div>
+<div class="studyTags"></div><small>All 11 decades · 0/40 trials · 0/40 repeat</small></article><article class="studyItem strategy ">
+<b>R29 · Mix selection 07 · Portfolio switch</b><strong>$658,142</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:88.883%"></i></div>
+<div>19.31% biggest drop</div><div>$171,728 after 10 years</div>
+<div class="studyTags"></div><small>All 11 decades · 0/40 trials · 0/40 repeat</small></article><article class="studyItem strategy ">
+<b>R25 · Model selection 03 · Strategy switch</b><strong>$610,852</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:82.497%"></i></div>
+<div>19.03% biggest drop</div><div>$163,081 after 10 years</div>
+<div class="studyTags"></div><small>All 11 decades · 0/40 trials · 0/40 repeat</small></article><article class="studyItem strategy ">
+<b>R31 · Mix selection 09 · Portfolio switch</b><strong>$610,852</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:82.497%"></i></div>
+<div>19.03% biggest drop</div><div>$163,081 after 10 years</div>
+<div class="studyTags"></div><small>All 11 decades · 0/40 trials · 0/40 repeat</small></article><article class="studyItem strategy ">
+<b>R27 · Model selection 05 · Strategy switch</b><strong>$609,197</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:82.273%"></i></div>
+<div>25.42% biggest drop</div><div>$166,982 after 10 years</div>
+<div class="studyTags"></div><small>All 11 decades · 0/40 trials · 0/40 repeat</small></article><article class="studyItem strategy ">
+<b>R33 · Mix selection 11 · Portfolio switch</b><strong>$597,658</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:80.715%"></i></div>
+<div>25.42% biggest drop</div><div>$165,085 after 10 years</div>
+<div class="studyTags"></div><small>All 11 decades · 0/40 trials · 0/40 repeat</small></article><article class="studyItem strategy ">
+<b>R40 · Adaptive weights 18 · Gradual mix</b><strong>$579,914</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:78.319%"></i></div>
+<div>22.05% biggest drop</div><div>$166,785 after 10 years</div>
+<div class="studyTags"></div><small>All 11 decades · 0/40 trials · 0/40 repeat</small></article><article class="studyItem strategy ">
+<b>R38 · Adaptive weights 16 · Gradual mix</b><strong>$578,930</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:78.186%"></i></div>
+<div>19.25% biggest drop</div><div>$165,013 after 10 years</div>
+<div class="studyTags"></div><small>All 11 decades · 0/40 trials · 0/40 repeat</small></article><article class="studyItem strategy ">
+<b>R36 · Adaptive weights 14 · Gradual mix</b><strong>$578,364</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:78.109%"></i></div>
+<div>19.19% biggest drop</div><div>$166,577 after 10 years</div>
+<div class="studyTags"></div><small>All 11 decades · 0/40 trials · 0/40 repeat</small></article><article class="studyItem strategy ">
+<b>R37 · Adaptive weights 15 · Gradual mix</b><strong>$536,596</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:72.468%"></i></div>
+<div>18.96% biggest drop</div><div>$159,524 after 10 years</div>
+<div class="studyTags"></div><small>All 11 decades · 0/40 trials · 0/40 repeat</small></article><article class="studyItem strategy ">
+<b>R35 · Adaptive weights 13 · Gradual mix</b><strong>$536,335</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:72.433%"></i></div>
+<div>18.82% biggest drop</div><div>$159,769 after 10 years</div>
+<div class="studyTags"></div><small>All 11 decades · 0/40 trials · 0/40 repeat</small></article><article class="studyItem strategy ">
+<b>R39 · Adaptive weights 17 · Gradual mix</b><strong>$529,388</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:71.495%"></i></div>
+<div>18.65% biggest drop</div><div>$157,106 after 10 years</div>
+<div class="studyTags"><span class="lowLoss">Smallest 20-year drop</span></div><small>All 11 decades · 0/40 trials · 0/40 repeat</small></article></div></details></section><section id="mixReview" style="margin:22px 0"><h2>Does switching to a safer model help?</h2>
 <p>We compared 15 adaptive mixes and five fixed mixes. Two adaptive mixes beat SPY across all 11 overlapping decades in both sets of randomized trials. Each missed one wider check. The growth finalist passed all 88, so we kept it.</p>
-<p>Our better adaptive result reduced the biggest drop by 0.27 percentage points and gave up $11,780 over 20 years. Neither mix reached our 10–15% goal.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px"><div style="padding:14px;background:#132742;border:1px solid #405a7b;border-radius:14px"><b style="color:#a8c9ff">SPY</b><br><strong style="font-size:1.3rem">$607,519</strong> · 20 years<br><span style="color:#65ebcb">55.43% biggest drop</span><br>$174,459 · 10 years<br>Benchmark</div><div style="padding:14px;background:#132742;border:1px solid #405a7b;border-radius:14px"><b style="color:#a8c9ff">R01 · Growth finalist</b><br><strong style="font-size:1.3rem">$793,545</strong> · 20 years<br><span style="color:#65ebcb">25.42% biggest drop</span><br>$194,873 · 10 years<br>40/40 initial · 40/40 repeat · 88/88 wider</div><div style="padding:14px;background:#132742;border:1px solid #405a7b;border-radius:14px"><b style="color:#a8c9ff">R18 · Adaptive 16 · Flexible defense</b><br><strong style="font-size:1.3rem">$781,765</strong> · 20 years<br><span style="color:#65ebcb">25.15% biggest drop</span><br>$192,582 · 10 years<br>40/40 initial · 40/40 repeat · 87/88 wider</div><div style="padding:14px;background:#132742;border:1px solid #405a7b;border-radius:14px"><b style="color:#a8c9ff">R13 · Adaptive 11 · Flexible defense</b><br><strong style="font-size:1.3rem">$781,293</strong> · 20 years<br><span style="color:#65ebcb">25.30% biggest drop</span><br>$192,487 · 10 years<br>40/40 initial · 40/40 repeat · 87/88 wider</div><div style="padding:14px;background:#132742;border:1px solid #405a7b;border-radius:14px"><b style="color:#a8c9ff">R02 · Lower-risk model</b><br><strong style="font-size:1.3rem">$309,787</strong> · 20 years<br><span style="color:#65ebcb">14.50% biggest drop</span><br>$119,776 · 10 years<br>0/40 initial · 0/40 repeat · Did not advance</div></div><p>Fixed example with $10,000 upfront and $500 monthly. Balances cover 2016–2025 and 2006–2025. Drops cover 20 years. Figures are medians from the initial trials. The repeat changes costs and delays on the same historical prices.</p><p>Each pass required higher ending balances with and without deposits and smaller declines than SPY on five trading calendars across all 11 decades. Costs varied from 0.50% to 1% per traded side with 3–10 sessions of delay. Both misses came in 2009–2018 on the fourth calendar at 1% per side and a ten-session delay. Without monthly deposits, both mixes finished behind SPY. With deposits, both finished ahead. The planned primary mix passed 29 of 40 initial trials. We chose the two highlighted mixes after seeing results, so they need independent testing.</p><details><summary>All 20 mixes by ending balance</summary><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px"><div style="padding:14px;background:#132742;border:1px solid #405a7b;border-radius:14px"><b style="color:#a8c9ff">R18 · Adaptive 16 · Flexible defense</b><br><strong style="font-size:1.3rem">$781,765</strong> · 20 years<br><span style="color:#65ebcb">25.15% biggest drop</span><br>$192,582 · 10 years<br>40/40 initial · 40/40 repeat · 87/88 wider</div><div style="padding:14px;background:#132742;border:1px solid #405a7b;border-radius:14px"><b style="color:#a8c9ff">R13 · Adaptive 11 · Flexible defense</b><br><strong style="font-size:1.3rem">$781,293</strong> · 20 years<br><span style="color:#65ebcb">25.30% biggest drop</span><br>$192,487 · 10 years<br>40/40 initial · 40/40 repeat · 87/88 wider</div><div style="padding:14px;background:#132742;border:1px solid #405a7b;border-radius:14px"><b style="color:#a8c9ff">R19 · Adaptive 17 · Flexible defense</b><br><strong style="font-size:1.3rem">$770,530</strong> · 20 years<br><span style="color:#65ebcb">24.85% biggest drop</span><br>$190,781 · 10 years<br>39/40 initial · 39/40 repeat · Did not advance</div><div style="padding:14px;background:#132742;border:1px solid #405a7b;border-radius:14px"><b style="color:#a8c9ff">R08 · Adaptive 06 · Flexible defense</b><br><strong style="font-size:1.3rem">$769,607</strong> · 20 years<br><span style="color:#65ebcb">25.05% biggest drop</span><br>$190,973 · 10 years<br>39/40 initial · 39/40 repeat · Did not advance</div><div style="padding:14px;background:#132742;border:1px solid #405a7b;border-radius:14px"><b style="color:#a8c9ff">R14 · Adaptive 12 · Flexible defense</b><br><strong style="font-size:1.3rem">$769,096</strong> · 20 years<br><span style="color:#65ebcb">25.10% biggest drop</span><br>$190,281 · 10 years<br>39/40 initial · 39/40 repeat · Did not advance</div><div style="padding:14px;background:#132742;border:1px solid #405a7b;border-radius:14px"><b style="color:#a8c9ff">R03 · Fixed 01 · Constant mix</b><br><strong style="font-size:1.3rem">$754,683</strong> · 20 years<br><span style="color:#65ebcb">24.71% biggest drop</span><br>$189,558 · 10 years<br>31/40 initial · 33/40 repeat · Did not advance</div><div style="padding:14px;background:#132742;border:1px solid #405a7b;border-radius:14px"><b style="color:#a8c9ff">R20 · Adaptive 18 · Flexible defense</b><br><strong style="font-size:1.3rem">$749,904</strong> · 20 years<br><span style="color:#65ebcb">24.56% biggest drop</span><br>$187,521 · 10 years<br>28/40 initial · 31/40 repeat · Did not advance</div><div style="padding:14px;background:#132742;border:1px solid #405a7b;border-radius:14px"><b style="color:#a8c9ff">R09 · Adaptive 07 · Flexible defense</b><br><strong style="font-size:1.3rem">$748,330</strong> · 20 years<br><span style="color:#65ebcb">24.75% biggest drop</span><br>$187,638 · 10 years<br>32/40 initial · 33/40 repeat · Did not advance</div><div style="padding:14px;background:#132742;border:1px solid #405a7b;border-radius:14px"><b style="color:#a8c9ff">R15 · Adaptive 13 · Flexible defense</b><br><strong style="font-size:1.3rem">$747,234</strong> · 20 years<br><span style="color:#65ebcb">24.81% biggest drop</span><br>$186,834 · 10 years<br>35/40 initial · 34/40 repeat · Did not advance</div><div style="padding:14px;background:#132742;border:1px solid #405a7b;border-radius:14px"><b style="color:#a8c9ff">R10 · Adaptive 08 · Flexible defense</b><br><strong style="font-size:1.3rem">$735,998</strong> · 20 years<br><span style="color:#65ebcb">24.13% biggest drop</span><br>$186,186 · 10 years<br>29/40 initial · 31/40 repeat · Did not advance</div><div style="padding:14px;background:#132742;border:1px solid #405a7b;border-radius:14px"><b style="color:#a8c9ff">R04 · Fixed 02 · Constant mix</b><br><strong style="font-size:1.3rem">$720,315</strong> · 20 years<br><span style="color:#65ebcb">24.00% biggest drop</span><br>$184,480 · 10 years<br>14/40 initial · 21/40 repeat · Did not advance</div><div style="padding:14px;background:#132742;border:1px solid #405a7b;border-radius:14px"><b style="color:#a8c9ff">R21 · Adaptive 19 · Flexible defense</b><br><strong style="font-size:1.3rem">$709,246</strong> · 20 years<br><span style="color:#65ebcb">23.78% biggest drop</span><br>$180,993 · 10 years<br>16/40 initial · 25/40 repeat · Did not advance</div><div style="padding:14px;background:#132742;border:1px solid #405a7b;border-radius:14px"><b style="color:#a8c9ff">R16 · Adaptive 14 · Flexible defense</b><br><strong style="font-size:1.3rem">$696,394</strong> · 20 years<br><span style="color:#65ebcb">24.11% biggest drop</span><br>$180,116 · 10 years<br>18/40 initial · 27/40 repeat · Did not advance</div><div style="padding:14px;background:#132742;border:1px solid #405a7b;border-radius:14px"><b style="color:#a8c9ff">R11 · Adaptive 09 · Flexible defense</b><br><strong style="font-size:1.3rem">$684,194</strong> · 20 years<br><span style="color:#65ebcb">22.79% biggest drop</span><br>$178,250 · 10 years<br>14/40 initial · 19/40 repeat · Did not advance</div><div style="padding:14px;background:#132742;border:1px solid #405a7b;border-radius:14px"><b style="color:#a8c9ff">R05 · Fixed 03 · Constant mix</b><br><strong style="font-size:1.3rem">$672,502</strong> · 20 years<br><span style="color:#65ebcb">22.71% biggest drop</span><br>$178,181 · 10 years<br>6/40 initial · 8/40 repeat · Did not advance</div><div style="padding:14px;background:#132742;border:1px solid #405a7b;border-radius:14px"><b style="color:#a8c9ff">R22 · Adaptive 20 · Flexible defense</b><br><strong style="font-size:1.3rem">$651,655</strong> · 20 years<br><span style="color:#65ebcb">22.59% biggest drop</span><br>$172,197 · 10 years<br>5/40 initial · 9/40 repeat · Did not advance</div><div style="padding:14px;background:#132742;border:1px solid #405a7b;border-radius:14px"><b style="color:#a8c9ff">R17 · Adaptive 15 · Flexible defense</b><br><strong style="font-size:1.3rem">$633,141</strong> · 20 years<br><span style="color:#65ebcb">23.33% biggest drop</span><br>$168,815 · 10 years<br>4/40 initial · 5/40 repeat · Did not advance</div><div style="padding:14px;background:#132742;border:1px solid #405a7b;border-radius:14px"><b style="color:#a8c9ff">R12 · Adaptive 10 · Flexible defense</b><br><strong style="font-size:1.3rem">$607,904</strong> · 20 years<br><span style="color:#65ebcb">22.22% biggest drop</span><br>$166,441 · 10 years<br>2/40 initial · 2/40 repeat · Did not advance</div><div style="padding:14px;background:#132742;border:1px solid #405a7b;border-radius:14px"><b style="color:#a8c9ff">R06 · Fixed 04 · Constant mix</b><br><strong style="font-size:1.3rem">$546,460</strong> · 20 years<br><span style="color:#65ebcb">19.94% biggest drop</span><br>$161,133 · 10 years<br>0/40 initial · 0/40 repeat · Did not advance</div><div style="padding:14px;background:#132742;border:1px solid #405a7b;border-radius:14px"><b style="color:#a8c9ff">R07 · Fixed 05 · Constant mix</b><br><strong style="font-size:1.3rem">$409,087</strong> · 20 years<br><span style="color:#65ebcb">16.44% biggest drop</span><br>$138,619 · 10 years<br>0/40 initial · 0/40 repeat · Did not advance</div></div></details></section><section style="margin:24px 0" id="riskReview"><h2>Can we reduce the biggest loss?</h2>
+<p>Our better adaptive result reduced the biggest drop by 0.27 percentage points and gave up $11,780 over 20 years. Neither mix reached our 10–15% goal.</p><div class="studyGrid"><article class="studyItem spy ">
+<b>SPY</b><strong>$607,519</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:76.558%"></i></div>
+<div>55.43% biggest drop</div><div>$174,459 after 10 years</div>
+<div class="studyTags"><span>SPY benchmark</span></div><small>Buy and hold</small></article><article class="studyItem strategy leader">
+<b>R01 · Growth finalist</b><strong>$793,545</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:100.000%"></i></div>
+<div>25.42% biggest drop</div><div>$194,873 after 10 years</div>
+<div class="studyTags"><span class="topAmount">★ Highest 20-year balance</span><span class="topAmount">★ Highest 10-year balance</span></div><small>40/40 initial · 40/40 repeat · 88/88 wider</small></article><article class="studyItem strategy ">
+<b>R18 · Adaptive 16 · Flexible defense</b><strong>$781,765</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:98.516%"></i></div>
+<div>25.15% biggest drop</div><div>$192,582 after 10 years</div>
+<div class="studyTags"></div><small>40/40 initial · 40/40 repeat · 87/88 wider</small></article><article class="studyItem strategy ">
+<b>R13 · Adaptive 11 · Flexible defense</b><strong>$781,293</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:98.456%"></i></div>
+<div>25.30% biggest drop</div><div>$192,487 after 10 years</div>
+<div class="studyTags"></div><small>40/40 initial · 40/40 repeat · 87/88 wider</small></article><article class="studyItem strategy ">
+<b>R02 · Lower-risk model</b><strong>$309,787</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:39.038%"></i></div>
+<div>14.50% biggest drop</div><div>$119,776 after 10 years</div>
+<div class="studyTags"><span class="lowLoss">Smallest 20-year drop</span></div><small>0/40 initial · 0/40 repeat · Did not advance</small></article></div><p>Fixed example with $10,000 upfront and $500 monthly. Balances cover 2016–2025 and 2006–2025. Drops cover 20 years. Figures are medians from the initial trials. The repeat changes costs and delays on the same historical prices.</p><p>Each pass required higher ending balances with and without deposits and smaller declines than SPY on five trading calendars across all 11 decades. Costs varied from 0.50% to 1% per traded side with 3–10 sessions of delay. Both misses came in 2009–2018 on the fourth calendar at 1% per side and a ten-session delay. Without monthly deposits, both mixes finished behind SPY. With deposits, both finished ahead. The planned primary mix passed 29 of 40 initial trials. We chose the two highlighted mixes after seeing results, so they need independent testing.</p><details><summary>All 20 mixes by ending balance</summary><div class="studyGrid"><article class="studyItem strategy leader">
+<b>R18 · Adaptive 16 · Flexible defense</b><strong>$781,765</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:100.000%"></i></div>
+<div>25.15% biggest drop</div><div>$192,582 after 10 years</div>
+<div class="studyTags"><span class="topAmount">★ Highest 20-year balance</span><span class="topAmount">★ Highest 10-year balance</span></div><small>40/40 initial · 40/40 repeat · 87/88 wider</small></article><article class="studyItem strategy ">
+<b>R13 · Adaptive 11 · Flexible defense</b><strong>$781,293</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.940%"></i></div>
+<div>25.30% biggest drop</div><div>$192,487 after 10 years</div>
+<div class="studyTags"></div><small>40/40 initial · 40/40 repeat · 87/88 wider</small></article><article class="studyItem strategy ">
+<b>R19 · Adaptive 17 · Flexible defense</b><strong>$770,530</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:98.563%"></i></div>
+<div>24.85% biggest drop</div><div>$190,781 after 10 years</div>
+<div class="studyTags"></div><small>39/40 initial · 39/40 repeat · Did not advance</small></article><article class="studyItem strategy ">
+<b>R08 · Adaptive 06 · Flexible defense</b><strong>$769,607</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:98.445%"></i></div>
+<div>25.05% biggest drop</div><div>$190,973 after 10 years</div>
+<div class="studyTags"></div><small>39/40 initial · 39/40 repeat · Did not advance</small></article><article class="studyItem strategy ">
+<b>R14 · Adaptive 12 · Flexible defense</b><strong>$769,096</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:98.379%"></i></div>
+<div>25.10% biggest drop</div><div>$190,281 after 10 years</div>
+<div class="studyTags"></div><small>39/40 initial · 39/40 repeat · Did not advance</small></article><article class="studyItem strategy ">
+<b>R03 · Fixed 01 · Constant mix</b><strong>$754,683</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:96.536%"></i></div>
+<div>24.71% biggest drop</div><div>$189,558 after 10 years</div>
+<div class="studyTags"></div><small>31/40 initial · 33/40 repeat · Did not advance</small></article><article class="studyItem strategy ">
+<b>R20 · Adaptive 18 · Flexible defense</b><strong>$749,904</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:95.924%"></i></div>
+<div>24.56% biggest drop</div><div>$187,521 after 10 years</div>
+<div class="studyTags"></div><small>28/40 initial · 31/40 repeat · Did not advance</small></article><article class="studyItem strategy ">
+<b>R09 · Adaptive 07 · Flexible defense</b><strong>$748,330</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:95.723%"></i></div>
+<div>24.75% biggest drop</div><div>$187,638 after 10 years</div>
+<div class="studyTags"></div><small>32/40 initial · 33/40 repeat · Did not advance</small></article><article class="studyItem strategy ">
+<b>R15 · Adaptive 13 · Flexible defense</b><strong>$747,234</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:95.583%"></i></div>
+<div>24.81% biggest drop</div><div>$186,834 after 10 years</div>
+<div class="studyTags"></div><small>35/40 initial · 34/40 repeat · Did not advance</small></article><article class="studyItem strategy ">
+<b>R10 · Adaptive 08 · Flexible defense</b><strong>$735,998</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:94.146%"></i></div>
+<div>24.13% biggest drop</div><div>$186,186 after 10 years</div>
+<div class="studyTags"></div><small>29/40 initial · 31/40 repeat · Did not advance</small></article><article class="studyItem strategy ">
+<b>R04 · Fixed 02 · Constant mix</b><strong>$720,315</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:92.140%"></i></div>
+<div>24.00% biggest drop</div><div>$184,480 after 10 years</div>
+<div class="studyTags"></div><small>14/40 initial · 21/40 repeat · Did not advance</small></article><article class="studyItem strategy ">
+<b>R21 · Adaptive 19 · Flexible defense</b><strong>$709,246</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:90.724%"></i></div>
+<div>23.78% biggest drop</div><div>$180,993 after 10 years</div>
+<div class="studyTags"></div><small>16/40 initial · 25/40 repeat · Did not advance</small></article><article class="studyItem strategy ">
+<b>R16 · Adaptive 14 · Flexible defense</b><strong>$696,394</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:89.080%"></i></div>
+<div>24.11% biggest drop</div><div>$180,116 after 10 years</div>
+<div class="studyTags"></div><small>18/40 initial · 27/40 repeat · Did not advance</small></article><article class="studyItem strategy ">
+<b>R11 · Adaptive 09 · Flexible defense</b><strong>$684,194</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:87.519%"></i></div>
+<div>22.79% biggest drop</div><div>$178,250 after 10 years</div>
+<div class="studyTags"></div><small>14/40 initial · 19/40 repeat · Did not advance</small></article><article class="studyItem strategy ">
+<b>R05 · Fixed 03 · Constant mix</b><strong>$672,502</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:86.024%"></i></div>
+<div>22.71% biggest drop</div><div>$178,181 after 10 years</div>
+<div class="studyTags"></div><small>6/40 initial · 8/40 repeat · Did not advance</small></article><article class="studyItem strategy ">
+<b>R22 · Adaptive 20 · Flexible defense</b><strong>$651,655</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:83.357%"></i></div>
+<div>22.59% biggest drop</div><div>$172,197 after 10 years</div>
+<div class="studyTags"></div><small>5/40 initial · 9/40 repeat · Did not advance</small></article><article class="studyItem strategy ">
+<b>R17 · Adaptive 15 · Flexible defense</b><strong>$633,141</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:80.989%"></i></div>
+<div>23.33% biggest drop</div><div>$168,815 after 10 years</div>
+<div class="studyTags"></div><small>4/40 initial · 5/40 repeat · Did not advance</small></article><article class="studyItem strategy ">
+<b>R12 · Adaptive 10 · Flexible defense</b><strong>$607,904</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:77.760%"></i></div>
+<div>22.22% biggest drop</div><div>$166,441 after 10 years</div>
+<div class="studyTags"></div><small>2/40 initial · 2/40 repeat · Did not advance</small></article><article class="studyItem strategy ">
+<b>R06 · Fixed 04 · Constant mix</b><strong>$546,460</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:69.901%"></i></div>
+<div>19.94% biggest drop</div><div>$161,133 after 10 years</div>
+<div class="studyTags"></div><small>0/40 initial · 0/40 repeat · Did not advance</small></article><article class="studyItem strategy ">
+<b>R07 · Fixed 05 · Constant mix</b><strong>$409,087</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:52.329%"></i></div>
+<div>16.44% biggest drop</div><div>$138,619 after 10 years</div>
+<div class="studyTags"><span class="lowLoss">Smallest 20-year drop</span></div><small>0/40 initial · 0/40 repeat · Did not advance</small></article></div></details></section><section style="margin:24px 0" id="riskReview"><h2>Can we reduce the biggest loss?</h2>
 <p>We tried 39 changes. The lowest drawdown among models passing all three checks took the 20-year drop from 26.01% to 25.42% and cost $7,771 in ending balance. This candidate also passed all 40 repeat trials with different costs and delays. We kept the reference unchanged.</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));gap:12px;margin:14px 0"><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
-<b style="color:#a6c9ff">SPY</b><br><strong style="font-size:1.35rem">$607,519</strong> in 20 years<br>
-<span style="color:#62e6cc">55.43% biggest drop</span><br>$174,459 in 10 years<br>Benchmark</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
-<b style="color:#a6c9ff">B01 · Growth baseline with protection</b><br><strong style="font-size:1.35rem">$801,316</strong> in 20 years<br>
-<span style="color:#62e6cc">26.01% biggest drop</span><br>$195,378 in 10 years<br>40/40 trials passed all 11 periods · 88/88 wider checks</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
-<b style="color:#a6c9ff">R01 · Growth finalist</b><br><strong style="font-size:1.35rem">$793,545</strong> in 20 years<br>
-<span style="color:#62e6cc">25.42% biggest drop</span><br>$194,873 in 10 years<br>40/40 trials passed all 11 periods · 88/88 wider checks</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
-<b style="color:#a6c9ff">R02 · Lower-risk model</b><br><strong style="font-size:1.35rem">$309,787</strong> in 20 years<br>
-<span style="color:#62e6cc">14.50% biggest drop</span><br>$119,776 in 10 years<br>0/40 trials passed all 11 periods · No wider check</div></div>
-<p>All four examples start with $10,000 plus $500 each month. These four examples use fixed deposits regardless of calculator settings. We show middle results for 2016–2025 and 2006–2025. The smallest drop came with a lower balance than SPY.</p><p>To pass, a model had to beat SPY with and without deposits and fall less on all five trading calendars in each of 11 overlapping ten-year windows. Costs ranged from 0.50% to 1% per side and delays from three to ten sessions. Only candidates passing all 40 trials advanced to 88 wider checks. We repeated selected tests on the same market years, so these are still historical comparisons.</p><details><summary>Compare all 39 candidates by 20-year balance</summary><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));gap:12px;margin:14px 0"><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
-<b style="color:#a6c9ff">R01 · Growth finalist</b><br><strong style="font-size:1.35rem">$793,545</strong> in 20 years<br>
-<span style="color:#62e6cc">25.42% biggest drop</span><br>$194,873 in 10 years<br>40/40 trials passed all 11 periods · 88/88 wider checks</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
-<b style="color:#a6c9ff">D22 · Warning response</b><br><strong style="font-size:1.35rem">$793,318</strong> in 20 years<br>
-<span style="color:#62e6cc">25.85% biggest drop</span><br>$194,383 in 10 years<br>40/40 trials passed all 11 periods · 88/88 wider checks</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
-<b style="color:#a6c9ff">D12 · Sustained weakness</b><br><strong style="font-size:1.35rem">$789,959</strong> in 20 years<br>
-<span style="color:#62e6cc">25.64% biggest drop</span><br>$193,519 in 10 years<br>40/40 trials passed all 11 periods · 88/88 wider checks</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
-<b style="color:#a6c9ff">D23 · Warning response</b><br><strong style="font-size:1.35rem">$786,948</strong> in 20 years<br>
-<span style="color:#62e6cc">25.71% biggest drop</span><br>$193,492 in 10 years<br>40/40 trials passed all 11 periods · 85/88 wider checks</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
-<b style="color:#a6c9ff">D30 · Layered defense</b><br><strong style="font-size:1.35rem">$786,022</strong> in 20 years<br>
-<span style="color:#62e6cc">24.80% biggest drop</span><br>$194,295 in 10 years<br>40/40 trials passed all 11 periods · 85/88 wider checks</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
-<b style="color:#a6c9ff">D17 · Steady reserve</b><br><strong style="font-size:1.35rem">$783,105</strong> in 20 years<br>
-<span style="color:#62e6cc">24.48% biggest drop</span><br>$194,092 in 10 years<br>39/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
-<b style="color:#a6c9ff">D27 · Layered defense</b><br><strong style="font-size:1.35rem">$782,778</strong> in 20 years<br>
-<span style="color:#62e6cc">25.02% biggest drop</span><br>$192,976 in 10 years<br>40/40 trials passed all 11 periods · 87/88 wider checks</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
-<b style="color:#a6c9ff">D24 · Warning response</b><br><strong style="font-size:1.35rem">$781,033</strong> in 20 years<br>
-<span style="color:#62e6cc">25.50% biggest drop</span><br>$192,870 in 10 years<br>38/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
-<b style="color:#a6c9ff">D34 · Layered defense</b><br><strong style="font-size:1.35rem">$780,230</strong> in 20 years<br>
-<span style="color:#62e6cc">24.17% biggest drop</span><br>$193,837 in 10 years<br>38/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
-<b style="color:#a6c9ff">D13 · Sustained weakness</b><br><strong style="font-size:1.35rem">$776,809</strong> in 20 years<br>
-<span style="color:#62e6cc">25.07% biggest drop</span><br>$191,805 in 10 years<br>40/40 trials passed all 11 periods · 87/88 wider checks</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
-<b style="color:#a6c9ff">D31 · Layered defense</b><br><strong style="font-size:1.35rem">$775,031</strong> in 20 years<br>
-<span style="color:#62e6cc">24.40% biggest drop</span><br>$192,393 in 10 years<br>39/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
-<b style="color:#a6c9ff">D25 · Warning response</b><br><strong style="font-size:1.35rem">$774,930</strong> in 20 years<br>
-<span style="color:#62e6cc">25.31% biggest drop</span><br>$192,053 in 10 years<br>34/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
-<b style="color:#a6c9ff">D35 · Layered defense</b><br><strong style="font-size:1.35rem">$769,470</strong> in 20 years<br>
-<span style="color:#62e6cc">23.75% biggest drop</span><br>$191,747 in 10 years<br>37/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
-<b style="color:#a6c9ff">D28 · Layered defense</b><br><strong style="font-size:1.35rem">$767,913</strong> in 20 years<br>
-<span style="color:#62e6cc">24.46% biggest drop</span><br>$191,247 in 10 years<br>40/40 trials passed all 11 periods · 84/88 wider checks</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
-<b style="color:#a6c9ff">D26 · Warning response</b><br><strong style="font-size:1.35rem">$762,829</strong> in 20 years<br>
-<span style="color:#62e6cc">24.90% biggest drop</span><br>$190,293 in 10 years<br>23/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
-<b style="color:#a6c9ff">D32 · Layered defense</b><br><strong style="font-size:1.35rem">$761,688</strong> in 20 years<br>
-<span style="color:#62e6cc">23.91% biggest drop</span><br>$190,654 in 10 years<br>38/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
-<b style="color:#a6c9ff">D14 · Sustained weakness</b><br><strong style="font-size:1.35rem">$759,768</strong> in 20 years<br>
-<span style="color:#62e6cc">24.61% biggest drop</span><br>$189,942 in 10 years<br>40/40 trials passed all 11 periods · 84/88 wider checks</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
-<b style="color:#a6c9ff">D36 · Layered defense</b><br><strong style="font-size:1.35rem">$758,246</strong> in 20 years<br>
-<span style="color:#62e6cc">23.29% biggest drop</span><br>$190,046 in 10 years<br>31/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
-<b style="color:#a6c9ff">D18 · Steady reserve</b><br><strong style="font-size:1.35rem">$755,442</strong> in 20 years<br>
-<span style="color:#62e6cc">22.95% biggest drop</span><br>$192,578 in 10 years<br>11/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
-<b style="color:#a6c9ff">D29 · Layered defense</b><br><strong style="font-size:1.35rem">$752,311</strong> in 20 years<br>
-<span style="color:#62e6cc">24.02% biggest drop</span><br>$189,409 in 10 years<br>35/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
-<b style="color:#a6c9ff">D33 · Layered defense</b><br><strong style="font-size:1.35rem">$744,720</strong> in 20 years<br>
-<span style="color:#62e6cc">23.43% biggest drop</span><br>$188,839 in 10 years<br>29/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
-<b style="color:#a6c9ff">D15 · Sustained weakness</b><br><strong style="font-size:1.35rem">$744,430</strong> in 20 years<br>
-<span style="color:#62e6cc">24.23% biggest drop</span><br>$188,099 in 10 years<br>35/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
-<b style="color:#a6c9ff">D37 · Layered defense</b><br><strong style="font-size:1.35rem">$738,943</strong> in 20 years<br>
-<span style="color:#62e6cc">22.88% biggest drop</span><br>$188,313 in 10 years<br>23/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
-<b style="color:#a6c9ff">D19 · Steady reserve</b><br><strong style="font-size:1.35rem">$727,553</strong> in 20 years<br>
-<span style="color:#62e6cc">21.42% biggest drop</span><br>$191,062 in 10 years<br>0/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
-<b style="color:#a6c9ff">D16 · Sustained weakness</b><br><strong style="font-size:1.35rem">$717,812</strong> in 20 years<br>
-<span style="color:#62e6cc">23.56% biggest drop</span><br>$184,298 in 10 years<br>24/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
-<b style="color:#a6c9ff">D20 · Steady reserve</b><br><strong style="font-size:1.35rem">$703,721</strong> in 20 years<br>
-<span style="color:#62e6cc">20.01% biggest drop</span><br>$189,208 in 10 years<br>0/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
-<b style="color:#a6c9ff">D21 · Steady reserve</b><br><strong style="font-size:1.35rem">$650,893</strong> in 20 years<br>
-<span style="color:#62e6cc">17.52% biggest drop</span><br>$185,593 in 10 years<br>0/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
-<b style="color:#a6c9ff">D05 · Risk budget</b><br><strong style="font-size:1.35rem">$544,875</strong> in 20 years<br>
-<span style="color:#62e6cc">20.60% biggest drop</span><br>$159,461 in 10 years<br>0/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
-<b style="color:#a6c9ff">D11 · Risk budget</b><br><strong style="font-size:1.35rem">$543,885</strong> in 20 years<br>
-<span style="color:#62e6cc">19.18% biggest drop</span><br>$155,442 in 10 years<br>0/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
-<b style="color:#a6c9ff">D04 · Risk budget</b><br><strong style="font-size:1.35rem">$509,145</strong> in 20 years<br>
-<span style="color:#62e6cc">19.58% biggest drop</span><br>$150,976 in 10 years<br>0/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
-<b style="color:#a6c9ff">D10 · Risk budget</b><br><strong style="font-size:1.35rem">$498,952</strong> in 20 years<br>
-<span style="color:#62e6cc">18.93% biggest drop</span><br>$146,089 in 10 years<br>0/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
-<b style="color:#a6c9ff">D09 · Risk budget</b><br><strong style="font-size:1.35rem">$474,692</strong> in 20 years<br>
-<span style="color:#62e6cc">16.86% biggest drop</span><br>$145,930 in 10 years<br>0/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
-<b style="color:#a6c9ff">D03 · Risk budget</b><br><strong style="font-size:1.35rem">$450,700</strong> in 20 years<br>
-<span style="color:#62e6cc">18.32% biggest drop</span><br>$146,469 in 10 years<br>0/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
-<b style="color:#a6c9ff">D08 · Risk budget</b><br><strong style="font-size:1.35rem">$419,589</strong> in 20 years<br>
-<span style="color:#62e6cc">16.86% biggest drop</span><br>$133,518 in 10 years<br>0/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
-<b style="color:#a6c9ff">D07 · Risk budget</b><br><strong style="font-size:1.35rem">$411,191</strong> in 20 years<br>
-<span style="color:#62e6cc">15.38% biggest drop</span><br>$134,825 in 10 years<br>0/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
-<b style="color:#a6c9ff">D02 · Risk budget</b><br><strong style="font-size:1.35rem">$407,024</strong> in 20 years<br>
-<span style="color:#62e6cc">16.78% biggest drop</span><br>$136,732 in 10 years<br>0/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
-<b style="color:#a6c9ff">D01 · Risk budget</b><br><strong style="font-size:1.35rem">$371,436</strong> in 20 years<br>
-<span style="color:#62e6cc">15.89% biggest drop</span><br>$132,392 in 10 years<br>0/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
-<b style="color:#a6c9ff">D06 · Risk budget</b><br><strong style="font-size:1.35rem">$331,746</strong> in 20 years<br>
-<span style="color:#62e6cc">15.21% biggest drop</span><br>$119,253 in 10 years<br>0/40 trials passed all 11 periods · No wider check</div><div style="background:#142746;border:1px solid #345074;border-radius:14px;padding:14px;overflow-wrap:anywhere">
-<b style="color:#a6c9ff">R02 · Lower-risk model</b><br><strong style="font-size:1.35rem">$309,787</strong> in 20 years<br>
-<span style="color:#62e6cc">14.50% biggest drop</span><br>$119,776 in 10 years<br>0/40 trials passed all 11 periods · No wider check</div></div></details></section><span class="tag">Previous study · Simulations only</span><h1>Could we reduce losses and still beat SPY?</h1>
+<div class="studyGrid"><article class="studyItem spy ">
+<b>SPY</b><strong>$607,519</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:75.815%"></i></div>
+<div>55.43% biggest drop</div><div>$174,459 after 10 years</div>
+<div class="studyTags"><span>SPY benchmark</span></div><small>Buy and hold</small></article><article class="studyItem strategy leader">
+<b>B01 · Growth baseline with protection</b><strong>$801,316</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:100.000%"></i></div>
+<div>26.01% biggest drop</div><div>$195,378 after 10 years</div>
+<div class="studyTags"><span class="topAmount">★ Highest 20-year balance</span><span class="topAmount">★ Highest 10-year balance</span></div><small>40/40 trials passed all 11 periods · 88/88 wider checks</small></article><article class="studyItem strategy ">
+<b>R01 · Growth finalist</b><strong>$793,545</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.030%"></i></div>
+<div>25.42% biggest drop</div><div>$194,873 after 10 years</div>
+<div class="studyTags"></div><small>40/40 trials passed all 11 periods · 88/88 wider checks</small></article><article class="studyItem strategy ">
+<b>R02 · Lower-risk model</b><strong>$309,787</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:38.660%"></i></div>
+<div>14.50% biggest drop</div><div>$119,776 after 10 years</div>
+<div class="studyTags"><span class="lowLoss">Smallest 20-year drop</span></div><small>0/40 trials passed all 11 periods · No wider check</small></article></div>
+<p>All four examples start with $10,000 plus $500 each month. These four examples use fixed deposits regardless of calculator settings. We show middle results for 2016–2025 and 2006–2025. The smallest drop came with a lower balance than SPY.</p><p>To pass, a model had to beat SPY with and without deposits and fall less on all five trading calendars in each of 11 overlapping ten-year windows. Costs ranged from 0.50% to 1% per side and delays from three to ten sessions. Only candidates passing all 40 trials advanced to 88 wider checks. We repeated selected tests on the same market years, so these are still historical comparisons.</p><details><summary>Compare all 39 candidates by 20-year balance</summary><div class="studyGrid"><article class="studyItem strategy leader">
+<b>R01 · Growth finalist</b><strong>$793,545</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:100.000%"></i></div>
+<div>25.42% biggest drop</div><div>$194,873 after 10 years</div>
+<div class="studyTags"><span class="topAmount">★ Highest 20-year balance</span><span class="topAmount">★ Highest 10-year balance</span></div><small>40/40 trials passed all 11 periods · 88/88 wider checks</small></article><article class="studyItem strategy ">
+<b>D22 · Warning response</b><strong>$793,318</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.971%"></i></div>
+<div>25.85% biggest drop</div><div>$194,383 after 10 years</div>
+<div class="studyTags"></div><small>40/40 trials passed all 11 periods · 88/88 wider checks</small></article><article class="studyItem strategy ">
+<b>D12 · Sustained weakness</b><strong>$789,959</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.548%"></i></div>
+<div>25.64% biggest drop</div><div>$193,519 after 10 years</div>
+<div class="studyTags"></div><small>40/40 trials passed all 11 periods · 88/88 wider checks</small></article><article class="studyItem strategy ">
+<b>D23 · Warning response</b><strong>$786,948</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.169%"></i></div>
+<div>25.71% biggest drop</div><div>$193,492 after 10 years</div>
+<div class="studyTags"></div><small>40/40 trials passed all 11 periods · 85/88 wider checks</small></article><article class="studyItem strategy ">
+<b>D30 · Layered defense</b><strong>$786,022</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.052%"></i></div>
+<div>24.80% biggest drop</div><div>$194,295 after 10 years</div>
+<div class="studyTags"></div><small>40/40 trials passed all 11 periods · 85/88 wider checks</small></article><article class="studyItem strategy ">
+<b>D17 · Steady reserve</b><strong>$783,105</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:98.684%"></i></div>
+<div>24.48% biggest drop</div><div>$194,092 after 10 years</div>
+<div class="studyTags"></div><small>39/40 trials passed all 11 periods · No wider check</small></article><article class="studyItem strategy ">
+<b>D27 · Layered defense</b><strong>$782,778</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:98.643%"></i></div>
+<div>25.02% biggest drop</div><div>$192,976 after 10 years</div>
+<div class="studyTags"></div><small>40/40 trials passed all 11 periods · 87/88 wider checks</small></article><article class="studyItem strategy ">
+<b>D24 · Warning response</b><strong>$781,033</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:98.423%"></i></div>
+<div>25.50% biggest drop</div><div>$192,870 after 10 years</div>
+<div class="studyTags"></div><small>38/40 trials passed all 11 periods · No wider check</small></article><article class="studyItem strategy ">
+<b>D34 · Layered defense</b><strong>$780,230</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:98.322%"></i></div>
+<div>24.17% biggest drop</div><div>$193,837 after 10 years</div>
+<div class="studyTags"></div><small>38/40 trials passed all 11 periods · No wider check</small></article><article class="studyItem strategy ">
+<b>D13 · Sustained weakness</b><strong>$776,809</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:97.891%"></i></div>
+<div>25.07% biggest drop</div><div>$191,805 after 10 years</div>
+<div class="studyTags"></div><small>40/40 trials passed all 11 periods · 87/88 wider checks</small></article><article class="studyItem strategy ">
+<b>D31 · Layered defense</b><strong>$775,031</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:97.667%"></i></div>
+<div>24.40% biggest drop</div><div>$192,393 after 10 years</div>
+<div class="studyTags"></div><small>39/40 trials passed all 11 periods · No wider check</small></article><article class="studyItem strategy ">
+<b>D25 · Warning response</b><strong>$774,930</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:97.654%"></i></div>
+<div>25.31% biggest drop</div><div>$192,053 after 10 years</div>
+<div class="studyTags"></div><small>34/40 trials passed all 11 periods · No wider check</small></article><article class="studyItem strategy ">
+<b>D35 · Layered defense</b><strong>$769,470</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:96.966%"></i></div>
+<div>23.75% biggest drop</div><div>$191,747 after 10 years</div>
+<div class="studyTags"></div><small>37/40 trials passed all 11 periods · No wider check</small></article><article class="studyItem strategy ">
+<b>D28 · Layered defense</b><strong>$767,913</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:96.770%"></i></div>
+<div>24.46% biggest drop</div><div>$191,247 after 10 years</div>
+<div class="studyTags"></div><small>40/40 trials passed all 11 periods · 84/88 wider checks</small></article><article class="studyItem strategy ">
+<b>D26 · Warning response</b><strong>$762,829</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:96.129%"></i></div>
+<div>24.90% biggest drop</div><div>$190,293 after 10 years</div>
+<div class="studyTags"></div><small>23/40 trials passed all 11 periods · No wider check</small></article><article class="studyItem strategy ">
+<b>D32 · Layered defense</b><strong>$761,688</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:95.985%"></i></div>
+<div>23.91% biggest drop</div><div>$190,654 after 10 years</div>
+<div class="studyTags"></div><small>38/40 trials passed all 11 periods · No wider check</small></article><article class="studyItem strategy ">
+<b>D14 · Sustained weakness</b><strong>$759,768</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:95.744%"></i></div>
+<div>24.61% biggest drop</div><div>$189,942 after 10 years</div>
+<div class="studyTags"></div><small>40/40 trials passed all 11 periods · 84/88 wider checks</small></article><article class="studyItem strategy ">
+<b>D36 · Layered defense</b><strong>$758,246</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:95.552%"></i></div>
+<div>23.29% biggest drop</div><div>$190,046 after 10 years</div>
+<div class="studyTags"></div><small>31/40 trials passed all 11 periods · No wider check</small></article><article class="studyItem strategy ">
+<b>D18 · Steady reserve</b><strong>$755,442</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:95.198%"></i></div>
+<div>22.95% biggest drop</div><div>$192,578 after 10 years</div>
+<div class="studyTags"></div><small>11/40 trials passed all 11 periods · No wider check</small></article><article class="studyItem strategy ">
+<b>D29 · Layered defense</b><strong>$752,311</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:94.804%"></i></div>
+<div>24.02% biggest drop</div><div>$189,409 after 10 years</div>
+<div class="studyTags"></div><small>35/40 trials passed all 11 periods · No wider check</small></article><article class="studyItem strategy ">
+<b>D33 · Layered defense</b><strong>$744,720</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:93.847%"></i></div>
+<div>23.43% biggest drop</div><div>$188,839 after 10 years</div>
+<div class="studyTags"></div><small>29/40 trials passed all 11 periods · No wider check</small></article><article class="studyItem strategy ">
+<b>D15 · Sustained weakness</b><strong>$744,430</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:93.811%"></i></div>
+<div>24.23% biggest drop</div><div>$188,099 after 10 years</div>
+<div class="studyTags"></div><small>35/40 trials passed all 11 periods · No wider check</small></article><article class="studyItem strategy ">
+<b>D37 · Layered defense</b><strong>$738,943</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:93.119%"></i></div>
+<div>22.88% biggest drop</div><div>$188,313 after 10 years</div>
+<div class="studyTags"></div><small>23/40 trials passed all 11 periods · No wider check</small></article><article class="studyItem strategy ">
+<b>D19 · Steady reserve</b><strong>$727,553</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:91.684%"></i></div>
+<div>21.42% biggest drop</div><div>$191,062 after 10 years</div>
+<div class="studyTags"></div><small>0/40 trials passed all 11 periods · No wider check</small></article><article class="studyItem strategy ">
+<b>D16 · Sustained weakness</b><strong>$717,812</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:90.456%"></i></div>
+<div>23.56% biggest drop</div><div>$184,298 after 10 years</div>
+<div class="studyTags"></div><small>24/40 trials passed all 11 periods · No wider check</small></article><article class="studyItem strategy ">
+<b>D20 · Steady reserve</b><strong>$703,721</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:88.681%"></i></div>
+<div>20.01% biggest drop</div><div>$189,208 after 10 years</div>
+<div class="studyTags"></div><small>0/40 trials passed all 11 periods · No wider check</small></article><article class="studyItem strategy ">
+<b>D21 · Steady reserve</b><strong>$650,893</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:82.023%"></i></div>
+<div>17.52% biggest drop</div><div>$185,593 after 10 years</div>
+<div class="studyTags"></div><small>0/40 trials passed all 11 periods · No wider check</small></article><article class="studyItem strategy ">
+<b>D05 · Risk budget</b><strong>$544,875</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:68.663%"></i></div>
+<div>20.60% biggest drop</div><div>$159,461 after 10 years</div>
+<div class="studyTags"></div><small>0/40 trials passed all 11 periods · No wider check</small></article><article class="studyItem strategy ">
+<b>D11 · Risk budget</b><strong>$543,885</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:68.539%"></i></div>
+<div>19.18% biggest drop</div><div>$155,442 after 10 years</div>
+<div class="studyTags"></div><small>0/40 trials passed all 11 periods · No wider check</small></article><article class="studyItem strategy ">
+<b>D04 · Risk budget</b><strong>$509,145</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:64.161%"></i></div>
+<div>19.58% biggest drop</div><div>$150,976 after 10 years</div>
+<div class="studyTags"></div><small>0/40 trials passed all 11 periods · No wider check</small></article><article class="studyItem strategy ">
+<b>D10 · Risk budget</b><strong>$498,952</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:62.876%"></i></div>
+<div>18.93% biggest drop</div><div>$146,089 after 10 years</div>
+<div class="studyTags"></div><small>0/40 trials passed all 11 periods · No wider check</small></article><article class="studyItem strategy ">
+<b>D09 · Risk budget</b><strong>$474,692</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:59.819%"></i></div>
+<div>16.86% biggest drop</div><div>$145,930 after 10 years</div>
+<div class="studyTags"></div><small>0/40 trials passed all 11 periods · No wider check</small></article><article class="studyItem strategy ">
+<b>D03 · Risk budget</b><strong>$450,700</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:56.796%"></i></div>
+<div>18.32% biggest drop</div><div>$146,469 after 10 years</div>
+<div class="studyTags"></div><small>0/40 trials passed all 11 periods · No wider check</small></article><article class="studyItem strategy ">
+<b>D08 · Risk budget</b><strong>$419,589</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:52.875%"></i></div>
+<div>16.86% biggest drop</div><div>$133,518 after 10 years</div>
+<div class="studyTags"></div><small>0/40 trials passed all 11 periods · No wider check</small></article><article class="studyItem strategy ">
+<b>D07 · Risk budget</b><strong>$411,191</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:51.817%"></i></div>
+<div>15.38% biggest drop</div><div>$134,825 after 10 years</div>
+<div class="studyTags"></div><small>0/40 trials passed all 11 periods · No wider check</small></article><article class="studyItem strategy ">
+<b>D02 · Risk budget</b><strong>$407,024</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:51.292%"></i></div>
+<div>16.78% biggest drop</div><div>$136,732 after 10 years</div>
+<div class="studyTags"></div><small>0/40 trials passed all 11 periods · No wider check</small></article><article class="studyItem strategy ">
+<b>D01 · Risk budget</b><strong>$371,436</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:46.807%"></i></div>
+<div>15.89% biggest drop</div><div>$132,392 after 10 years</div>
+<div class="studyTags"></div><small>0/40 trials passed all 11 periods · No wider check</small></article><article class="studyItem strategy ">
+<b>D06 · Risk budget</b><strong>$331,746</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:41.806%"></i></div>
+<div>15.21% biggest drop</div><div>$119,253 after 10 years</div>
+<div class="studyTags"></div><small>0/40 trials passed all 11 periods · No wider check</small></article><article class="studyItem strategy ">
+<b>R02 · Lower-risk model</b><strong>$309,787</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:39.038%"></i></div>
+<div>14.50% biggest drop</div><div>$119,776 after 10 years</div>
+<div class="studyTags"><span class="lowLoss">Smallest 20-year drop</span></div><small>0/40 trials passed all 11 periods · No wider check</small></article></div></details></section><span class="tag">Previous study · Simulations only</span><h1>Could we reduce losses and still beat SPY?</h1>
 <p>We tested 30 changes to the reference strategy. Two passed all 40 randomized trials across all 11 periods. Both missed at least one of the 88 wider checks. We kept the original for comparison.</p>
 <section><h2>How we built the model</h2><p>We started with a simple question. Could a strategy participate in rising markets while limiting losses in falling ones? We compared rules for taking more or less risk, then combined a growth component with Shelter, our defensive component. We replayed the same history against buying and holding SPY, a fund tracking the S&amp;P 500.</p>
 <p>Those changes tested the tradeoff between protection and missed rebounds. The numbered tests identify versions without disclosing their trading instructions.</p></section>
@@ -274,13 +868,14 @@ menu.replaceChildren(...tests.map(x=>new Option(x.name+(x.balance===top?' · ★
 menu.value=prev||tests.find(x=>x.balance===top).name;
 const rows=[spy,base,tests[menu.selectedIndex]],best=Math.max(...rows.map(x=>x.balance));
 document.getElementById('compare').replaceChildren(...rows.map((x,i)=>{const a=document.createElement('article'),c=['#97beff','#69e3c4','#d1baff'][i];
-a.innerHTML='<b style="color:'+c+'">'+x.name+(x.balance===best?' · ★ Highest balance':'')+'</b><strong class="big">$'+x.balance.toLocaleString('en-US')+'</strong><div class="bar"><i style="background:'+c+';width:'+x.balance/best*100+'%"></i></div><p>'+(100*x.dd).toFixed(2)+'% biggest drop<br>'+(i?x.passes+'/40 period passes<br>'+x.allwins+'/40 passed all decades':'Comparison fund')+'</p>';return a}));}
+a.className=x.balance===best?'leader':'';
+a.innerHTML='<b style="color:'+c+'">'+x.name+'</b><div class="studyTags">'+(x.balance===best?'<span class="topAmount">★ Highest balance</span>':'')+(x.dd===Math.min(...rows.map(r=>r.dd))?'<span class="lowLoss">Smallest drop</span>':'')+'</div><strong class="big">$'+x.balance.toLocaleString('en-US')+'</strong><div class="bar"><i style="background:'+c+';width:'+x.balance/best*100+'%"></i></div><p>'+(100*x.dd).toFixed(2)+'% biggest drop<br>'+(i?x.passes+'/40 period passes<br>'+x.allwins+'/40 passed all decades':'Comparison fund')+'</p>';return a}));}
 years.onchange=menu.onchange=draw;draw()})();
 </script>
 
 <footer>Research only · No real trades · Historical results cannot predict future returns.<br>Updated 2026-12-21 · <a href="history.html#sources">Research sources</a></footer></main>
-<script id="snapshot" type="application/json">{"generated": "2026-12-21T11:29:10+00:00", "format": "aggregate-v1"}</script>
+<script id="snapshot" type="application/json">{"generated": "2026-12-21T11:36:00+00:00", "format": "aggregate-v1"}</script>
 <script>
-document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797852550000);a.href=u.href});
-setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797852550000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
+document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797852960000);a.href=u.href});
+setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797852960000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
 </script></body></html>
