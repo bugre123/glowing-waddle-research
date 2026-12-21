@@ -142,7 +142,11 @@ for(let i=11;i>=1;i--)period.add(new Option('10 years · '+(2005+i)+'–'+(2014+
 function draw(reset){
 const idx=+period.value,metric=(k,n)=>rows[k].windows[idx][n],balance=k=>metric(k,0),drop=k=>metric(k,1),rank=(a,b)=>balance(b)-balance(a);
 const pool=all.filter(k=>rows[k].group===group.value).sort(rank),prior=variant.value,high=pool[0],low=pool.slice().sort((a,b)=>drop(a)-drop(b))[0];
-variant.replaceChildren(...pool.map(k=>new Option(k+(k===high?' · Highest balance':'')+(k===low?' · Smallest drop':''),k)));
+for(const opt of group.options){
+ const lead=all.filter(k=>rows[k].group===opt.value).sort(rank)[0];
+ opt.textContent=rows[lead].title+' · ★ '+lead;
+}
+variant.replaceChildren(...pool.map(k=>new Option((balance(k)===balance(high)?'★ ':'')+k+(balance(k)===balance(high)?' · Highest balance':'')+(drop(k)===drop(low)?' · Smallest drop':''),k)));
 variant.value=!reset&&pool.includes(prior)?prior:high;
 const key=variant.value,base=key.split('-')[1][0]==='M'?'Mix2C':'PM20C',names=[key,base,'SPY'],colors=['#61e2c6','#cf9fff','#8dbbff'],best=names.slice().sort(rank)[0],delta=balance(key)-balance(base);
 const core=['Mix2C','PM20C',...all.filter(k=>k!=='SPY'&&rows[k].group&&rows[k].checks===536)].sort(rank)[0];
@@ -151,7 +155,7 @@ const code=key.split('-')[1],type=group.value==='HT'?(/Cash/.test(code)?'uses de
 el('Read').textContent=key+' '+type+'. It finished '+money(Math.abs(delta))+(delta>=0?' ahead of ':' behind ')+base+' with a '+pct(drop(key))+' drop versus '+pct(drop(base))+'. It passed all 11 decades in '+rows[key].checks+' of 536 settings.';
 function chart(title,get,fmt,gold=false){
  const max=Math.max(.001,...names.map(k=>Math.abs(get(k))));
- return '<div class="resultBox"><h3>'+title+'</h3>'+names.map((k,i)=>'<div class="barLabel" style="color:'+colors[i]+'"><span>'+(gold&&best===k?'★ ':'')+k+'</span><span>'+fmt(get(k))+'</span></div><div class="barRail"><i style="background:'+colors[i]+';width:'+Math.abs(get(k))*100/max+'%;'+(gold&&best===k?'outline:2px solid #ffce66':'')+'"></i></div>').join('')+'</div>'
+ return '<div class="resultBox"><h3>'+title+'</h3>'+names.map((k,i)=>'<div class="barLabel" style="color:'+colors[i]+'"><span>'+(gold&&get(k)===get(best)?'★ ':'')+k+'</span><span>'+fmt(get(k))+'</span></div><div class="barRail"><i style="background:'+colors[i]+';width:'+Math.abs(get(k))*100/max+'%;'+(gold&&get(k)===get(best)?'outline:2px solid #ffce66':'')+'"></i></div>').join('')+'</div>'
 }
 el('Bars').innerHTML=chart('Ending balance',balance,money,true)+chart('Biggest drop',drop,pct);
 el('Shocks').innerHTML=chart('Trading costs',k=>metric(k,2),money)+['Tech selloff','Market gap','Broad crash','Rebound'].map((t,i)=>chart(t,k=>rows[k].shock[i],pct)).join('');
@@ -4003,8 +4007,8 @@ years.onchange=menu.onchange=draw;draw()})();
 </script>
 
 <footer>Research only · No real trades · Historical results cannot predict future returns.<br>Updated 2026-12-21 · <a href="history.html#sources">Research sources</a></footer></main>
-<script id="snapshot" type="application/json">{"generated": "2026-12-21T23:21:46+00:00", "format": "aggregate-v1"}</script>
+<script id="snapshot" type="application/json">{"generated": "2026-12-21T23:28:16+00:00", "format": "aggregate-v1"}</script>
 <script>
-document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797895306000);a.href=u.href});
-setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797895306000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
+document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797895696000);a.href=u.href});
+setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797895696000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
 </script></body></html>

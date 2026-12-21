@@ -4,7 +4,94 @@
 h1,h2,h3{line-height:1.2;text-wrap:balance}h1{font-size:clamp(30px,4vw,48px);letter-spacing:-.04em}h2{margin-top:6px;font-size:1.35rem}p{color:#c0d0e8;max-width:80ch}b{color:#f2f7ff}section,article{background:#101e36;border:1px solid #304561;border-radius:18px;padding:clamp(15px,2vw,26px);margin:16px 0;min-width:0}summary{font-weight:700;padding:9px 0}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(275px,100%),1fr));gap:14px}.tiles article{margin:0}select,button{background:#192c49;color:white;font:inherit;padding:9px;border-radius:9px;border:1px solid #596f91;max-width:100%}small{color:#bdcee5}.tag{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:#64eac7}footer{margin:32px auto;color:#bdcee5}.bar{height:8px;background:#233954;border-radius:7px;overflow:hidden}.bar i{display:block;height:100%;background:#69e3c4}label{display:inline-grid;gap:5px;max-width:100%;margin:4px 10px 10px 0}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #ffd578}details{margin:12px 0}strong.big{display:block;font-size:1.55rem;margin:10px 0}nav a{font-size:.92rem}article p:last-child,section p:last-child{margin-bottom:0}
 nav .guest{background:#62e5c8;color:#08162a;text-decoration:none;padding:8px 14px;border-radius:10px;font-weight:750;text-align:center}nav .guest:hover,nav .guest:focus-visible{background:#9cffe7;text-decoration:underline}
 @media(max-width:740px){nav .guest{grid-column:1/-1}nav{display:grid;grid-template-columns:1fr 1fr;gap:8px}nav strong{grid-column:1/-1}body{font-size:15px}nav a{font-size:.85rem}}
-</style></head><body><nav> <strong>Glowing Waddle</strong><a href="index.html">Overview</a><a href="tests.html">Model Tests</a><a href="history.html">Research History</a><a href="gaps.html" aria-current="page">Gaps & Next Steps</a><a class="guest" href="https://glowing-waddle-guest.tmpir-3xetn.workers.dev/" referrerpolicy="no-referrer">Guest sign in <span aria-hidden="true">→</span></a><a class="guest" href="https://glowing-waddle-guest.tmpir-3xetn.workers.dev/#request" referrerpolicy="no-referrer">Request guest access</a></nav><main><span class="tag">Gaps &amp; next steps</span><h1>How much confidence should we have?</h1><section id="recentNotes" style="background:#10213b;color:#eff6ff;border:1px solid #365577;border-radius:16px;padding:20px;margin:18px 0"><h2>How close did we get to a 15% decline?</h2><p>In Batch 1 · Faster rebound after tech weakness, R1-PC05 had the smallest typical 20-year decline among the new variants at 23.91%. It finished at $836,542 and passed all eleven decades in 536 of 536 settings. Its median simulated tech loss was -22.75% versus -14.89% for SPY.</p><p>We still need to test sustained losses and the recovery that follows. A single shock measures the immediate impact on holdings. Trying more combinations also increases the chance of a lucky result. We keep the paper test separate to measure what happens on new days.</p><a href="tests.html#recentLab" style="color:#93ccff">Compare these results with SPY →</a></section><section class="card"><h2>Earlier findings · BP2 and AL1</h2><p>BP2 improved earnings but still lost more than SPY in 2022. Its historical drawdown stayed above 15%. Technology exposure left AL1 vulnerable to sudden losses. Lower limits helped in a simulated crash but gave up long-term gains. The next check is a prolonged downturn with signals rebuilt from the changed prices. Short shocks only cover the delay before new orders can fill.</p><a href="tests.html#superStress">See the separate stress tests →</a></section>
+</style></head><body><nav> <strong>Glowing Waddle</strong><a href="index.html">Overview</a><a href="tests.html">Model Tests</a><a href="history.html">Research History</a><a href="gaps.html" aria-current="page">Gaps & Next Steps</a><a class="guest" href="https://glowing-waddle-guest.tmpir-3xetn.workers.dev/" referrerpolicy="no-referrer">Guest sign in <span aria-hidden="true">→</span></a><a class="guest" href="https://glowing-waddle-guest.tmpir-3xetn.workers.dev/#request" referrerpolicy="no-referrer">Request guest access</a></nav><main><span class="tag">Gaps &amp; next steps</span><h1>How much confidence should we have?</h1><section id="recentNotes" style="background:#10213b;color:#eff6ff;border:1px solid #365577;border-radius:16px;padding:20px;margin:18px 0"><h2>How close did we get to a 15% decline?</h2><p>In Batch 1 · Faster rebound after tech weakness, R1-PC05 had the smallest typical 20-year decline among the new variants at 23.91%. It finished at $836,542 and passed all eleven decades in 536 of 536 settings. Its median simulated tech loss was -22.75% versus -14.89% for SPY.</p><p>We still need to test sustained losses and the recovery that follows. A single shock measures the immediate impact on holdings. Trying more combinations also increases the chance of a lucky result. We keep the paper test separate to measure what happens on new days.</p><a href="tests.html#recentLab" style="color:#93ccff">Compare these results with SPY →</a></section><style>
+.paperClock{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:10px;margin:14px 0}
+.paperClock>div{padding:12px 15px;border-radius:12px;background:#172c49;border:1px solid #345579;color:#d1e0f4;font-size:.9rem;line-height:1.55}
+.paperClock b{color:#67e5ce;display:block}
+.paperClock div+div b{color:#ffda8b}
+</style>
+<script>
+window.paperClock=(node,g,date,next)=>{
+ const n=g.count||0;
+ node.className='paperClock';node.replaceChildren();
+ const part=(label,text)=>{const card=document.createElement('div'),title=document.createElement('b');title.textContent=label;card.append(title,text);node.append(card)};
+ part('Daily session · '+date,n+' completed since '+g.start+(next?' · Next signal date '+next:''));
+ part('5-session delay · '+Math.min(n,5)+'/5 elapsed',n<=5?(5-n)+' left'+(g.first?' · Earliest fill '+g.first:''):'Initial wait complete. Each new signal still waits five sessions.');
+};
+</script>
+<style>
+#promotedPaper{margin:1.4rem 0;padding:clamp(14px,2vw,24px);background:#101d33;border:1px solid #324967;border-radius:18px;color:#edf5ff}
+#promotedPaper [hidden]{display:none}
+#promotedPaper select{max-width:100%;padding:7px;margin:4px;background:#182d4b;color:inherit;border:1px solid #48638a;border-radius:8px}
+#promotedPaper p,#promotedPaper details{font-size:.93rem;color:#bfd0e7}
+#promoGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:9px;margin:14px 0}
+#promoGrid div{padding:12px;border-radius:12px;border:1px solid #365573}
+#promoGrid strong,#promoGrid small{display:block;margin-top:6px}
+#promoGrid small{color:#bfcee5}
+#promoGrid div.lead{border-color:#ffcf67;color:#ffdb89}
+#promoGrid div:first-child{background:#192f50}
+#promotedPaper summary{color:#99ccff;cursor:pointer}
+</style>
+<section id="promotedPaper" hidden>
+<span class="tag">Paper trading · No real money</span>
+<h2>New models vs SPY</h2>
+
+<label>Group start <select id="promoDate"></select></label>
+<label>Results <select id="promoMode"><option value="paper">Forward test</option><option value="replay">January 2026 replay</option></select></label>
+<label>Compare with SPY <select id="promoPick"></select></label>
+<div id="promoTiming"></div><p id="promoClock"></p><div id="promoGrid"></div>
+<details><summary>How models join and when trades count</summary>
+<p>We add models that pass our historical stress checks and improve growth, reduce losses or lower trading costs. Each group starts fresh alongside SPY with $10,000 and adds $500 monthly. Past results help select models, so the January replay is separate from the forward score.</p>
+<p>Each signal waits five trading sessions. New groups use daily opening prices and simulated costs of 0.75% per side. The original group uses minute bars. Daily and total returns exclude deposits. The biggest drop measures the fall from a previous peak.</p>
+<p id="promoCoverage"></p></details></section>
+<script>
+(()=>{
+const el=k=>document.getElementById(k),dates=el('promoDate'),mode=el('promoMode'),grid=el('promoGrid');
+let feed;
+function show(){
+ const f=feed.promotions,g=f.groups.find(x=>x.start===dates.value),past=mode.value==='replay',n=feed.sessions??feed.count;
+ window.paperClock(el('promoTiming'),g,f.through,f.next);
+ el('promoClock').textContent=(past?'Historical replay · Includes data used to choose models':'Forward only')+' · Data through '+f.through;
+ el('promoCoverage').textContent=(f.total-f.missing)+' of '+f.total+' stock quotes available · '+f.covered+' stocks screened · '+(feed.missing??'Unknown')+' missing minute bars in original execution windows.';
+ grid.replaceChildren();
+ const score=a=>a[mode.value],max=Math.max(...g.accounts.map(a=>score(a)?.[0]??-Infinity));
+ const models=g.accounts.filter(a=>a.name!=='SPY'),ready=past||g.count>5;
+ const best=Math.max(...models.map(a=>score(a)?.[0]??-Infinity)),low=Math.min(...models.map(a=>score(a)?.[3]??Infinity));
+ const pick=el('promoPick'),old=pick.value,top=a=>ready&&score(a)?.[0]===best;
+ const ordered=models.slice().sort((a,b)=>(score(b)?.[0]??-Infinity)-(score(a)?.[0]??-Infinity));
+ pick.replaceChildren(new Option('All models',''),...ordered.map(a=>new Option(a.name+(top(a)?' ★ Best model balance':'')+(ready&&score(a)?.[3]===low?' · Smallest drop':''),a.name)));
+ if(models.some(a=>a.name===old))pick.value=old;
+ for(const a of [...g.accounts.filter(a=>a.name==='SPY'),...ordered]){
+ if(pick.value&&a.name!=='SPY'&&a.name!==pick.value&&!top(a))continue;
+ const box=document.createElement('div'),v=score(a),add=(tag,t)=>{const z=document.createElement(tag);z.textContent=t;box.append(z)};
+ add('b',a.name);
+ if(v&&(past||g.count>5)){
+ if(v[0]===max&&g.accounts.some(b=>score(b)&&score(b)[0]<max)){box.className='lead';add('small','★ Highest balance')}
+ if(top(a)&&v[0]<max)add('small','★ Best model balance');
+ add('strong',v[0].toLocaleString('en-US',{style:'currency',currency:'USD'}));
+ add('small','Last session '+v[2].toFixed(2)+'%');
+ add('small','Total return '+v[1].toFixed(2)+'%');
+ add('small','Biggest drop '+v[3].toFixed(2)+'%');
+ add('small','$'+v[4].toFixed(2)+' costs');
+ }else add('small',a.missed?'Score unavailable':past?'Replay unavailable':g.count?'Awaiting fills':'Awaiting first session');
+ if(a.missed&&!past)add('small','Signal missing');
+ grid.append(box);
+ }
+}
+async function refresh(){
+ const r=await fetch('forward.json',{cache:'no-store'});if(!r.ok)return;
+ const data=await r.json(),groups=data.promotions?.groups;if(!groups?.length)return;
+ const old=dates.value,latest=dates.selectedIndex<=0;
+ feed=data;dates.replaceChildren(...groups.slice().sort((a,b)=>b.start.localeCompare(a.start)).map(g=>new Option(g.start,g.start)));
+ if(!latest&&groups.some(g=>g.start===old))dates.value=old;
+ show();el('promotedPaper').hidden=false;
+}
+el('promoPick').onchange=dates.onchange=mode.onchange=show;
+const load=()=>refresh().catch(()=>console.warn('Paper update unavailable'));
+load();setInterval(load,300000)
+})();
+</script>
+<section class="card"><h2>Earlier findings · BP2 and AL1</h2><p>BP2 improved earnings but still lost more than SPY in 2022. Its historical drawdown stayed above 15%. Technology exposure left AL1 vulnerable to sudden losses. Lower limits helped in a simulated crash but gave up long-term gains. The next check is a prolonged downturn with signals rebuilt from the changed prices. Short shocks only cover the delay before new orders can fill.</p><a href="tests.html#superStress">See the separate stress tests →</a></section>
 <p>Our historical results show how these rules behaved on the available data. The strongest remaining test is performance on new days after the rules have been fixed.</p>
 <section><h2>What is missing from the earnings test?</h2><p>Quarterly filings start partway through 2009 and later coverage remains incomplete. When reports were missing, the filtered accounts kept more of the original portfolio. That changes how much risk they took during the financial crisis.</p><a href="tests.html#qualityStudy">See the earnings comparison →</a></section>
 <section><h2>One market history, many starting dates</h2><p>These two ten-year tests share nine years. Both include the same financial crisis.</p>
@@ -15,12 +102,12 @@ nav .guest{background:#62e5c8;color:#08162a;text-decoration:none;padding:8px 14p
 <details><summary>Hindsight · Could a decision see the future?</summary><p>We use prior market observations for decisions. For selected signals we cut off later data and check that earlier decisions stay the same. Historical membership records help include companies that left the index. Missing prices and incomplete corporate records remain limitations.</p></details>
 <details><summary>Trading conditions · Would a trade really fill?</summary><p>We vary costs, delays and the days on which portfolios are reviewed. We still lack complete historical buy and sell quotes. We want to compare simulated costs with future recorded trading conditions.</p></details>
 <details><summary>New evidence · What would justify a change?</summary><p>Paper tests keep registered rules fixed. We compare accounts with the same start and deposits, flag missing data and require sustained results before review. A replay from before registration cannot count as new evidence. A leading model does not automatically replace the reference.</p></details></section>
-<a href="index.html#forward">See paper results →</a>
+<a href="index.html#promotedPaper">See paper results →</a>
 <script>for(let row=0;row<2;row++)for(let i=0;i<11;i++){const bar=document.createElement('span');bar.style.cssText='height:22px;border-radius:4px;background:'+(i>=row&&i<10+row?(row?'#67e7ce':'#98baff'):'#233956');bar.title=String(2006+i);document.getElementById('overlap').append(bar)}</script>
 
 <footer>Research only · No real trades · Historical results cannot predict future returns.<br>Updated 2026-12-21 · <a href="history.html#sources">Research sources</a></footer></main>
-<script id="snapshot" type="application/json">{"generated": "2026-12-21T23:21:46+00:00", "format": "aggregate-v1"}</script>
+<script id="snapshot" type="application/json">{"generated": "2026-12-21T23:28:16+00:00", "format": "aggregate-v1"}</script>
 <script>
-document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797895306000);a.href=u.href});
-setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797895306000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
+document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797895696000);a.href=u.href});
+setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797895696000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
 </script></body></html>
