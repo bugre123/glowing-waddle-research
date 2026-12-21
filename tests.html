@@ -63,12 +63,12 @@ return {compare,show,title};
 })();
 </script>
 <style>
-:is(#distillStudy,#adaptiveStudy,#techStudy,#hedgeStudy,#protectStudy,#assetStudy,#dipStudy,#bridgeStudy,#autoMix,#qualityStudy,#stockHold,#tradeRate,#pairReview,#anchorReview,#mixReview,#riskReview,#switchReview,#review){
+:is(#stockAL,#universeStudy,#recoveryMix,#guardStudy,#distillStudy,#adaptiveStudy,#techStudy,#hedgeStudy,#protectStudy,#assetStudy,#dipStudy,#bridgeStudy,#autoMix,#qualityStudy,#stockHold,#tradeRate,#pairReview,#anchorReview,#mixReview,#riskReview,#switchReview,#review){
  background:#101e36;color:#eef5ff;border:1px solid #304561;border-radius:18px;padding:clamp(15px,2vw,26px);margin:20px 0!important;min-width:0;overflow-wrap:anywhere;line-height:1.55}
-:is(#distillStudy,#adaptiveStudy,#techStudy,#hedgeStudy,#protectStudy,#assetStudy,#dipStudy,#bridgeStudy,#autoMix,#qualityStudy,#stockHold,#tradeRate,#pairReview,#anchorReview,#mixReview,#riskReview,#switchReview,#review) :is(h2,b,strong){color:#f1f6ff}
-:is(#distillStudy,#adaptiveStudy,#techStudy,#hedgeStudy,#protectStudy,#assetStudy,#dipStudy,#bridgeStudy,#autoMix,#qualityStudy,#stockHold,#tradeRate,#pairReview,#anchorReview,#mixReview,#riskReview,#switchReview,#review) p{margin:10px 0 16px;color:#c1d1e8;max-width:82ch}
-:is(#distillStudy,#adaptiveStudy,#techStudy,#hedgeStudy,#protectStudy,#assetStudy,#dipStudy,#bridgeStudy,#autoMix,#qualityStudy,#stockHold,#tradeRate,#pairReview,#anchorReview,#mixReview,#riskReview,#switchReview,#review) :is(summary,a){color:#a7d5ff;font-weight:650;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-:is(#distillStudy,#adaptiveStudy,#techStudy,#hedgeStudy,#protectStudy,#assetStudy,#dipStudy,#bridgeStudy,#autoMix,#qualityStudy,#stockHold,#tradeRate,#review) select{background:#192c49;border:1px solid #597394;border-radius:10px;color:white;font:inherit;padding:9px;max-width:100%;min-width:0}
+:is(#stockAL,#universeStudy,#recoveryMix,#guardStudy,#distillStudy,#adaptiveStudy,#techStudy,#hedgeStudy,#protectStudy,#assetStudy,#dipStudy,#bridgeStudy,#autoMix,#qualityStudy,#stockHold,#tradeRate,#pairReview,#anchorReview,#mixReview,#riskReview,#switchReview,#review) :is(h2,b,strong){color:#f1f6ff}
+:is(#stockAL,#universeStudy,#recoveryMix,#guardStudy,#distillStudy,#adaptiveStudy,#techStudy,#hedgeStudy,#protectStudy,#assetStudy,#dipStudy,#bridgeStudy,#autoMix,#qualityStudy,#stockHold,#tradeRate,#pairReview,#anchorReview,#mixReview,#riskReview,#switchReview,#review) p{margin:10px 0 16px;color:#c1d1e8;max-width:82ch}
+:is(#stockAL,#universeStudy,#recoveryMix,#guardStudy,#distillStudy,#adaptiveStudy,#techStudy,#hedgeStudy,#protectStudy,#assetStudy,#dipStudy,#bridgeStudy,#autoMix,#qualityStudy,#stockHold,#tradeRate,#pairReview,#anchorReview,#mixReview,#riskReview,#switchReview,#review) :is(summary,a){color:#a7d5ff;font-weight:650;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+:is(#stockAL,#universeStudy,#recoveryMix,#guardStudy,#distillStudy,#adaptiveStudy,#techStudy,#hedgeStudy,#protectStudy,#assetStudy,#dipStudy,#bridgeStudy,#autoMix,#qualityStudy,#stockHold,#tradeRate,#review) select{background:#192c49;border:1px solid #597394;border-radius:10px;color:white;font:inherit;padding:9px;max-width:100%;min-width:0}
 .studyGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,186px),1fr));gap:12px;margin:16px 0;align-items:stretch}
 .studyGrid article.studyItem{display:grid;grid-template-rows:subgrid;grid-row:span 8;gap:6px;margin:0;padding:14px;background:#142844;color:#d1def1;border:1px solid #405879;border-radius:14px;font-size:14px;min-width:0;overflow-wrap:anywhere}
 .studyGrid article.spy,.studyRow.spy{border-color:#8db9ff;background:#172e51}
@@ -99,7 +99,207 @@ return {compare,show,title};
 #qualityStudy .studyPick label{margin:0}
 @supports not (grid-template-rows:subgrid){.studyGrid article.studyItem{display:flex;flex-direction:column;grid-row:auto}}
 </style>
-<section id="universeStudy"><h2>Does searching more stocks improve AL1?</h2>
+<section id="stockAL"><h2>When should AL1 add individual stocks?</h2>
+<p>We compared AL1 alone with 24 versions that put 2% or 5% into a separate stock portfolio at the start. Unused slots follow AL1. A weak signal can give profitable stocks more time, but crash exits still take priority. No hedges or paper accounts are involved.</p>
+<p class="studyFact"><b>J10 2% · Steady leaders on rebounds</b> had the highest median 20-year balance among the stock versions. It finished ahead of AL1 in 0 of 160 trials. <b>J05 2% · Earnings growth</b> had the smallest median decline among the stock versions at 23.08%. AL1 alone fell 23.08%.</p>
+<p>Each simulation starts with $10,000 plus $500 monthly. The cards show medians for 2016–2025 and 2006–2025. The drop and number of stock sales cover 20 years. This study uses a different set of costs and delays than the recovery study.</p>
+<p>We used 80 earlier and 80 additional random draws with possible repeats. Each draw fixes costs at 0.50–1% per side and delays at 3–10 sessions. A rolling pass requires more money than SPY with and without deposits and a smaller drawdown across five schedules in all 11 overlapping decades. Reusing historical years limits what these tests can tell us about future performance.</p><div class="studyGrid"><article class="studyItem spy ">
+<b>SPY</b><strong>$607,491</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:72.239%"></i></div>
+<div>55.43% biggest drop</div><div>$174,416 after 10 years</div>
+<div class="studyTags"><span>SPY benchmark</span></div><small>Buy and hold</small></article><article class="studyItem strategy leader">
+<b>AL1</b><strong>$840,951</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:100.000%"></i></div>
+<div>23.08% biggest drop</div><div>$199,394 after 10 years</div>
+<div class="studyTags"><span class="topAmount">★ Highest 20-year balance</span><span class="topAmount">★ Highest 10-year balance</span><span class="lowLoss">Smallest 20-year drop</span></div><small>160/160 rolling passes · 160/160 full period</small></article><article class="studyItem strategy ">
+<b>J10 2% · Steady leaders on rebounds</b><strong>$833,334</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.094%"></i></div>
+<div>23.17% biggest drop</div><div>$198,261 after 10 years</div>
+<div class="studyTags"></div><small>157/160 rolling passes · 160/160 full period · ahead of AL1 0/160 · 351 stock sales</small></article><article class="studyItem strategy ">
+<b>J05 2% · Earnings growth</b><strong>$829,169</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:98.599%"></i></div>
+<div>23.08% biggest drop</div><div>$197,272 after 10 years</div>
+<div class="studyTags"><span class="lowLoss">Smallest 20-year drop</span></div><small>156/160 rolling passes · 160/160 full period · ahead of AL1 0/160 · 727 stock sales</small></article><article class="studyItem strategy ">
+<b>J09 2% · Steady leaders in rallies</b><strong>$831,837</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:98.916%"></i></div>
+<div>23.11% biggest drop</div><div>$197,913 after 10 years</div>
+<div class="studyTags"></div><small>156/160 rolling passes · 160/160 full period · ahead of AL1 0/160 · 405 stock sales</small></article></div><p><b>AL1 alone remains ahead.</b> We checked all 408 distinct cost and delay combinations after the original 160 draws included repeats. AL1 passed 408/408, J10 at 2% passed 404/408 and basic strength at 2% passed 386/408. J10 missed in the decades beginning in 2009 and 2010.</p><h3>What if stocks fall before we can trade?</h3><p>We applied three artificial shocks to the two equity funds on 200 randomly chosen dates. Other investments kept their historical prices. Each test ends after 3–10 sessions, before new orders responding to the shock could execute. These are short stress tests, not full recessions or forecasts.</p><p><b>10% sudden drop</b> · Median ending return for AL1 -7.77% and SPY -9.48%.</p><p><b>20% slide</b> · Median ending return for AL1 -16.50% and SPY -19.54%.</p><p><b>15% drop followed by a rebound to 5% above the original path</b> · Median ending return for AL1 5.03% and SPY 5.61%.</p><p>The worst AL1 loss from the pre-shock close during a slide reached 26.33%. Cached model signals prevent us from using this test to judge longer-term recovery.</p><p>The strength screen is the stock control. Steady leaders favor more consistent price gains. Earnings screens use delayed public filings from 2009 onward, so early years and missing filings can leave slots unused. Rally and rebound rules limit new purchases. The stock history may have gaps.</p><h3>Holding profitable stocks</h3><details class="readerMore"><summary>2% starting allocation · compare models</summary><div class="studyGrid"><article class="studyItem spy ">
+<b>SPY</b><strong>$607,491</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:72.239%"></i></div>
+<div>55.43% biggest drop</div><div>$174,416 after 10 years</div>
+<div class="studyTags"><span>SPY benchmark</span></div><small>Buy and hold</small></article><article class="studyItem strategy leader">
+<b>AL1</b><strong>$840,951</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:100.000%"></i></div>
+<div>23.08% biggest drop</div><div>$199,394 after 10 years</div>
+<div class="studyTags"><span class="topAmount">★ Highest 20-year balance</span><span class="topAmount">★ Highest 10-year balance</span><span class="lowLoss">Smallest 20-year drop</span></div><small>160/160 rolling passes · 160/160 full period</small></article><article class="studyItem strategy ">
+<b>J01 2% · Strength only</b><strong>$832,333</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:98.975%"></i></div>
+<div>23.56% biggest drop</div><div>$197,396 after 10 years</div>
+<div class="studyTags"></div><small>151/160 rolling passes · 160/160 full period · ahead of AL1 0/160 · 1086 stock sales</small></article><article class="studyItem strategy ">
+<b>J02 2% · Short extension</b><strong>$832,202</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:98.960%"></i></div>
+<div>23.52% biggest drop</div><div>$197,391 after 10 years</div>
+<div class="studyTags"></div><small>151/160 rolling passes · 160/160 full period · ahead of AL1 0/160 · 1016 stock sales</small></article><article class="studyItem strategy ">
+<b>J03 2% · Long extension</b><strong>$832,221</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:98.962%"></i></div>
+<div>23.50% biggest drop</div><div>$197,370 after 10 years</div>
+<div class="studyTags"></div><small>151/160 rolling passes · 160/160 full period · ahead of AL1 0/160 · 996 stock sales</small></article></div></details><details class="readerMore"><summary>5% starting allocation · compare models</summary><div class="studyGrid"><article class="studyItem spy ">
+<b>SPY</b><strong>$607,491</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:72.239%"></i></div>
+<div>55.43% biggest drop</div><div>$174,416 after 10 years</div>
+<div class="studyTags"><span>SPY benchmark</span></div><small>Buy and hold</small></article><article class="studyItem strategy leader">
+<b>AL1</b><strong>$840,951</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:100.000%"></i></div>
+<div>23.08% biggest drop</div><div>$199,394 after 10 years</div>
+<div class="studyTags"><span class="topAmount">★ Highest 20-year balance</span><span class="topAmount">★ Highest 10-year balance</span><span class="lowLoss">Smallest 20-year drop</span></div><small>160/160 rolling passes · 160/160 full period</small></article><article class="studyItem strategy ">
+<b>J01 5% · Strength only</b><strong>$819,273</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:97.422%"></i></div>
+<div>24.19% biggest drop</div><div>$194,439 after 10 years</div>
+<div class="studyTags"></div><small>129/160 rolling passes · 160/160 full period · ahead of AL1 0/160 · 1086 stock sales</small></article><article class="studyItem strategy ">
+<b>J02 5% · Short extension</b><strong>$818,923</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:97.381%"></i></div>
+<div>24.12% biggest drop</div><div>$194,464 after 10 years</div>
+<div class="studyTags"></div><small>130/160 rolling passes · 160/160 full period · ahead of AL1 0/160 · 1016 stock sales</small></article><article class="studyItem strategy ">
+<b>J03 5% · Long extension</b><strong>$819,243</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:97.419%"></i></div>
+<div>24.14% biggest drop</div><div>$194,403 after 10 years</div>
+<div class="studyTags"></div><small>130/160 rolling passes · 160/160 full period · ahead of AL1 0/160 · 996 stock sales</small></article></div></details><h3>Choosing stocks</h3><details class="readerMore"><summary>2% starting allocation · compare models</summary><div class="studyGrid"><article class="studyItem spy ">
+<b>SPY</b><strong>$607,491</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:72.239%"></i></div>
+<div>55.43% biggest drop</div><div>$174,416 after 10 years</div>
+<div class="studyTags"><span>SPY benchmark</span></div><small>Buy and hold</small></article><article class="studyItem strategy leader">
+<b>AL1</b><strong>$840,951</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:100.000%"></i></div>
+<div>23.08% biggest drop</div><div>$199,394 after 10 years</div>
+<div class="studyTags"><span class="topAmount">★ Highest 20-year balance</span><span class="topAmount">★ Highest 10-year balance</span><span class="lowLoss">Smallest 20-year drop</span></div><small>160/160 rolling passes · 160/160 full period</small></article><article class="studyItem strategy ">
+<b>J01 2% · Strength only</b><strong>$832,333</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:98.975%"></i></div>
+<div>23.56% biggest drop</div><div>$197,396 after 10 years</div>
+<div class="studyTags"></div><small>151/160 rolling passes · 160/160 full period · ahead of AL1 0/160 · 1086 stock sales</small></article><article class="studyItem strategy ">
+<b>J04 2% · Steady leaders</b><strong>$832,318</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:98.973%"></i></div>
+<div>23.44% biggest drop</div><div>$197,376 after 10 years</div>
+<div class="studyTags"></div><small>151/160 rolling passes · 160/160 full period · ahead of AL1 0/160 · 1020 stock sales</small></article><article class="studyItem strategy ">
+<b>J05 2% · Earnings growth</b><strong>$829,169</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:98.599%"></i></div>
+<div>23.08% biggest drop</div><div>$197,272 after 10 years</div>
+<div class="studyTags"><span class="lowLoss">Smallest 20-year drop</span></div><small>156/160 rolling passes · 160/160 full period · ahead of AL1 0/160 · 727 stock sales</small></article></div></details><details class="readerMore"><summary>5% starting allocation · compare models</summary><div class="studyGrid"><article class="studyItem spy ">
+<b>SPY</b><strong>$607,491</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:72.239%"></i></div>
+<div>55.43% biggest drop</div><div>$174,416 after 10 years</div>
+<div class="studyTags"><span>SPY benchmark</span></div><small>Buy and hold</small></article><article class="studyItem strategy leader">
+<b>AL1</b><strong>$840,951</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:100.000%"></i></div>
+<div>23.08% biggest drop</div><div>$199,394 after 10 years</div>
+<div class="studyTags"><span class="topAmount">★ Highest 20-year balance</span><span class="topAmount">★ Highest 10-year balance</span><span class="lowLoss">Smallest 20-year drop</span></div><small>160/160 rolling passes · 160/160 full period</small></article><article class="studyItem strategy ">
+<b>J01 5% · Strength only</b><strong>$819,273</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:97.422%"></i></div>
+<div>24.19% biggest drop</div><div>$194,439 after 10 years</div>
+<div class="studyTags"></div><small>129/160 rolling passes · 160/160 full period · ahead of AL1 0/160 · 1086 stock sales</small></article><article class="studyItem strategy ">
+<b>J04 5% · Steady leaders</b><strong>$819,223</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:97.416%"></i></div>
+<div>23.98% biggest drop</div><div>$194,185 after 10 years</div>
+<div class="studyTags"></div><small>130/160 rolling passes · 160/160 full period · ahead of AL1 0/160 · 1020 stock sales</small></article><article class="studyItem strategy ">
+<b>J05 5% · Earnings growth</b><strong>$811,816</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:96.535%"></i></div>
+<div>23.14% biggest drop</div><div>$194,241 after 10 years</div>
+<div class="studyTags"></div><small>135/160 rolling passes · 160/160 full period · ahead of AL1 0/160 · 727 stock sales</small></article></div></details><h3>Choosing when to buy</h3><details class="readerMore"><summary>2% starting allocation · compare models</summary><div class="studyGrid"><article class="studyItem spy ">
+<b>SPY</b><strong>$607,491</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:72.239%"></i></div>
+<div>55.43% biggest drop</div><div>$174,416 after 10 years</div>
+<div class="studyTags"><span>SPY benchmark</span></div><small>Buy and hold</small></article><article class="studyItem strategy leader">
+<b>AL1</b><strong>$840,951</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:100.000%"></i></div>
+<div>23.08% biggest drop</div><div>$199,394 after 10 years</div>
+<div class="studyTags"><span class="topAmount">★ Highest 20-year balance</span><span class="topAmount">★ Highest 10-year balance</span><span class="lowLoss">Smallest 20-year drop</span></div><small>160/160 rolling passes · 160/160 full period</small></article><article class="studyItem strategy ">
+<b>J01 2% · Strength only</b><strong>$832,333</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:98.975%"></i></div>
+<div>23.56% biggest drop</div><div>$197,396 after 10 years</div>
+<div class="studyTags"></div><small>151/160 rolling passes · 160/160 full period · ahead of AL1 0/160 · 1086 stock sales</small></article><article class="studyItem strategy ">
+<b>J06 2% · Broad rally</b><strong>$831,446</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:98.870%"></i></div>
+<div>23.15% biggest drop</div><div>$197,643 after 10 years</div>
+<div class="studyTags"></div><small>156/160 rolling passes · 160/160 full period · ahead of AL1 0/160 · 485 stock sales</small></article><article class="studyItem strategy ">
+<b>J07 2% · Rebound</b><strong>$833,172</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.075%"></i></div>
+<div>23.24% biggest drop</div><div>$198,303 after 10 years</div>
+<div class="studyTags"></div><small>157/160 rolling passes · 160/160 full period · ahead of AL1 0/160 · 373 stock sales</small></article></div></details><details class="readerMore"><summary>5% starting allocation · compare models</summary><div class="studyGrid"><article class="studyItem spy ">
+<b>SPY</b><strong>$607,491</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:72.239%"></i></div>
+<div>55.43% biggest drop</div><div>$174,416 after 10 years</div>
+<div class="studyTags"><span>SPY benchmark</span></div><small>Buy and hold</small></article><article class="studyItem strategy leader">
+<b>AL1</b><strong>$840,951</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:100.000%"></i></div>
+<div>23.08% biggest drop</div><div>$199,394 after 10 years</div>
+<div class="studyTags"><span class="topAmount">★ Highest 20-year balance</span><span class="topAmount">★ Highest 10-year balance</span><span class="lowLoss">Smallest 20-year drop</span></div><small>160/160 rolling passes · 160/160 full period</small></article><article class="studyItem strategy ">
+<b>J01 5% · Strength only</b><strong>$819,273</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:97.422%"></i></div>
+<div>24.19% biggest drop</div><div>$194,439 after 10 years</div>
+<div class="studyTags"></div><small>129/160 rolling passes · 160/160 full period · ahead of AL1 0/160 · 1086 stock sales</small></article><article class="studyItem strategy ">
+<b>J06 5% · Broad rally</b><strong>$817,510</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:97.213%"></i></div>
+<div>23.29% biggest drop</div><div>$195,161 after 10 years</div>
+<div class="studyTags"></div><small>140/160 rolling passes · 160/160 full period · ahead of AL1 0/160 · 485 stock sales</small></article><article class="studyItem strategy ">
+<b>J07 5% · Rebound</b><strong>$822,017</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:97.749%"></i></div>
+<div>23.48% biggest drop</div><div>$196,711 after 10 years</div>
+<div class="studyTags"></div><small>143/160 rolling passes · 160/160 full period · ahead of AL1 0/160 · 373 stock sales</small></article></div></details><h3>Combining the rules</h3><details class="readerMore"><summary>2% starting allocation · compare models</summary><div class="studyGrid"><article class="studyItem spy ">
+<b>SPY</b><strong>$607,491</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:72.239%"></i></div>
+<div>55.43% biggest drop</div><div>$174,416 after 10 years</div>
+<div class="studyTags"><span>SPY benchmark</span></div><small>Buy and hold</small></article><article class="studyItem strategy leader">
+<b>AL1</b><strong>$840,951</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:100.000%"></i></div>
+<div>23.08% biggest drop</div><div>$199,394 after 10 years</div>
+<div class="studyTags"><span class="topAmount">★ Highest 20-year balance</span><span class="topAmount">★ Highest 10-year balance</span><span class="lowLoss">Smallest 20-year drop</span></div><small>160/160 rolling passes · 160/160 full period</small></article><article class="studyItem strategy ">
+<b>J08 2% · Steady leaders held longer</b><strong>$832,032</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:98.939%"></i></div>
+<div>23.46% biggest drop</div><div>$197,476 after 10 years</div>
+<div class="studyTags"></div><small>151/160 rolling passes · 160/160 full period · ahead of AL1 0/160 · 953 stock sales</small></article><article class="studyItem strategy ">
+<b>J09 2% · Steady leaders in rallies</b><strong>$831,837</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:98.916%"></i></div>
+<div>23.11% biggest drop</div><div>$197,913 after 10 years</div>
+<div class="studyTags"></div><small>156/160 rolling passes · 160/160 full period · ahead of AL1 0/160 · 405 stock sales</small></article><article class="studyItem strategy ">
+<b>J10 2% · Steady leaders on rebounds</b><strong>$833,334</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.094%"></i></div>
+<div>23.17% biggest drop</div><div>$198,261 after 10 years</div>
+<div class="studyTags"></div><small>157/160 rolling passes · 160/160 full period · ahead of AL1 0/160 · 351 stock sales</small></article><article class="studyItem strategy ">
+<b>J11 2% · Earnings in rallies</b><strong>$830,537</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:98.762%"></i></div>
+<div>23.08% biggest drop</div><div>$197,627 after 10 years</div>
+<div class="studyTags"><span class="lowLoss">Smallest 20-year drop</span></div><small>157/160 rolling passes · 160/160 full period · ahead of AL1 0/160 · 357 stock sales</small></article><article class="studyItem strategy ">
+<b>J12 2% · Earnings on rebounds</b><strong>$832,705</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:99.019%"></i></div>
+<div>23.08% biggest drop</div><div>$198,066 after 10 years</div>
+<div class="studyTags"><span class="lowLoss">Smallest 20-year drop</span></div><small>157/160 rolling passes · 160/160 full period · ahead of AL1 0/160 · 250 stock sales</small></article></div></details><details class="readerMore"><summary>5% starting allocation · compare models</summary><div class="studyGrid"><article class="studyItem spy ">
+<b>SPY</b><strong>$607,491</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:72.239%"></i></div>
+<div>55.43% biggest drop</div><div>$174,416 after 10 years</div>
+<div class="studyTags"><span>SPY benchmark</span></div><small>Buy and hold</small></article><article class="studyItem strategy leader">
+<b>AL1</b><strong>$840,951</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:100.000%"></i></div>
+<div>23.08% biggest drop</div><div>$199,394 after 10 years</div>
+<div class="studyTags"><span class="topAmount">★ Highest 20-year balance</span><span class="topAmount">★ Highest 10-year balance</span><span class="lowLoss">Smallest 20-year drop</span></div><small>160/160 rolling passes · 160/160 full period</small></article><article class="studyItem strategy ">
+<b>J08 5% · Steady leaders held longer</b><strong>$818,511</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:97.332%"></i></div>
+<div>24.01% biggest drop</div><div>$194,534 after 10 years</div>
+<div class="studyTags"></div><small>130/160 rolling passes · 160/160 full period · ahead of AL1 0/160 · 953 stock sales</small></article><article class="studyItem strategy ">
+<b>J09 5% · Steady leaders in rallies</b><strong>$818,388</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:97.317%"></i></div>
+<div>23.20% biggest drop</div><div>$195,591 after 10 years</div>
+<div class="studyTags"></div><small>141/160 rolling passes · 160/160 full period · ahead of AL1 0/160 · 405 stock sales</small></article><article class="studyItem strategy ">
+<b>J10 5% · Steady leaders on rebounds</b><strong>$821,552</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:97.693%"></i></div>
+<div>23.36% biggest drop</div><div>$196,412 after 10 years</div>
+<div class="studyTags"></div><small>144/160 rolling passes · 160/160 full period · ahead of AL1 0/160 · 351 stock sales</small></article><article class="studyItem strategy ">
+<b>J11 5% · Earnings in rallies</b><strong>$815,476</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:96.971%"></i></div>
+<div>23.08% biggest drop</div><div>$194,866 after 10 years</div>
+<div class="studyTags"><span class="lowLoss">Smallest 20-year drop</span></div><small>149/160 rolling passes · 160/160 full period · ahead of AL1 0/160 · 357 stock sales</small></article><article class="studyItem strategy ">
+<b>J12 5% · Earnings on rebounds</b><strong>$820,837</strong><div>20-year balance</div>
+<div class="studyTrack"><i style="width:97.608%"></i></div>
+<div>23.19% biggest drop</div><div>$196,152 after 10 years</div>
+<div class="studyTags"></div><small>154/160 rolling passes · 160/160 full period · ahead of AL1 0/160 · 250 stock sales</small></article></div></details></section><section id="universeStudy"><h2>Does searching more stocks improve AL1?</h2>
 <p class="studyFact"><b>AL1 alone kept the most money.</b> None of the ten stock versions beat its 20-year balance in any of 80 matched stress draws. We kept the original strategy unchanged.</p>
 <p>We tested 2% and 5% starting allocations to individual stocks. The dynamic search narrows when fewer stocks are rising and expands when more participate. Filtered favors steadier stocks with recent gains. Both combines those rules. The numbered pools rank eligible stocks by trading activity using historical membership.</p>
 <p>These separate simulations start with $10,000 plus $500 monthly and end in 2025. Medians differ from the recovery study because we used 80 new cost and delay draws, with possible repeats. Each pass requires beating SPY with and without deposits and a smaller drop across five schedules and all 11 overlapping decades. Missing historical prices or membership records can affect the ranking.</p><div class="studyGrid"><article class="studyItem strategy leader">
@@ -1721,8 +1921,8 @@ years.onchange=menu.onchange=draw;draw()})();
 </script>
 
 <footer>Research only · No real trades · Historical results cannot predict future returns.<br>Updated 2026-12-21 · <a href="history.html#sources">Research sources</a></footer></main>
-<script id="snapshot" type="application/json">{"generated": "2026-12-21T12:50:10+00:00", "format": "aggregate-v1"}</script>
+<script id="snapshot" type="application/json">{"generated": "2026-12-21T12:55:55+00:00", "format": "aggregate-v1"}</script>
 <script>
-document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797857410000);a.href=u.href});
-setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797857410000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
+document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797857755000);a.href=u.href});
+setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797857755000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
 </script></body></html>
