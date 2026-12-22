@@ -24,6 +24,13 @@ nav .guest{background:#62e5c8;color:#08162a;text-decoration:none;padding:8px 14p
 .paperClock i{height:5px;flex:1;border-radius:6px;background:#426081}
 .paperClock i.done{background:#67e5ce}
 #newClock i.done{background:#ffda8b}
+#promotedPaper .paperFields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}
+#promotedPaper .paperFields label{display:grid;min-width:0;font-size:.91rem}
+#promotedPaper .paperFields select{width:100%;min-width:0}
+#promotedPaper #promoClock{padding:14px;background:#192e46;color:#e6f4ff;border-radius:12px;line-height:1.55}
+#promotedPaper #promoGrid .picked{outline:2px solid #75e3d2}
+#promotedPaper .paperClock .activeClock{border-color:#83e7df}
+#promotedPaper #paperFamily{display:block;width:100%}
 </style>
 <script>
 window.paperClock=(node,g,date,next)=>{
@@ -32,13 +39,13 @@ window.paperClock=(node,g,date,next)=>{
  const format=x=>x?new Date(x+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}):'Pending';
  node.replaceChildren();
  const add=(tag,text)=>{const v=document.createElement(tag);v.textContent=text;node.append(v);return v};
- add('b',(node.id==='newClock'?'New models':'Original models')+' · '+elapsed+'/5 '+(elapsed===5?'wait complete':'wait sessions'));
+ add('b',(node.id==='newClock'?'Same start':'Original accounts')+' · '+elapsed+'/5 '+(elapsed===5?'wait complete':'days of waiting'));
  const bar=add('span','');bar.className='steps';bar.setAttribute('aria-hidden','true');
  for(let i=0;i<5;i++)bar.appendChild(document.createElement('i')).className=i<elapsed?'done':'';
- add('strong',n+' trading session'+(n===1?'':'s')+' completed');
+ add('strong',n+' market day'+(n===1?'':'s')+' completed');
  add('span','Start date · '+format(g.start));
  add('span','Earliest trade · '+format(g.first));
- add('small','Data through '+format(date)+(next?' · Next signal '+format(next):''));
+ add('small','Data through '+format(date)+(next?' · Next decision '+format(next):''));
 };
 </script>
 <style>
@@ -60,22 +67,22 @@ window.paperClock=(node,g,date,next)=>{
 </style>
 <section id="promotedPaper" hidden>
 <span class="tag">Paper trading · No real money</span>
-<h2>Paper trading vs SPY</h2>
-<p>Each model starts with $10,000 and receives $500 a month. Compare it with SPY in the same group so the start date and trading assumptions match.</p>
+<h2>How are the practice accounts doing?</h2>
+<p>We use real market prices but spend no real money. Each account starts with $10,000 and gets $500 a month. SPY simply holds a fund of large US companies. Can our models finish with more money?</p>
+<label id="groupSwitch" hidden>Which accounts do you want to see?<select id="paperFamily"><option value="new">Same start · compare fairly</option><option value="original">Original accounts · keep tracking</option></select></label>
+<p id="familyNote"></p>
 <div id="paperTiming" class="paperClock" aria-label="Forward test progress">
 <div id="originalClock"></div><div id="newClock"></div>
 </div>
-<p>Each group waits five trading sessions before its first possible trade. Weekends and market holidays don’t count.</p>
-<label id="groupSwitch" hidden>Model group <select id="paperFamily"><option value="new">Matched starts · new and previous models</option><option value="original">Original group · unchanged accounts</option></select></label>
-<p id="familyNote"></p>
+<p>Why two clocks? The original accounts keep running. Each new group starts its own clock. We wait five market days after each decision before simulating a trade, so a day can count even when nothing has been bought yet.</p>
 <div id="newAccounts">
-
-<label>Group start <select id="promoDate"></select></label>
-<label>Results <select id="promoMode"><option value="paper">Forward test</option><option value="replay">January 2026 replay · archived</option><option value="shock">Super stress · hypothetical</option></select></label>
-<label id="matchCosts">Trading conditions <select id="matchCase"><option>Standard · 0.75%</option><option>Wider spread · 0.80%</option><option>Thin market · 1.00%</option><option>Lower cost · 0.10%</option></select></label>
+<div class="paperFields">
+<label>Start date <select id="promoDate"></select></label>
+<label>What to show <select id="promoMode"><option value="paper">New days since the start</option><option value="replay">Replay past prices</option><option value="shock">Imagine a market shock</option></select></label>
+<label id="matchCosts">Cost to buy or sell <select id="matchCase"><option>Standard · 0.75%</option><option>Higher cost · 0.80%</option><option>Fewer buyers · 1.00%</option><option>Lower cost · 0.10%</option></select></label>
 <label id="matchShocks" hidden>Market scenario <select id="matchEvent"><option>Tech crash</option><option>Broad crash</option><option>Stocks and bonds fall</option><option>Fast rebound</option></select></label>
-<label>Compare with SPY <select id="promoPick"></select></label>
-<p id="promoClock"></p><div class="gwHint"><b>Model guide</b> · Tap an underlined model code to see what it invests in and what could go wrong.</div><div id="promoGrid"></div><button type="button" id="matchExpand" hidden style="padding:8px 12px;color:#b6d8ff;background:#193353;border:1px solid #48638a;border-radius:10px">Show all</button>
+<label>Compare with SPY <select id="promoPick"></select></label></div>
+<p id="promoClock" role="status"></p><div class="gwHint"><b>Model guide</b> · Tap an underlined model code to see what it invests in and what could go wrong.</div><div id="promoGrid"></div><button type="button" id="matchExpand" hidden style="padding:8px 12px;color:#b6d8ff;background:#193353;border:1px solid #48638a;border-radius:10px">Show all</button>
 <details><summary>How models join and when trades count</summary>
 <p>We add models that pass our historical stress checks and improve growth, reduce losses or lower trading costs. Each group starts fresh alongside SPY with $10,000 and adds $500 monthly. Past results help select models, so the January replay is separate from the forward score.</p>
 <p>Each signal waits five trading sessions. Both groups use the first recorded one-minute prices and volumes. Orders normally start at 9:35 a.m. Eastern and have five minutes to fill. Missing minutes supply no liquidity. We cap each order at 1% of reported minute volume in the standard test. The wider-spread test halves that cap. The thin-market test starts two minutes later and caps orders at 0.1%. Cash and modeled bills use the same rules in both groups. The January replay keeps its historical pricing assumptions. Daily and total returns exclude deposits. The biggest drop measures the fall from a previous peak.</p>
@@ -101,7 +108,9 @@ function connect(){
    const first=family.value==='original';
    el('newAccounts').hidden=first;
    if(original)original.hidden=!first;
-   el('familyNote').textContent=first?'Original group · We kept these rules fixed to measure performance over time. Forward trades use one-minute prices and volume limits.':'Matched starts · SPY and previous leaders restart with each new group. All use the same one-minute execution rules. Choose Original group to see their uninterrupted records.';
+   el('originalClock').classList.toggle('activeClock',first);
+   el('newClock').classList.toggle('activeClock',!first);
+   el('familyNote').textContent=first?'Original accounts keep their past gains and losses. Use this view to follow the first group over time. A larger balance can simply mean more months of deposits.':'For a fair comparison we restart SPY and previous leaders alongside new models. They get the same money on the same dates. The original accounts stay separate.';
  }
  family.onchange=change;
  change();
@@ -116,29 +125,39 @@ function show(){
  const shock=mode.value==='shock',idx=el('matchCase').selectedIndex,event=el('matchEvent').selectedIndex;
  el('matchCosts').hidden=past||shock;el('matchShocks').hidden=!shock;
  const matched=g.matched||[],accounts=past?g.accounts:matched;
- const archive=new Map(g.accounts.map(a=>[a.name,a.replay?.[0]]));
+
  const score=a=>past?a.replay:shock?(a.shocks?.length?[a.shocks[event]]:null):a.cases?.[idx];
  const val=a=>score(a)?.[0]??-Infinity;
  const spy=accounts.find(a=>a.name==='SPY'),models=accounts.filter(a=>a!==spy).sort((a,b)=>val(b)-val(a));
  const best=val(models[0]||{}),ready=Number.isFinite(best),low=Math.min(...models.map(a=>score(a)?.[3]??Infinity));
- const top=a=>ready&&val(a)===best, replayMax=Math.max(...g.accounts.filter(a=>a.name!=='SPY').map(a=>a.replay?.[0]??-Infinity));
- const pendingLeader=a=>!shock&&!past&&!ready&&archive.get(a.name)===replayMax;
+ const top=a=>ready&&val(a)===best;
+
  const cases=['Tech falls 35%, SPY falls 15%','SPY falls 25%, tech falls 30%','SPY falls 12%, intermediate bonds fall 12%','SPY gains 12%, tech gains 25%'];
- el('promoClock').textContent=(past?'Historical replay · Daily prices influenced selection. Excluded from forward rankings.':shock?'Hypothetical one-day shock to the starting allocations. '+cases[event]+'. Assumes immediate exposure, without trades or fees. Excluded from paper scores.':!matched.length?'Matched scores pending.':!ready?'Awaiting scored trades. Stars mark January replay leaders only.':'Forward only · Highest balance after costs for this start date.')+' · Data through '+f.through;
+
  el('promoCoverage').textContent=(f.total-f.missing)+' of '+f.total+' stock quotes available · '+f.covered+' stocks screened · '+(g.minuteGaps??'Unknown')+' missing matched minute bars · '+(feed.missing??'Unknown')+' missing original minute bars. Stock charges include the selected spread and slippage. Previous leaders are chosen before the start from prior results. A replay leader is not a forward winner.';
  grid.replaceChildren();
  const pick=el('promoPick'),old=pick.value,expand=el('matchExpand');
- pick.replaceChildren(new Option('Group highlights',''),...models.map(a=>new Option(a.name+(a.prior?' · Previous leader':'')+(top(a)?(shock?' ★ Best scenario result':' ★ Best model balance'):pendingLeader(a)?' ★ Replay leader':'')+(!shock&&ready&&score(a)?.[3]===low?' · Smallest drop':''),a.name)));
+ pick.replaceChildren(new Option('Show leading models',''),...models.map(a=>new Option(a.name+(a.prior?' · Previous leader':'')+(top(a)?(shock?' ★ Best scenario result':' ★ Best model balance'):'')+(!shock&&ready&&score(a)?.[3]===low?' · Smallest drop':''),a.name)));
  if(models.some(a=>a.name===old))pick.value=old;
- const visible=models.filter((a,i)=>a.prior||a.name===pick.value||pendingLeader(a)||i<3||top(a));
- expand.hidden=visible.length===models.length;
+ const chosen=models.find(a=>a.name===pick.value);
+ const focus=chosen||models[0];
+ const visible=chosen?[chosen]:models.filter((a,i)=>a.prior||i<3||top(a));
+ const unit=shock?' percentage points':'';
+ const diff=focus&&Number.isFinite(val(focus))&&Number.isFinite(val(spy))?val(focus)-val(spy):null;
+ const amount=diff===null?'':shock?Math.abs(diff).toFixed(2)+unit:Math.abs(diff).toLocaleString('en-US',{style:'currency',currency:'USD'});
+ const compare=diff===null?'':focus.name+(Math.abs(diff)<.005?' is tied with SPY.':' is '+amount+(diff>0?' ahead of':' behind')+' SPY.');
+ const intro=past?'Past prices from January 2026 helped us choose models. This replay is practice on familiar data and does not count toward the new test.':shock?'What if this happened in one day? '+cases[event]+'. We apply the same event to each starting investment, before trading costs. This is an example, not a prediction.':!matched.length?'We are still preparing these accounts.':!ready?'No winner yet. '+(g.count<5?'The first possible trade is '+g.first+'. Until then, there are no trades to score.':'Waiting for the first completed trades.'):'Only new market days count here. The balance includes deposits and trading costs. Return measures how the investments performed without counting deposits as gains.';
+ el('promoClock').textContent=[compare,intro,shock?'':(past?'Replay data':'Market data')+' through '+f.through+'.'].filter(Boolean).join(' ');
+ expand.hidden=!!chosen||visible.length===models.length;
+
  expand.textContent=expand.dataset.all?'Show highlights':'Show all '+models.length+' models';
- for(const a of [spy,...(expand.dataset.all?models:visible)].filter(Boolean)){
+ for(const a of [spy,...(!chosen&&expand.dataset.all?models:visible)].filter(Boolean)){
  const box=document.createElement('div'),v=score(a),add=(tag,t)=>{const z=document.createElement(tag);z.textContent=t;box.append(z)};
  add('b',a.name);
- if(a.prior)add('small','Previous leader · restarted');
- if(pendingLeader(a))add('small','★ Replay leader');
- if(!v){add('small',a.missed?'Missing signal · excluded':shock||past?'Unavailable':g.count?'Awaiting fills':'Awaiting first session');grid.append(box);continue}
+ if(a===chosen)box.classList.add('picked');
+ if(a.prior)add('small','Previous leader · fresh start');
+
+ if(!v){add('small',a.missed?'Missing signal · excluded':shock||past?'Unavailable':g.count?'Waiting for first trade':'Waiting for first market day');grid.append(box);continue}
  if(val(a)===Math.max(best,val(spy))){box.className='lead';add('small',shock?'★ Best scenario result':'★ Highest balance')}
  else if(top(a))add('small',shock?'★ Best model in scenario':'★ Best model balance');
  if(shock){
@@ -151,7 +170,7 @@ function show(){
  add('small','Total return '+v[1].toFixed(2)+'%');
  add('small','Biggest drop '+v[3].toFixed(2)+'%');
  add('small','$'+v[4].toFixed(2)+' costs');
- if(!past)add('small',v[5]+' incomplete reviews');
+ if(!past&&v[5])add('small',v[5]+' incomplete reviews');
  }
  grid.append(box);
  }
@@ -186,10 +205,10 @@ load();setInterval(load,300000)
 <script>for(let row=0;row<2;row++)for(let i=0;i<11;i++){const bar=document.createElement('span');bar.style.cssText='height:22px;border-radius:4px;background:'+(i>=row&&i<10+row?(row?'#67e7ce':'#98baff'):'#233956');bar.title=String(2006+i);document.getElementById('overlap').append(bar)}</script>
 
 <footer>Research only · No real trades · Historical results cannot predict future returns.<br>Updated 2026-12-22 · <a href="history.html#sources">Research sources</a></footer></main>
-<script id="snapshot" type="application/json">{"generated": "2026-12-22T04:59:25+00:00", "format": "aggregate-v1"}</script>
+<script id="snapshot" type="application/json">{"generated": "2026-12-22T05:01:21+00:00", "format": "aggregate-v1"}</script>
 <script>
-document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797915565000);a.href=u.href});
-setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797915565000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
+document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797915681000);a.href=u.href});
+setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797915681000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
 </script><style>
 #plainHome #readerCards button.gwKey{line-height:1.35}
 @media(max-width:680px){#plainHome #readerCards>div{grid-template-columns:minmax(0,1fr) auto;column-gap:10px}#plainHome #readerCards small{font-size:.77rem}}
