@@ -199,17 +199,19 @@ window.paperClock=(node,g,date,next)=>{
 <div id="originalClock"></div><div id="newClock"></div>
 </div>
 <p>Each group waits five trading sessions before its first possible trade. Weekends and market holidays don’t count.</p>
-<label id="groupSwitch" hidden>Model group <select id="paperFamily"><option value="new">New models · daily opening prices</option><option value="original">Original models · minute prices</option></select></label>
+<label id="groupSwitch" hidden>Model group <select id="paperFamily"><option value="new">Matched starts · new and previous models</option><option value="original">Original group · unchanged accounts</option></select></label>
 <p id="familyNote"></p>
 <div id="newAccounts">
 
 <label>Group start <select id="promoDate"></select></label>
-<label>Results <select id="promoMode"><option value="paper">Forward test</option><option value="replay">January 2026 replay</option></select></label>
+<label>Results <select id="promoMode"><option value="paper">Forward test</option><option value="replay">January 2026 replay · archived</option><option value="shock">Super stress · hypothetical</option></select></label>
+<label id="matchCosts">Trading conditions <select id="matchCase"><option>Standard · 0.75%</option><option>Wider spread · 0.80%</option><option>Thin market · 1.00%</option><option>Lower cost · 0.10%</option></select></label>
+<label id="matchShocks" hidden>Market scenario <select id="matchEvent"><option>Tech crash</option><option>Broad crash</option><option>Stocks and bonds fall</option><option>Fast rebound</option></select></label>
 <label>Compare with SPY <select id="promoPick"></select></label>
-<p id="promoClock"></p><div id="promoGrid"></div>
+<p id="promoClock"></p><div id="promoGrid"></div><button type="button" id="matchExpand" hidden style="padding:8px 12px;color:#b6d8ff;background:#193353;border:1px solid #48638a;border-radius:10px">Show all</button>
 <details><summary>How models join and when trades count</summary>
 <p>We add models that pass our historical stress checks and improve growth, reduce losses or lower trading costs. Each group starts fresh alongside SPY with $10,000 and adds $500 monthly. Past results help select models, so the January replay is separate from the forward score.</p>
-<p>Each signal waits five trading sessions. New groups use daily opening prices and simulated costs of 0.75% per side. The original group uses minute bars. Daily and total returns exclude deposits. The biggest drop measures the fall from a previous peak.</p>
+<p>Each signal waits five trading sessions. Both groups use the first recorded one-minute prices and volumes. Orders normally start at 9:35 a.m. Eastern and have five minutes to fill. Missing minutes supply no liquidity. We cap each order at 1% of reported minute volume in the standard test. The wider-spread test halves that cap. The thin-market test starts two minutes later and caps orders at 0.1%. Cash and modeled bills use the same rules in both groups. The January replay keeps its historical pricing assumptions. Daily and total returns exclude deposits. The biggest drop measures the fall from a previous peak.</p>
 <p id="promoCoverage"></p></details></div></section>
 <script>
 (()=>{
@@ -232,7 +234,7 @@ function connect(){
    const first=family.value==='original';
    el('newAccounts').hidden=first;
    if(original)original.hidden=!first;
-   el('familyNote').textContent=first?'Original group · We kept these rules fixed to measure performance over time. Forward trades use one-minute prices and volume limits.':'New group · Recent research winners join on their own start dates. Forward trades use daily opening prices. The original group keeps running unchanged.';
+   el('familyNote').textContent=first?'Original group · We kept these rules fixed to measure performance over time. Forward trades use one-minute prices and volume limits.':'Matched starts · SPY and previous leaders restart with each new group. All use the same one-minute execution rules. Choose Original group to see their uninterrupted records.';
  }
  family.onchange=change;
  change();
@@ -244,37 +246,51 @@ function show(){
  const original=feed.winners.groups.find(x=>x.start===selected)||feed.winners.groups[0];
  window.paperClock(el('originalClock'),original,feed.through,feed.next);
  window.paperClock(el('newClock'),g,f.through,f.next);
- el('promoClock').textContent=(past?'Historical replay · Includes data used to choose models':g.count<=5?'No forward leader yet. Stars refer to the January replay.':'Forward only')+' · Data through '+f.through;
- el('promoCoverage').textContent=(f.total-f.missing)+' of '+f.total+' stock quotes available · '+f.covered+' stocks screened · '+(feed.missing??'Unknown')+' missing minute bars in original execution windows.';
+ const shock=mode.value==='shock',idx=el('matchCase').selectedIndex,event=el('matchEvent').selectedIndex;
+ el('matchCosts').hidden=past||shock;el('matchShocks').hidden=!shock;
+ const matched=g.matched||[],accounts=past?g.accounts:matched;
+ const archive=new Map(g.accounts.map(a=>[a.name,a.replay?.[0]]));
+ const score=a=>past?a.replay:shock?(a.shocks?.length?[a.shocks[event]]:null):a.cases?.[idx];
+ const val=a=>score(a)?.[0]??-Infinity;
+ const spy=accounts.find(a=>a.name==='SPY'),models=accounts.filter(a=>a!==spy).sort((a,b)=>val(b)-val(a));
+ const best=val(models[0]||{}),ready=Number.isFinite(best),low=Math.min(...models.map(a=>score(a)?.[3]??Infinity));
+ const top=a=>ready&&val(a)===best, replayMax=Math.max(...g.accounts.filter(a=>a.name!=='SPY').map(a=>a.replay?.[0]??-Infinity));
+ const pendingLeader=a=>!shock&&!past&&!ready&&archive.get(a.name)===replayMax;
+ const cases=['Tech falls 35%, SPY falls 15%','SPY falls 25%, tech falls 30%','SPY falls 12%, intermediate bonds fall 12%','SPY gains 12%, tech gains 25%'];
+ el('promoClock').textContent=(past?'Historical replay · Daily prices influenced selection. Excluded from forward rankings.':shock?'Hypothetical one-day shock to the starting allocations. '+cases[event]+'. Assumes immediate exposure, without trades or fees. Excluded from paper scores.':!matched.length?'Matched scores pending.':!ready?'Awaiting scored trades. Stars mark January replay leaders only.':'Forward only · Highest balance after costs for this start date.')+' · Data through '+f.through;
+ el('promoCoverage').textContent=(f.total-f.missing)+' of '+f.total+' stock quotes available · '+f.covered+' stocks screened · '+(g.minuteGaps??'Unknown')+' missing matched minute bars · '+(feed.missing??'Unknown')+' missing original minute bars. Stock charges include the selected spread and slippage. Previous leaders are chosen before the start from prior results. A replay leader is not a forward winner.';
  grid.replaceChildren();
- const score=a=>a[mode.value],max=Math.max(...g.accounts.map(a=>score(a)?.[0]??-Infinity));
- const models=g.accounts.filter(a=>a.name!=='SPY'),ready=past||g.count>5;
- const best=Math.max(...models.map(a=>score(a)?.[0]??-Infinity)),low=Math.min(...models.map(a=>score(a)?.[3]??Infinity));
- const pick=el('promoPick'),old=pick.value,top=a=>ready&&score(a)?.[0]===best;
- const replayMax=Math.max(...models.map(a=>a.replay?.[0]??-Infinity));
- const pendingLeader=a=>!ready&&a.replay?.[0]===replayMax;
- const ordered=models.slice().sort((a,b)=>(score(b)?.[0]??-Infinity)-(score(a)?.[0]??-Infinity));
- pick.replaceChildren(new Option('All models',''),...ordered.map(a=>new Option(a.name+(top(a)?' ★ Best model balance':pendingLeader(a)?' ★ Replay leader':'')+(ready&&score(a)?.[3]===low?' · Smallest drop':''),a.name)));
+ const pick=el('promoPick'),old=pick.value,expand=el('matchExpand');
+ pick.replaceChildren(new Option('Group highlights',''),...models.map(a=>new Option(a.name+(a.prior?' · Previous leader':'')+(top(a)?(shock?' ★ Best scenario result':' ★ Best model balance'):pendingLeader(a)?' ★ Replay leader':'')+(!shock&&ready&&score(a)?.[3]===low?' · Smallest drop':''),a.name)));
  if(models.some(a=>a.name===old))pick.value=old;
- for(const a of [...g.accounts.filter(a=>a.name==='SPY'),...ordered]){
- if(pick.value&&a.name!=='SPY'&&a.name!==pick.value&&!top(a))continue;
+ const visible=models.filter((a,i)=>a.prior||a.name===pick.value||pendingLeader(a)||i<3||top(a));
+ expand.hidden=visible.length===models.length;
+ expand.textContent=expand.dataset.all?'Show highlights':'Show all '+models.length+' models';
+ for(const a of [spy,...(expand.dataset.all?models:visible)].filter(Boolean)){
  const box=document.createElement('div'),v=score(a),add=(tag,t)=>{const z=document.createElement(tag);z.textContent=t;box.append(z)};
  add('b',a.name);
+ if(a.prior)add('small','Previous leader · restarted');
  if(pendingLeader(a))add('small','★ Replay leader');
- if(!ready)add('small','Daily return pending');
- if(v&&(past||g.count>5)){
- if(v[0]===max&&g.accounts.some(b=>score(b)&&score(b)[0]<max)){box.className='lead';add('small','★ Highest balance')}
- if(top(a)&&v[0]<max)add('small','★ Best model balance');
+ if(!v){add('small',a.missed?'Missing signal · excluded':shock||past?'Unavailable':g.count?'Awaiting fills':'Awaiting first session');grid.append(box);continue}
+ if(val(a)===Math.max(best,val(spy))){box.className='lead';add('small',shock?'★ Best scenario result':'★ Highest balance')}
+ else if(top(a))add('small',shock?'★ Best model in scenario':'★ Best model balance');
+ if(shock){
+ add('strong',v[0].toFixed(2)+'%');
+ if(a!==spy)add('small',(v[0]-val(spy)).toFixed(2)+' pp vs SPY');
+ }else{
  add('strong',v[0].toLocaleString('en-US',{style:'currency',currency:'USD'}));
+ if(a!==spy)add('small',(v[0]-val(spy)).toLocaleString('en-US',{style:'currency',currency:'USD',signDisplay:'always'})+' vs SPY');
  add('small','Last session '+v[2].toFixed(2)+'%');
  add('small','Total return '+v[1].toFixed(2)+'%');
  add('small','Biggest drop '+v[3].toFixed(2)+'%');
  add('small','$'+v[4].toFixed(2)+' costs');
- }else add('small',a.missed?'Score unavailable':past?'Replay unavailable':g.count?'Awaiting fills':'Awaiting first session');
- if(a.missed&&!past)add('small','Signal missing');
+ if(!past)add('small',v[5]+' incomplete reviews');
+ }
  grid.append(box);
  }
 }
+el('matchExpand').onclick=()=>{const btn=el('matchExpand');btn.dataset.all=btn.dataset.all?'':'1';show()};
+el('matchCase').onchange=el('matchEvent').onchange=show;
 async function refresh(){
  const r=await fetch('forward.json',{cache:'no-store'});if(!r.ok)return;
  const data=await r.json(),groups=data.promotions?.groups;if(!groups?.length)return;
@@ -433,8 +449,8 @@ mode.onchange=()=>{manual=true;if(data)draw()};id("focus").onchange=menu.onchang
 </style>
 <p><b>21,446,228 simulations on file</b> · This includes repeated tests under different conditions.</p><p><a href="tests.html">Explore all model tests</a></p>
 <footer>Research only · No real trades · Historical results cannot predict future returns.<br>Updated 2026-12-22 · <a href="history.html#sources">Research sources</a></footer></main>
-<script id="research-data" type="application/json">{"generated": "2026-12-22T03:53:12+00:00", "format": "aggregate-v1"}</script>
+<script id="research-data" type="application/json">{"generated": "2026-12-22T03:58:53+00:00", "format": "aggregate-v1"}</script>
 <script>
-document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797911592000);a.href=u.href});
-setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797911592000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
+document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797911933000);a.href=u.href});
+setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797911933000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
 </script></body></html>
