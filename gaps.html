@@ -201,10 +201,10 @@ load();setInterval(load,300000)
 <script>for(let row=0;row<2;row++)for(let i=0;i<11;i++){const bar=document.createElement('span');bar.style.cssText='height:22px;border-radius:4px;background:'+(i>=row&&i<10+row?(row?'#67e7ce':'#98baff'):'#233956');bar.title=String(2006+i);document.getElementById('overlap').append(bar)}</script>
 
 <footer>Research only · No real trades · Historical results cannot predict future returns.<br>Updated 2026-12-22 · <a href="history.html#sources">Research sources</a></footer></main>
-<script id="snapshot" type="application/json">{"generated": "2026-12-22T23:16:23+00:00", "format": "aggregate-v1"}</script>
+<script id="snapshot" type="application/json">{"generated": "2026-12-22T23:24:54+00:00", "format": "aggregate-v1"}</script>
 <script>
-document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797981383000);a.href=u.href});
-setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797981383000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
+document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797981894000);a.href=u.href});
+setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797981894000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
 </script><style>
 #plainHome #readerCards button.gwKey{line-height:1.35}
 @media(max-width:680px){#plainHome #readerCards>div{grid-template-columns:minmax(0,1fr) auto;column-gap:10px}#plainHome #readerCards small{font-size:.77rem}}
@@ -250,13 +250,14 @@ const profiles={
  P13:['Recovery blend','Tries to restore stock investments after a downturn.','Buying back sooner can help when stocks rebound.','A brief bounce can turn into another drop.'],
  K03:['Gold defense','Uses gold to reduce reliance on shares during weak markets.','Gold sometimes holds up when shares fall.','Gold can lose value alongside stocks.']
 };
-const code=/^(R\d+|FT|FG|FS|FP|FA|FX|RS|HT|TW|DS|DX)-([MP])([A-Za-z0-9]+)$/;
+const code=/^(R\d+|FT|FG|FS|FP|FB|FA|FX|RS|HT|TW|DS|DX)-([MP])([A-Za-z0-9]+)$/;
 function describe(id){
  if(Object.hasOwn(profiles,id))return profiles[id];
  const m=code.exec(id);if(!m)return;
  const [,batch,base,variant]=m,parent=base==='M'?'Mix2C':'PM20C';
  const intro='Starts with '+parent+' ('+profiles[parent][0].toLowerCase()+'). ';
- const legend=(/^R\d/.test(batch)?'Research batch '+batch.slice(1):({FA:'Deposit study',FX:'Variable position size',FP:'Patient stock test',FS:'Fast-rising stocks',FT:'Trade timing',FG:'Growth allocation',RS:'Reserve study',HT:'Holding period study',TW:'Tech weakness study',DS:'Stock selection study',DX:'Tech replacement study'})[batch])+' · '+base+' means '+parent+'. ';
+ const legend=(/^R\d/.test(batch)?'Research batch '+batch.slice(1):({FB:'Stock mix study',FA:'Deposit study',FX:'Variable position size',FP:'Patient stock test',FS:'Fast-rising stocks',FT:'Trade timing',FG:'Growth allocation',RS:'Reserve study',HT:'Holding period study',TW:'Tech weakness study',DS:'Stock selection study',DX:'Tech replacement study'})[batch])+' · '+base+' means '+parent+'. ';
+ if(batch==='FB')return ['Spreading risk','A variation on FA-MA3. '+({B0:'Checks the original stock idea with revised purchase timing.',B1:'Directs part of new deposits to the broader market when technology weakens.',B2:'Can hold three smaller winners instead of one.',B3:'Looks for winners that behave like different sectors.',B4:'Also trims positions moving closely together.',B5:'Combines different sectors, trims and redirected deposits.'}[variant]||'The local reviewer chose this combination of stock allocation and risk rules.'),'Different holdings may protect against a single company falling.','Stocks can still fall together. More trades can cost more.','FB is the stock mix study. B identifies a comparison rule and L a local reviewer choice.'];
  if(batch==='FA')return ['Letting a winner grow','Starts with 2% of the technology fund in one company. '+['','Lets price gains increase the position.','Uses available deposits first for the initial purchase.','Also uses deposits to add to a strong stock.','Checks recent gains against estimated trading costs before buying or adding.'][variant.slice(-1)],'A winner can grow without repeatedly selling other holdings.','The 8% target applies at rebalancing. The position can grow beyond it, then fall quickly.','FA identifies the deposit study. M is the Mix2C family. A and the number identify the rule.'];
  if(batch==='FX')return ['Changing one stock’s weight','This version of FP-MH2 targets 2% or 8% of its technology fund in one fast-rising company. '+['','Checks momentum each day.','Checks momentum weekly.','Checks momentum about monthly.','Waits for technology weakness before shrinking a winning position.'][variant.slice(-1)],'A larger stake captures more of a sustained rise.','Extra trading costs money. A reversal can happen before a sale goes through.','FX marks this experiment. M means Mix2C family. X and its number identify the switching rule.'];
  if(batch==='FP')return ['One fast-rising stock','Starts with FT-MSL, which checks selling pressure and adjusts trade sizes. It can use '+variant.slice(1)+'% of its technology fund to buy one fast-rising company.','A winner can stay invested through short pauses.','One company can fall suddenly. Waiting longer can give back gains.', 'FP means patient stock test. M means the Mix2C family. '+(variant[0]==='Q'?'Q checks for a stall over a quarter.':'H allows up to half a year to judge a stall.')];
@@ -286,7 +287,7 @@ function describe(id){
  if(variant==='Cash'&&batch==='HT')return [parent+' with deposit buying',intro+'Uses new deposits to top up investments that have fallen below their intended share.','It can avoid selling one investment to buy another.','Small deposits may take a long time to restore the intended mix.',legend];
  return [parent+({HT:' · Patient stock picks',TW:' · Tech slowdown',DS:' · Defensive picks',DX:' · Less tech'})[batch],intro+({HT:'Tests how long to keep stocks chosen for their ability to hold up in a decline.',TW:'Waits for technology stocks to weaken before adding stocks that may hold up better.',DS:'Tests adding individual companies that may hold up better during a market decline.',DX:'Sells some technology holdings to buy other companies that may withstand a downturn.'})[batch],'Less reliance on one part of the market can soften a drop.','Other stocks may fall too or lag behind a technology rally.',legend+'The remaining characters identify the experiment.'];
 }
-const ids=/\b(?:Mix2C|PM20C|SPY|Mix2|BP2|P13|K03|(?:R\d+|FT|FG|FS|FP|FA|FX|RS|HT|TW|DS|DX)-[MP][A-Za-z0-9]+)\b/g;
+const ids=/\b(?:Mix2C|PM20C|SPY|Mix2|BP2|P13|K03|(?:R\d+|FT|FG|FS|FP|FB|FA|FX|RS|HT|TW|DS|DX)-[MP][A-Za-z0-9]+)\b/g;
 function open(id){
  const [name,what,why,risk,key]=describe(id);
  box.querySelector('strong').textContent=id;
