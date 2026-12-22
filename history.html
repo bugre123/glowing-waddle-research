@@ -6,15 +6,11 @@ nav .guest{background:#62e5c8;color:#08162a;text-decoration:none;padding:8px 14p
 @media(max-width:740px){nav .guest{grid-column:1/-1}nav{display:grid;grid-template-columns:1fr 1fr;gap:8px}nav strong{grid-column:1/-1}body{font-size:15px}nav a{font-size:.85rem}}
 </style></head><body><nav> <strong>Glowing Waddle</strong><a href="index.html">Overview</a><a href="tests.html">Model Tests</a><a href="history.html" aria-current="page">Research History</a><a href="gaps.html">Gaps & Next Steps</a><a class="guest" href="https://glowing-waddle-guest.tmpir-3xetn.workers.dev/" referrerpolicy="no-referrer">Guest sign in <span aria-hidden="true">→</span></a><a class="guest" href="https://glowing-waddle-guest.tmpir-3xetn.workers.dev/#request" referrerpolicy="no-referrer">Request guest access</a></nav><main><span class="tag">Research history</span><h1>How the strategy evolved</h1><aside class="gwStart">
 <strong>What am I comparing?</strong>
-<p>We simulate investing the same money in a real fund and in our own investment plans.</p>
-<div>
-<section><b>Buy and hold · SPY</b><span>One fund that follows the S&amp;P 500, about 500 large US companies. We keep it through ups and downs to see if our plans do better.</span></section>
-<section><b>Growth and recovery · Mix2C</b><span>Invest in stocks, shift some money into gold when markets weaken, then buy stocks again as they recover.</span></section>
-<section><b>Calmer markets · PM20C</b><span>Build on the growth and recovery plan. Buy more stocks when daily price swings settle down.</span></section>
-</div>
+<p id="introScope"></p>
+<div id="introModels"></div>
 <small>Tap an underlined code for details. Model numbers identify versions, not expected returns.</small>
 </aside>
-<section id="recentNotes" style="background:#10213b;color:#eff6ff;border:1px solid #365577;border-radius:16px;padding:20px;margin:18px 0"><h2>Recent experiments · 2006–2025</h2><p>Each starts with $10,000 and adds $500 monthly. Leaders here are specific to each experiment.</p><h3>Batch 22 · Broad stock rallies and Tech leadership</h3><p>R22-ML30 led the 4 variants at $739,035, $121,751 below Mix2C. Its biggest drop was 23.41%. R22-MG30 had the smallest decline at 22.79%.</p><h3>Batch 21 · Steady cash and Cash until a rally</h3><p>R21-MU30 led the 4 variants at $613,529, $247,257 below Mix2C. Its biggest drop was 19.26%. R21-MR60 had the smallest decline at 10.57%.</p><h3>Batch 20 · Fewer stocks rising and Shared losses</h3><p>R20-MB30 led the 4 variants at $803,119, $57,667 below Mix2C. Its biggest drop was 23.48%. R20-MB60 had the smallest decline at 23.30%.</p><h3>Batch 19 · Shared weakness and Prolonged declines</h3><p>R19-MJ30 led the 4 variants at $786,425, $74,361 below Mix2C. Its biggest drop was 22.34%. R19-ME30 had the smallest decline at 22.22%.</p><h3>Batch 18 · Rising turbulence and Market declines</h3><p>R18-MT30 led the 4 variants at $755,261, $105,525 below Mix2C. Its biggest drop was 23.81%. R18-MT60 had the smallest decline at 23.68%.</p><h3>Batch 16 · Review frequency and weights</h3><p>R16-MD1 led the 8 variants at $858,425, $2,361 below Mix2C. Its biggest drop was 24.66%. R16-PC1 had the smallest decline at 23.71%.</p><h3>Defensive stocks or cash</h3><p>RS-MD05 led the 12 variants at $849,055, $11,731 below Mix2C. Its biggest drop was 25.01%. RS-PC20 had the smallest decline at 23.77%.</p><h3>Waiting for tech weakness</h3><p>TW-MF05 led the 18 variants at $853,635, $7,151 below Mix2C. Its biggest drop was 25.13%. TW-PS05 had the smallest decline at 24.14%.</p><h3>Longer stock holds</h3><p>HT-MCash led the 22 variants at $849,833, $10,953 below Mix2C. Its biggest drop was 24.83%. HT-PD03 had the smallest decline at 23.70%.</p><a href="tests.html#recentLab" style="color:#93ccff">Compare these results with SPY →</a></section><section><h2>Recovery blends</h2><p>BP2 combined P13 and K03 and passed all 536 settings. It joined the paper comparison on December 21, 2026. Historical gains do not count as forward performance. <a href="tests.html#bkStudy">See the 14 comparisons →</a></p></section><section><h2>Technology exposure and recovery</h2><p>We tried 18 adjustments to AL1. Two matched its results and the rest missed at least one rolling check. That study left the paper lineup unchanged. <a href="tests.html#techRotation">Compare historical results →</a></p></section>
+<section id="recentNotes" style="background:#10213b;color:#eff6ff;border:1px solid #365577;border-radius:16px;padding:20px;margin:18px 0"><h2>Recent experiments · 2006–2025</h2><p>Each starts with $10,000 and adds $500 monthly. Leaders here are specific to each experiment.</p><h3>Batch 22 · Broad stock rallies and Tech leadership</h3><p>R22-ML30 led the 4 variants at $739,035, $121,751 below Mix2C. Its biggest drop was 23.41%. R22-MG30 had the smallest decline at 22.79%.</p><h3>Batch 21 · Steady cash and Cash until a rally</h3><p>R21-MU30 led the 4 variants at $613,529, $247,257 below Mix2C. Its biggest drop was 19.26%. R21-MR60 had the smallest decline at 10.57%.</p><h3>Batch 20 · Fewer stocks rising and Shared losses</h3><p>R20-MB30 led the 4 variants at $803,119, $57,667 below Mix2C. Its biggest drop was 23.48%. R20-MB60 had the smallest decline at 23.30%.</p><h3>Batch 19 · Shared weakness and Prolonged declines</h3><p>R19-MJ30 led the 4 variants at $786,425, $74,361 below Mix2C. Its biggest drop was 22.34%. R19-ME30 had the smallest decline at 22.22%.</p><h3>Batch 18 · Rising turbulence and Market declines</h3><p>R18-MT30 led the 4 variants at $755,261, $105,525 below Mix2C. Its biggest drop was 23.81%. R18-MT60 had the smallest decline at 23.68%.</p><h3>Batch 17 · Faster rebound after tech weakness</h3><p>R17-MD10 led the 8 variants at $838,344, $22,442 below Mix2C. Its biggest drop was 25.04%. R17-PC15 had the smallest decline at 23.76%.</p><h3>Defensive stocks or cash</h3><p>RS-MD05 led the 12 variants at $849,055, $11,731 below Mix2C. Its biggest drop was 25.01%. RS-PC20 had the smallest decline at 23.77%.</p><h3>Waiting for tech weakness</h3><p>TW-MF05 led the 18 variants at $853,635, $7,151 below Mix2C. Its biggest drop was 25.13%. TW-PS05 had the smallest decline at 24.14%.</p><h3>Longer stock holds</h3><p>HT-MCash led the 22 variants at $849,833, $10,953 below Mix2C. Its biggest drop was 24.83%. HT-PD03 had the smallest decline at 23.70%.</p><a href="tests.html#recentLab" style="color:#93ccff">Compare these results with SPY →</a></section><section><h2>Recovery blends</h2><p>BP2 combined P13 and K03 and passed all 536 settings. It joined the paper comparison on December 21, 2026. Historical gains do not count as forward performance. <a href="tests.html#bkStudy">See the 14 comparisons →</a></p></section><section><h2>Technology exposure and recovery</h2><p>We tried 18 adjustments to AL1. Two matched its results and the rest missed at least one rolling check. That study left the paper lineup unchanged. <a href="tests.html#techRotation">Compare historical results →</a></p></section>
 <div class="tiles"><article><small>01 · Starting point</small><h2>Compare with a simple investment</h2><p>We compared active trading with buying and holding SPY. Including distributions and equal deposits lets us compare account growth on the same terms.</p></article>
 <article><small>02 · Trading less</small><h2>Check what costs take away</h2><p>Some changes earned more before trading costs but less afterward. We began recording turnover, the total amount bought and sold relative to account value.</p></article>
 <article><small>03 · Protecting savings</small><h2>Balance growth and protection</h2><p>Earlier studies tested how quickly to reduce risk and when to return. Waiting too long could miss a recovery. The current reference combines growth with a defensive component called Shelter.</p></article></div>
@@ -144,10 +140,10 @@ draw();
 </script>
 
 <footer>Research only · No real trades · Historical results cannot predict future returns.<br>Updated 2026-12-22 · <a href="history.html#sources">Research sources</a></footer></main>
-<script id="research-data" type="application/json">{"generated": "2026-12-22T05:18:55+00:00", "format": "aggregate-v1"}</script>
+<script id="research-data" type="application/json">{"generated": "2026-12-22T05:28:05+00:00", "format": "aggregate-v1"}</script>
 <script>
-document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797916735000);a.href=u.href});
-setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797916735000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
+document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797917285000);a.href=u.href});
+setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797917285000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
 </script><style>
 #plainHome #readerCards button.gwKey{line-height:1.35}
 @media(max-width:680px){#plainHome #readerCards>div{grid-template-columns:minmax(0,1fr) auto;column-gap:10px}#plainHome #readerCards small{font-size:.77rem}}
@@ -253,6 +249,24 @@ function link(id,full){
  b.onclick=e=>{e.preventDefault();e.stopPropagation();open(id)};return b;
 }
 const root=document.querySelector('main');
+const initial=GUIDE_CONTEXT;
+window.refreshIntro=()=>{
+ const container=document.getElementById('introModels');
+ if(!container)return;
+ const state=window.gwOverview||window.gwExperiment;
+ const keys=state?.keys||['SPY',initial.best,initial.other];
+ document.getElementById('introScope').textContent=window.gwOverview?
+   'These are the three plans in the '+state.years+'-year calculator below. Change the model or time period to update this guide.':
+   window.gwExperiment?'These are the plans shown in the selected comparison below.':
+   initial.title+' · '+initial.high+' led this batch over 20 years. '+initial.best+' led the models in the overview with standard deposits.';
+ container.replaceChildren(...keys.map(id=>{
+   const item=document.createElement('section'),title=document.createElement('b'),copy=document.createElement('span');
+   title.append(plain(id)+' · ',link(id));
+   copy.textContent=id==='SPY'?'One fund that follows the S&P 500, about 500 large US companies. We keep it through ups and downs to see if our plans do better.':describe(id)[1].replace(/^Starts with [^.]+[.] /,'').replace(/^Mix2C /,'This plan ').replace('This cousin of Mix2C','This plan');
+   item.append(title,copy);return item;
+ }));
+};
+window.refreshIntro();
 function scan(n){
  if(n.nodeType===1){
  if(n.matches('script,style,dialog,button,a,summary,svg,textarea,option,select,[role=button],#suggest'))return;
@@ -261,6 +275,7 @@ function scan(n){
  if(n.nodeType!==3||!n.parentElement||n.parentElement.closest('button,select,option,script,style,dialog,a,summary,svg,textarea,[role=button],#suggest'))return;
  const s=n.data,parts=[];let i=0;
  for(const m of s.matchAll(ids)){
+ if(n.parentElement.closest('#introScope,#introModels'))continue;
  if(!n.parentElement.closest('.gwStart')&&m[0]==='SPY'&&s.trim()!=='SPY'&&!n.parentElement.matches('b,strong,span,td,label'))continue;
  parts.push(s.slice(i,m.index),link(m[0],s.trim()===m[0]&&!!n.parentElement.closest('#readerCards,#promoGrid,#labPair,#labOutput')));i=m.index+m[0].length;
  }
