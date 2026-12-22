@@ -10,7 +10,7 @@ nav .guest{background:#62e5c8;color:#08162a;text-decoration:none;padding:8px 14p
 <div id="introModels"></div>
 <small>Tap an underlined code for details. Model numbers identify versions, not expected returns.</small>
 </aside>
-<section id="recentNotes" style="background:#10213b;color:#eff6ff;border:1px solid #365577;border-radius:16px;padding:20px;margin:18px 0"><h2>How close did we get to a 15% decline?</h2><p>2006–2025 · $10,000 at the start and $500 each month. Each group has its own leader.</p><h3>Batch 63 · Shared weakness and Fewer stocks rising</h3><p>R63-MJ30 led this group with $825,862, $222,595 ahead of SPY. Its largest drop was 22.41%. It also had the smallest drop in the group.</p><p>R63-MJ30 beat SPY on growth and downside across all 11 overlapping decades in 477 of 536 trading conditions.</p><p>The smallest drop was still 7.41 percentage points above our goal.</p><p><b>Next check</b> · Check the 2010–2019 period first. R63-MJ30 passed 477 of 536 settings there, its lowest pass count. Compare missed gains and trading costs with SPY during that period.</p><p>These periods share many of the same years. Only days recorded after a model joins the paper test count as new evidence.</p><a href="tests.html#recentLab" style="color:#93ccff">Compare these results with SPY →</a></section><style>
+<section id="recentNotes" style="background:#10213b;color:#eff6ff;border:1px solid #365577;border-radius:16px;padding:20px;margin:18px 0"><h2>How close did we get to a 15% decline?</h2><p>2006–2025 · $10,000 at the start and $500 each month. Each group has its own leader.</p><h3>Batch 64 · Faster rebound after tech weakness</h3><p>R64-MD10 led this group with $838,484, $235,217 ahead of SPY. Its largest drop was 25.04%. R64-PD10 had the smallest drop at 24.12% and finished with $831,758.</p><p>R64-MD10 beat SPY on growth and downside across all 11 overlapping decades in 536 of 536 trading conditions.</p><p>The smallest drop was still 9.12 percentage points above our goal.</p><p><b>Next check</b> · Find the largest decline for R64-MD10 and test whether reducing risk earlier would have protected gains without missing the recovery.</p><p>These periods share many of the same years. Only days recorded after a model joins the paper test count as new evidence.</p><a href="tests.html#recentLab" style="color:#93ccff">Compare these results with SPY →</a></section><style>
 .paperClock{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:10px;margin:14px 0}
 .paperClock>div{padding:12px 15px;border-radius:12px;background:#172c49;border:1px solid #345579;color:#d1e0f4;font-size:.9rem;line-height:1.55}
 .paperClock b{color:#67e5ce;display:block}
@@ -201,10 +201,10 @@ load();setInterval(load,300000)
 <script>for(let row=0;row<2;row++)for(let i=0;i<11;i++){const bar=document.createElement('span');bar.style.cssText='height:22px;border-radius:4px;background:'+(i>=row&&i<10+row?(row?'#67e7ce':'#98baff'):'#233956');bar.title=String(2006+i);document.getElementById('overlap').append(bar)}</script>
 
 <footer>Research only · No real trades · Historical results cannot predict future returns.<br>Updated 2026-12-22 · <a href="history.html#sources">Research sources</a></footer></main>
-<script id="snapshot" type="application/json">{"generated": "2026-12-22T17:54:20+00:00", "format": "aggregate-v1"}</script>
+<script id="snapshot" type="application/json">{"generated": "2026-12-22T18:21:29+00:00", "format": "aggregate-v1"}</script>
 <script>
-document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797962060000);a.href=u.href});
-setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797962060000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
+document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797963689000);a.href=u.href});
+setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797963689000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
 </script><style>
 #plainHome #readerCards button.gwKey{line-height:1.35}
 @media(max-width:680px){#plainHome #readerCards>div{grid-template-columns:minmax(0,1fr) auto;column-gap:10px}#plainHome #readerCards small{font-size:.77rem}}
@@ -310,7 +310,7 @@ function link(id,full){
  b.onclick=e=>{e.preventDefault();e.stopPropagation();open(id)};return b;
 }
 const root=document.querySelector('main');
-const initial={"best": "Mix2C", "other": "R63-MJ30", "high": "R63-MJ30", "low": "R63-MJ30", "title": "Batch 63 \u00b7 Shared weakness and Fewer stocks rising"};
+const initial={"best": "Mix2C", "other": "R64-MD10", "high": "R64-MD10", "low": "R64-PD10", "title": "Batch 64 \u00b7 Faster rebound after tech weakness"};
 window.refreshIntro=()=>{
  const container=document.getElementById('introModels');
  if(!container)return;
