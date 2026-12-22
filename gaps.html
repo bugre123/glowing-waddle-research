@@ -10,7 +10,7 @@ nav .guest{background:#62e5c8;color:#08162a;text-decoration:none;padding:8px 14p
 <div id="introModels"></div>
 <small>Tap an underlined code for details. Model numbers identify versions, not expected returns.</small>
 </aside>
-<section id="recentNotes" style="background:#10213b;color:#eff6ff;border:1px solid #365577;border-radius:16px;padding:20px;margin:18px 0"><h2>How close did we get to a 15% decline?</h2><p>2006–2025 · $10,000 at the start and $500 each month. Each group has its own leader.</p><h3>Batch 76 · Review frequency and weights</h3><p>R76-MD1 led this group with $858,351, $255,084 ahead of SPY. Its largest drop was 24.65%. R76-PD1 had the smallest drop at 23.71% and finished with $850,461.</p><p>R76-MD1 beat SPY on growth and downside across all 11 overlapping decades in 536 of 536 trading conditions.</p><p>The smallest drop was still 8.71 percentage points above our goal.</p><p><b>Next check</b> · Find the largest decline for R76-MD1 and test whether reducing risk earlier would have protected gains without missing the recovery.</p><p>These periods share many of the same years. Only days recorded after a model joins the paper test count as new evidence.</p><a href="tests.html#recentLab" style="color:#93ccff">Compare these results with SPY →</a></section><style>
+<section id="recentNotes" style="background:#10213b;color:#eff6ff;border:1px solid #365577;border-radius:16px;padding:20px;margin:18px 0"><h2>How close did we get to a 15% decline?</h2><p>2006–2025 · $10,000 at the start and $500 each month. Each group has its own leader.</p><h3>Batch 77 · Checking how many stocks are rising</h3><p>R77-MD03 led this group with $854,236, $250,969 ahead of SPY. Its largest drop was 24.98%. R77-PC07 had the smallest drop at 23.92% and finished with $827,254.</p><p>R77-MD03 beat SPY on growth and downside across all 11 overlapping decades in 536 of 536 trading conditions.</p><p>The smallest drop was still 8.92 percentage points above our goal.</p><p><b>Next check</b> · Find the largest decline for R77-MD03 and test whether reducing risk earlier would have protected gains without missing the recovery.</p><p>These periods share many of the same years. Only days recorded after a model joins the paper test count as new evidence.</p><a href="tests.html#recentLab" style="color:#93ccff">Compare these results with SPY →</a></section><style>
 .paperClock{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:10px;margin:14px 0}
 .paperClock>div{padding:12px 15px;border-radius:12px;background:#172c49;border:1px solid #345579;color:#d1e0f4;font-size:.9rem;line-height:1.55}
 .paperClock b{color:#67e5ce;display:block}
@@ -201,10 +201,10 @@ load();setInterval(load,300000)
 <script>for(let row=0;row<2;row++)for(let i=0;i<11;i++){const bar=document.createElement('span');bar.style.cssText='height:22px;border-radius:4px;background:'+(i>=row&&i<10+row?(row?'#67e7ce':'#98baff'):'#233956');bar.title=String(2006+i);document.getElementById('overlap').append(bar)}</script>
 
 <footer>Research only · No real trades · Historical results cannot predict future returns.<br>Updated 2026-12-22 · <a href="history.html#sources">Research sources</a></footer></main>
-<script id="snapshot" type="application/json">{"generated": "2026-12-22T22:52:19+00:00", "format": "aggregate-v1"}</script>
+<script id="snapshot" type="application/json">{"generated": "2026-12-22T23:00:28+00:00", "format": "aggregate-v1"}</script>
 <script>
-document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797979939000);a.href=u.href});
-setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797979939000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
+document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797980428000);a.href=u.href});
+setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797980428000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
 </script><style>
 #plainHome #readerCards button.gwKey{line-height:1.35}
 @media(max-width:680px){#plainHome #readerCards>div{grid-template-columns:minmax(0,1fr) auto;column-gap:10px}#plainHome #readerCards small{font-size:.77rem}}
@@ -250,13 +250,14 @@ const profiles={
  P13:['Recovery blend','Tries to restore stock investments after a downturn.','Buying back sooner can help when stocks rebound.','A brief bounce can turn into another drop.'],
  K03:['Gold defense','Uses gold to reduce reliance on shares during weak markets.','Gold sometimes holds up when shares fall.','Gold can lose value alongside stocks.']
 };
-const code=/^(R\d+|FT|FG|FS|RS|HT|TW|DS|DX)-([MP])([A-Za-z0-9]+)$/;
+const code=/^(R\d+|FT|FG|FS|FP|RS|HT|TW|DS|DX)-([MP])([A-Za-z0-9]+)$/;
 function describe(id){
  if(Object.hasOwn(profiles,id))return profiles[id];
  const m=code.exec(id);if(!m)return;
  const [,batch,base,variant]=m,parent=base==='M'?'Mix2C':'PM20C';
  const intro='Starts with '+parent+' ('+profiles[parent][0].toLowerCase()+'). ';
- const legend=(/^R\d/.test(batch)?'Research batch '+batch.slice(1):({FS:'Fast-rising stocks',FT:'Trade timing',FG:'Growth allocation',RS:'Reserve study',HT:'Holding period study',TW:'Tech weakness study',DS:'Stock selection study',DX:'Tech replacement study'})[batch])+' · '+base+' means '+parent+'. ';
+ const legend=(/^R\d/.test(batch)?'Research batch '+batch.slice(1):({FP:'Patient stock test',FS:'Fast-rising stocks',FT:'Trade timing',FG:'Growth allocation',RS:'Reserve study',HT:'Holding period study',TW:'Tech weakness study',DS:'Stock selection study',DX:'Tech replacement study'})[batch])+' · '+base+' means '+parent+'. ';
+ if(batch==='FP')return ['One fast-rising stock','Starts with FT-MSL, which checks selling pressure and adjusts trade sizes. It can use '+variant.slice(1)+'% of its technology fund to buy one fast-rising company.','A winner can stay invested through short pauses.','One company can fall suddenly. Waiting longer can give back gains.', 'FP means patient stock test. M means the Mix2C family. '+(variant[0]==='Q'?'Q checks for a stall over a quarter.':'H allows up to half a year to judge a stall.')];
  if(batch==='FS')return ['Fast-rising stocks',intro+'Replaces up to '+variant.slice(1)+'% of the technology fund with individual stocks that have recently beaten the market.','It can benefit when a few companies keep rising.','The rise may end before we can sell.',legend+(variant[0]==='F'?'F checks for a stall over about one month.':'T gives a stock about three months to keep growing.')];
  if(batch==='FG')return ['More growth stocks',intro+'Outside crash warnings, '+variant.slice(1)+'% of the account follows the Nasdaq-100, a group of large companies with a strong technology focus. The rest follows the original plan.','It may earn more during a technology rally.','It adds to technology stocks already held. Both parts can fall together.',legend+'G gives the size of the extra allocation.'];
  if(batch==='FT')return ['Trade timing',intro+[...variant].map(c=>({S:'S sells less if the initial warning is weak.',L:'L shrinks trades in difficult conditions.',R:'R can buy back sooner after a bounce.'})[c]).join(' '),'It may reduce unnecessary trades.','Smaller sales can leave more money exposed during a crash. A bounce can quickly reverse.',legend+'Letters show which changes were combined.'];
@@ -283,7 +284,7 @@ function describe(id){
  if(variant==='Cash'&&batch==='HT')return [parent+' with deposit buying',intro+'Uses new deposits to top up investments that have fallen below their intended share.','It can avoid selling one investment to buy another.','Small deposits may take a long time to restore the intended mix.',legend];
  return [parent+({HT:' · Patient stock picks',TW:' · Tech slowdown',DS:' · Defensive picks',DX:' · Less tech'})[batch],intro+({HT:'Tests how long to keep stocks chosen for their ability to hold up in a decline.',TW:'Waits for technology stocks to weaken before adding stocks that may hold up better.',DS:'Tests adding individual companies that may hold up better during a market decline.',DX:'Sells some technology holdings to buy other companies that may withstand a downturn.'})[batch],'Less reliance on one part of the market can soften a drop.','Other stocks may fall too or lag behind a technology rally.',legend+'The remaining characters identify the experiment.'];
 }
-const ids=/\b(?:Mix2C|PM20C|SPY|Mix2|BP2|P13|K03|(?:R\d+|FT|FG|FS|RS|HT|TW|DS|DX)-[MP][A-Za-z0-9]+)\b/g;
+const ids=/\b(?:Mix2C|PM20C|SPY|Mix2|BP2|P13|K03|(?:R\d+|FT|FG|FS|FP|RS|HT|TW|DS|DX)-[MP][A-Za-z0-9]+)\b/g;
 function open(id){
  const [name,what,why,risk,key]=describe(id);
  box.querySelector('strong').textContent=id;
@@ -313,7 +314,7 @@ function link(id,full){
  b.onclick=e=>{e.preventDefault();e.stopPropagation();open(id)};return b;
 }
 const root=document.querySelector('main');
-const initial={"best": "FT-MSL", "other": "R76-MD1", "high": "R76-MD1", "low": "R76-PD1", "title": "Batch 76 \u00b7 Review frequency and weights"};
+const initial={"best": "FP-MH8", "other": "R77-MD03", "high": "R77-MD03", "low": "R77-PC07", "title": "Batch 77 \u00b7 Checking how many stocks are rising"};
 window.refreshIntro=()=>{
  const container=document.getElementById('introModels');
  if(!container)return;
