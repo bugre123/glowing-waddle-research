@@ -14,7 +14,7 @@ nav .guest{background:#62e5c8;color:#08162a;text-decoration:none;padding:8px 14p
 </div>
 <small>Tap an underlined code for details. Model numbers identify versions, not expected returns.</small>
 </aside>
-<section id="recentNotes" style="background:#10213b;color:#eff6ff;border:1px solid #365577;border-radius:16px;padding:20px;margin:18px 0"><h2>How close did we get to a 15% decline?</h2><p>In Batch 16 · Review frequency and weights, R16-PC1 had the smallest typical 20-year decline among the new variants at 23.71%. It finished at $849,260 and passed all eleven decades in 536 of 536 settings. Its median simulated tech loss was -22.96% versus -14.89% for SPY.</p><p>We still need to test sustained losses and the recovery that follows. A single shock measures the immediate impact on holdings. Trying more combinations also increases the chance of a lucky result. We keep the paper test separate to measure what happens on new days.</p><a href="tests.html#recentLab" style="color:#93ccff">Compare these results with SPY →</a></section><style>
+<section id="recentNotes" style="background:#10213b;color:#eff6ff;border:1px solid #365577;border-radius:16px;padding:20px;margin:18px 0"><h2>How close did we get to a 15% decline?</h2><p>In Batch 22 · Broad stock rallies and Tech leadership, R22-MG30 had the smallest typical 20-year decline among the new variants at 22.79%. It finished at $724,340 and passed all eleven decades in 287 of 536 settings. Its median simulated tech loss was -23.26% versus -14.89% for SPY.</p><p>We still need to test sustained losses and the recovery that follows. A single shock measures the immediate impact on holdings. Trying more combinations also increases the chance of a lucky result. We keep the paper test separate to measure what happens on new days.</p><a href="tests.html#recentLab" style="color:#93ccff">Compare these results with SPY →</a></section><style>
 .paperClock{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:10px;margin:14px 0}
 .paperClock>div{padding:12px 15px;border-radius:12px;background:#172c49;border:1px solid #345579;color:#d1e0f4;font-size:.9rem;line-height:1.55}
 .paperClock b{color:#67e5ce;display:block}
@@ -205,10 +205,10 @@ load();setInterval(load,300000)
 <script>for(let row=0;row<2;row++)for(let i=0;i<11;i++){const bar=document.createElement('span');bar.style.cssText='height:22px;border-radius:4px;background:'+(i>=row&&i<10+row?(row?'#67e7ce':'#98baff'):'#233956');bar.title=String(2006+i);document.getElementById('overlap').append(bar)}</script>
 
 <footer>Research only · No real trades · Historical results cannot predict future returns.<br>Updated 2026-12-22 · <a href="history.html#sources">Research sources</a></footer></main>
-<script id="snapshot" type="application/json">{"generated": "2026-12-22T05:01:21+00:00", "format": "aggregate-v1"}</script>
+<script id="snapshot" type="application/json">{"generated": "2026-12-22T05:18:55+00:00", "format": "aggregate-v1"}</script>
 <script>
-document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797915681000);a.href=u.href});
-setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797915681000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
+document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797916735000);a.href=u.href});
+setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797916735000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
 </script><style>
 #plainHome #readerCards button.gwKey{line-height:1.35}
 @media(max-width:680px){#plainHome #readerCards>div{grid-template-columns:minmax(0,1fr) auto;column-gap:10px}#plainHome #readerCards small{font-size:.77rem}}
@@ -262,6 +262,18 @@ function describe(id){
  const intro='Starts with '+parent+' ('+profiles[parent][0].toLowerCase()+'). ';
  const legend=(/^R\d/.test(batch)?'Research batch '+batch.slice(1):({RS:'Reserve study',HT:'Holding period study',TW:'Tech weakness study',DS:'Stock selection study',DX:'Tech replacement study'})[batch])+' · '+base+' means '+parent+'. ';
  if(/^R/.test(batch)){
+ if(/^[TSFBEJRUGL][0-9]/.test(variant)){
+ if(variant[0]==='G'||variant[0]==='L'){
+ const name=variant[0]==='G'?'Broad stocks':'Technology stocks';
+ return [name+' in rallies · '+(variant.endsWith('60')?'stronger cut':'lighter cut'),intro+'Puts spare cash into '+name.toLowerCase()+' during a steady rise. Builds a cash reserve in prolonged declines.','Staying invested can help when gains last for months.','A sudden reversal can happen before the plan cuts back.',legend+'Research only. No money is borrowed.'];
+ }
+ if(variant[0]==='R'||variant[0]==='U'){
+ const fixed=variant[0]==='R';
+ return [(fixed?'Steady cash':'Cash until a rally')+(variant.endsWith('60')?' · larger reserve':' · smaller reserve'),intro+(fixed?'Keeps part of the account in cash at each review.':'Holds cash until stocks have risen steadily with smaller price swings.'),'Cash can soften losses when several investments fall together.','Cash also misses gains. The model may finish behind a fully invested account.',legend+'Research only. The reserve size can change how far the account falls.'];
+ }
+ const [name,condition]={E:['Long decline','stocks stay well below their previous high'],J:['Shared weakness','technology and another defensive investment weaken together'],T:['Rising turbulence','daily price swings grow during a decline'],S:['Prolonged decline','the market keeps falling'],F:['Fewer stocks rising','many companies are struggling at once'],B:['Shared losses','other investments fall alongside stocks']}[variant[0]];
+ return [name+' · '+(variant.endsWith('60')?'stronger cut':'lighter cut'),intro+'Moves some investments into cash when '+condition+'. It buys back as prices recover.','Less money is exposed if the decline continues.','Selling and buying back costs money. Cash misses sudden gains.',legend+'An experimental plan, separate from paper accounts.'];
+ }
  const cash=variant[0]==='C';
  const size=id==='R12-MD2'?'a small share of':id==='R11-MD15'?'a larger share of':'some of';
  return [(['R12-MD2','R11-MD15'].includes(id)?plain(id):parent+(cash?' with cash':' with defensive stocks')),intro+(cash?'When technology stocks weaken, it can move part of that money into cash.':'When technology stocks weaken, it can replace '+size+' them with shares in companies that have held up better.'),
@@ -288,6 +300,7 @@ function plain(id){
  const d=describe(id);
  if(!d)return '';
  const m=code.exec(id);
+ if(m&&/^R/.test(m[1])&&/^[TSFBEJRUGL][0-9]/.test(m[3]))return d[0];
  if(m&&/^R/.test(m[1]))return (m[2]==='M'?'Growth':'Calm')+(m[3][0]==='C'?' + cash':' + defensive stocks');
  return d[0];
 }
