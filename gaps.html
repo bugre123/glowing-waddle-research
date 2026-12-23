@@ -65,7 +65,7 @@ body :is(a,button,select,summary,input):focus-visible{outline:3px solid var(--v2
 <div id="introModels"></div>
 <small>Tap an underlined code for details. Model numbers identify versions, not expected returns.</small>
 </aside>
-<div class="v2"><div class="links2"><a href="tests.html#compareV2">Compare models ↗</a><a href="index.html#promotedPaper">Paper testing</a></div></div><section id="recentNotes" style="background:#10213b;color:#eff6ff;border:1px solid #365577;border-radius:16px;padding:20px;margin:18px 0"><h2>How close did we get to a 15% decline?</h2><p>2006–2025 · $10,000 at the start and $500 each month. Each group has its own leader.</p><h3>Batch 91 · Adjusting for market volatility</h3><p>R91-MD03 led this group with $854,983, $251,716 ahead of SPY. Its largest drop was 24.95%. R91-PC07 had the smallest drop at 23.83% and finished with $829,091.</p><p>R91-MD03 beat SPY on growth and downside across all 11 overlapping decades in 536 of 536 trading conditions.</p><p>The smallest drop was still 8.83 percentage points above our goal.</p><p><b>Next check</b> · Find the largest decline for R91-MD03 and test whether reducing risk earlier would have protected gains without missing the recovery.</p><p>These periods share many of the same years. Only days recorded after a model joins the paper test count as new evidence.</p><a href="tests.html#recentLab" style="color:#93ccff">Compare these results with SPY →</a></section><style>
+<div class="v2"><div class="links2"><a href="tests.html#compareV2">Compare models ↗</a><a href="index.html#promotedPaper">Paper testing</a></div></div><section id="recentNotes" style="background:#10213b;color:#eff6ff;border:1px solid #365577;border-radius:16px;padding:20px;margin:18px 0"><h2>How close did we get to a 15% decline?</h2><p>2006–2025 · $10,000 at the start and $500 each month. Each group has its own leader.</p><h3>Batch 92 · Review frequency and weights</h3><p>R92-MD1 led this group with $858,226, $254,959 ahead of SPY. Its largest drop was 24.65%. R92-PC2 had the smallest drop at 23.15% and finished with $788,335.</p><p>R92-MD1 beat SPY on growth and downside across all 11 overlapping decades in 536 of 536 trading conditions.</p><p>The smallest drop was still 8.15 percentage points above our goal.</p><p><b>Next check</b> · Find the largest decline for R92-MD1 and test whether reducing risk earlier would have protected gains without missing the recovery.</p><p>These periods share many of the same years. Only days recorded after a model joins the paper test count as new evidence.</p><a href="tests.html#recentLab" style="color:#93ccff">Compare these results with SPY →</a></section><style>
 .paperClock{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:10px;margin:14px 0}
 .paperClock>div{padding:12px 15px;border-radius:12px;background:#172c49;border:1px solid #345579;color:#d1e0f4;font-size:.9rem;line-height:1.55}
 .paperClock b{color:#67e5ce;display:block}
@@ -76,6 +76,7 @@ body :is(a,button,select,summary,input):focus-visible{outline:3px solid var(--v2
 .paperClock i.done{background:#67e5ce}
 #newClock i.done{background:#ffda8b}
 #promotedPaper .paperFields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}
+#promotedPaper [hidden]{display:none!important}
 #promotedPaper .paperFields label{display:grid;min-width:0;font-size:.91rem}
 #promotedPaper .paperFields select{width:100%;min-width:0}
 #promotedPaper #promoClock{padding:14px;background:#192e46;color:#e6f4ff;border-radius:12px;line-height:1.55}
@@ -121,6 +122,11 @@ window.paperClock=(node,g,date,next)=>{
 #promoGrid small{color:#bfcee5}
 #promoGrid div.lead{border-color:#ffcf67;color:#ffdb89}
 #promoGrid div:first-child{background:#192f50}
+#trackButtons{margin:16px 0}
+#trackButtons button{max-width:100%;margin:3px 3px 3px 0;border:1px solid #49688c;border-radius:10px;padding:10px 14px;background:#132641;color:#c7dbf7;font:inherit;font-weight:650;cursor:pointer}
+#trackButtons button[aria-pressed=true]{background:#68e6cc;color:#0b2033}
+#trackButtons #experimentalTrack[aria-pressed=true]{background:#d0bbff}
+#challengerNote{color:#cad9ee;font-size:.95rem}
 #promotedPaper summary{color:#99ccff;cursor:pointer}
 </style>
 <section id="promotedPaper" hidden>
@@ -133,22 +139,38 @@ window.paperClock=(node,g,date,next)=>{
 <div id="originalClock"></div><div id="newClock"></div>
 </div>
 <p>Why two clocks? The original accounts keep running. Each new group starts its own clock. We wait five market days after each decision before simulating a trade, so a day can count even when nothing has been bought yet.</p>
-<div id="newAccounts"><p id="challengerNote"></p>
+<div id="newAccounts">
+<div id="trackButtons" hidden>
+<button type="button" aria-pressed="true" id="qualifiedTrack">Qualified models</button>
+<button type="button" aria-pressed="false" id="experimentalTrack">Experimental Challengers</button>
+</div><p id="challengerNote"></p>
 <div class="paperFields">
-<label>Start date <select id="promoDate"></select></label>
+<label>Forward start <select id="promoDate"></select></label>
 <label>What to show <select id="promoMode"><option value="paper">New days since the start</option><option value="replay">Replay past prices</option><option value="shock">Imagine a market shock</option></select></label>
 <label id="matchCosts">Cost to buy or sell <select id="matchCase"><option>Standard · 0.75%</option><option>Higher cost · 0.80%</option><option>Fewer buyers · 1.00%</option><option>Lower cost · 0.10%</option></select></label>
 <label id="matchShocks" hidden>Market scenario <select id="matchEvent"><option>Tech crash</option><option>Broad crash</option><option>Stocks and bonds fall</option><option>Fast rebound</option></select></label>
 <label>Compare with SPY <select id="promoPick"></select></label></div>
 <p id="promoClock" role="status"></p><div class="gwHint"><b>Model guide</b> · Tap an underlined model code to see what it invests in and what could go wrong.</div><div id="promoGrid"></div><button type="button" id="matchExpand" hidden style="padding:8px 12px;color:#b6d8ff;background:#193353;border:1px solid #48638a;border-radius:10px">Show all</button>
 <details><summary>How models join and when trades count</summary>
-<p>We add models that pass our historical stress checks and improve growth, reduce losses or lower trading costs. Each group starts fresh alongside SPY with $10,000 and adds $500 monthly. Past results help select models, so the January replay is separate from the forward score.</p>
+<p>Experimental Challengers are tracked separately and cannot earn automatic promotion here. The qualified group includes models that pass our historical stress checks and improve growth, reduce losses or lower trading costs. Each group starts fresh alongside SPY with $10,000 and adds $500 monthly. Past results help select models, so the January replay is separate from the forward score.</p>
 <p>Each signal waits five trading sessions. Both groups use the first recorded one-minute prices and volumes. Orders normally start at 9:35 a.m. Eastern and have five minutes to fill. Missing minutes supply no liquidity. We cap each order at 1% of reported minute volume in the standard test. The wider-spread test halves that cap. The thin-market test starts two minutes later and caps orders at 0.1%. Cash and modeled bills use the same rules in both groups. The January replay keeps its historical pricing assumptions. Daily and total returns exclude deposits. The biggest drop measures the fall from a previous peak.</p>
 <p id="promoCoverage"></p></details></div></section>
 <script>
 (()=>{
 const el=k=>document.getElementById(k),dates=el('promoDate'),mode=el('promoMode'),grid=el('promoGrid');
-let feed;
+let feed,experimental=false;
+const groupsForView=()=>experimental?feed.promotions.experimental:feed.promotions.groups;
+function track(value){
+ experimental=value;
+ el('experimentalTrack').setAttribute('aria-pressed',String(value));
+ el('qualifiedTrack').setAttribute('aria-pressed',String(!value));
+ dates.replaceChildren(...groupsForView().map(g=>new Option(g.start,g.start)));
+ el('promoPick').replaceChildren();
+ el('matchExpand').dataset.all='';
+ show();
+}
+el('experimentalTrack').onclick=()=>track(true);
+el('qualifiedTrack').onclick=()=>track(false);
 function connect(){
  const host=el('promotedPaper'),original=el('forward'),family=el('paperFamily');
  if(original&&!host.contains(original)){
@@ -165,6 +187,7 @@ function connect(){
  function change(){
    const first=family.value==='original';
    el('newAccounts').hidden=first;
+   el('paperTiming').hidden=!first&&mode.value==='replay';
    if(original)original.hidden=!first;
    el('originalClock').classList.toggle('activeClock',first);
    el('newClock').classList.toggle('activeClock',!first);
@@ -175,12 +198,14 @@ function connect(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{if(feed)connect()});
 function show(){
- const selectedGroup=feed.promotions.groups.find(x=>x.start===dates.value);
+ const selectedGroup=groupsForView().find(x=>x.start===dates.value);
  if(mode.value==='replay'&&!selectedGroup.accounts.length){
-   const replay=feed.promotions.groups.find(x=>x.accounts.length);
+   const replay=groupsForView().find(x=>x.accounts.length);
    if(replay)dates.value=replay.start;else mode.value='paper';
  }
- const f=feed.promotions,g=f.groups.find(x=>x.start===dates.value),past=mode.value==='replay',n=feed.sessions??feed.count;
+ const f=feed.promotions,g=groupsForView().find(x=>x.start===dates.value),past=mode.value==='replay',n=feed.sessions??feed.count;
+ dates.parentElement.hidden=past;
+ el('paperTiming').hidden=past;
  const selected=el('paper-group')?.value||el('winnerStart')?.value;
  const original=feed.winners.groups.find(x=>x.start===selected)||feed.winners.groups[0];
  window.paperClock(el('originalClock'),original,feed.through,feed.next);
@@ -188,9 +213,10 @@ function show(){
  const shock=mode.value==='shock',idx=el('matchCase').selectedIndex,event=el('matchEvent').selectedIndex;
  el('matchCosts').hidden=past||shock;el('matchShocks').hidden=!shock;
  const matched=g.matched||[],accounts=past?g.accounts:matched;
- const display=a=>a.name.replace(/^FB-M/,'');
+ const display=a=>/^FB-M(Q5|Q8|A17|J9|I4|I18|D3)$/.test(a.name)?a.name.slice(4):a.name;
  const note=el('challengerNote');
  note.textContent=g.sectorDate&&!past?'New research accounts include '+matched.filter(a=>/^F.-/.test(a.name)&&!a.prior).length+' challengers. Choose a model below to compare it with SPY and earlier leaders starting on the same day. We use one-minute prices for each simulated trade. Sector comparisons use data through '+g.sectorDate+'.':past?'Replay shows only earlier accounts with historical results. Choose new days and the latest start date to see new challengers.':'';
+ if(experimental)note.textContent='These six models did well over 20 years but missed some 10-year tests. They cannot take a qualified spot here. '+(past?'Replay uses daily opening prices from January 2026, with a 0.75% trading cost and five trading days of delay.':'Forward trades use the same one-minute prices and limits as SPY and previous leaders.');
  note.hidden=!note.textContent;
 
  const score=a=>past?a.replay:shock?(a.shocks?.length?[a.shocks[event]]:null):a.cases?.[idx];
@@ -208,7 +234,12 @@ function show(){
  if(models.some(a=>a.name===old))pick.value=old;
  const chosen=models.find(a=>a.name===pick.value);
  const focus=chosen||models[0];
- const visible=chosen?[chosen,...(past||!g.sectorDate?[]:models.filter(a=>a.prior&&a!==chosen))]:models.filter((a,i)=>a.prior||i<3||top(a)||(!ready&&['J9','A17'].includes(display(a))));
+ let visible=experimental?(chosen?[chosen,...models.filter(a=>a.prior&&a!==chosen)]:models.filter((a,i)=>i<2||a.name==='FB-MQ5'||a.name==='FB-MJ9'||a.name==='FB-MA17')):chosen?[chosen,...(past||!g.sectorDate?[]:models.filter(a=>a.prior&&a!==chosen))]:models.filter((a,i)=>a.prior||i<3||top(a)||(!ready&&['J9','A17'].includes(display(a))));
+ if(el('guestRecovery')&&!chosen&&!past&&!shock){
+   const short=ready?models.slice(0,2):models.filter(a=>['J9','A17','Q5'].includes(display(a)));
+   const prior=models.find(a=>a.prior&&!short.includes(a));
+   visible=short.length?[...short,...(prior?[prior]:[])]:visible.slice(0,3);
+ }
  const unit=shock?' percentage points':'';
  const diff=focus&&Number.isFinite(val(focus))&&Number.isFinite(val(spy))?val(focus)-val(spy):null;
  const amount=diff===null?'':shock?Math.abs(diff).toFixed(2)+unit:Math.abs(diff).toLocaleString('en-US',{style:'currency',currency:'USD'});
@@ -222,7 +253,8 @@ function show(){
  const box=document.createElement('div'),v=score(a),add=(tag,t)=>{const z=document.createElement(tag);z.textContent=t;box.append(z)};
  add('b',display(a));
  if(a===chosen)box.classList.add('picked');
- if(a.prior)add('small','Previous leader · fresh start');
+ if(a.prior)add('small',past?'Previous leader · same replay':'Previous leader · fresh start');
+ if(experimental&&a!==spy&&!a.prior)add('small','Experimental');
 
  if(!v){add('small',a.missed?'Missing signal · excluded':shock||past?'Unavailable':g.count?'Waiting for first trade':'Waiting for first market day');grid.append(box);continue}
  if(val(a)===Math.max(best,val(spy))){box.className='lead';add('small',shock?'★ Best scenario result':'★ Highest balance')}
@@ -246,14 +278,23 @@ el('matchExpand').onclick=()=>{const btn=el('matchExpand');btn.dataset.all=btn.d
 el('matchCase').onchange=el('matchEvent').onchange=show;
 async function refresh(){
  const r=await fetch('forward.json',{cache:'no-store'});if(!r.ok)return;
- const data=await r.json(),groups=data.promotions?.groups;if(!groups?.length)return;
+ const data=await r.json();if(!data.promotions?.groups?.length)return;
+ el('trackButtons').hidden=!data.promotions.experimental?.length;
+ if(experimental&&el('trackButtons').hidden)experimental=false;
+ const groups=experimental?data.promotions.experimental:data.promotions.groups;
  const old=dates.value,latest=dates.selectedIndex<=0;
  feed=data;dates.replaceChildren(...groups.slice().sort((a,b)=>b.start.localeCompare(a.start)).map(g=>new Option(g.start,g.start)));
  if(!latest&&groups.some(g=>g.start===old))dates.value=old;
  show();if(document.readyState!=='loading')connect();el('promotedPaper').hidden=false;
 }
-el('promoPick').onchange=mode.onchange=show;
- dates.onchange=()=>{if(mode.value==='replay'&&!feed.promotions.groups.find(g=>g.start===dates.value).accounts.length)mode.value='paper';show()};
+el('promoPick').onchange=show;
+ let lastForward='';
+ mode.onchange=()=>{
+  if(mode.value==='replay')lastForward=dates.value;
+  else if(lastForward&&groupsForView().some(g=>g.start===lastForward)){dates.value=lastForward;lastForward=''}
+  show();
+ };
+ dates.onchange=()=>{if(mode.value==='replay'&&!groupsForView().find(g=>g.start===dates.value).accounts.length)mode.value='paper';show()};
 const load=()=>refresh().catch(()=>console.warn('Paper update unavailable'));
 load();setInterval(load,300000)
 })();
@@ -273,10 +314,10 @@ load();setInterval(load,300000)
 <script>for(let row=0;row<2;row++)for(let i=0;i<11;i++){const bar=document.createElement('span');bar.style.cssText='height:22px;border-radius:4px;background:'+(i>=row&&i<10+row?(row?'#67e7ce':'#98baff'):'#233956');bar.title=String(2006+i);document.getElementById('overlap').append(bar)}</script>
 
 <footer>Research only · No real trades · Historical results cannot predict future returns.<br>Updated 2026-12-23 · <a href="history.html#sources">Research sources</a></footer></main>
-<script id="snapshot" type="application/json">{"generated": "2026-12-23T06:49:31+00:00", "format": "aggregate-v1"}</script>
+<script id="snapshot" type="application/json">{"generated": "2026-12-23T07:05:26+00:00", "format": "aggregate-v1"}</script>
 <script>
-document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1798008571000);a.href=u.href});
-setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1798008571000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
+document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1798009526000);a.href=u.href});
+setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1798009526000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
 </script><style>
 #plainHome #readerCards button.gwKey{line-height:1.35}
 @media(max-width:680px){#plainHome #readerCards>div{grid-template-columns:minmax(0,1fr) auto;column-gap:10px}#plainHome #readerCards small{font-size:.77rem}}
@@ -455,7 +496,7 @@ function link(id,full){
  b.onclick=e=>{e.preventDefault();e.stopPropagation();open(id)};return b;
 }
 const root=document.querySelector('main');
-const initial={"best": "FB-MQ5", "other": "R91-MD03", "high": "R91-MD03", "low": "R91-PC07", "title": "Batch 91 \u00b7 Adjusting for market volatility"};
+const initial={"best": "FB-MQ5", "other": "R92-MD1", "high": "R92-MD1", "low": "R92-PC2", "title": "Batch 92 \u00b7 Review frequency and weights"};
 window.refreshIntro=()=>{
  const container=document.getElementById('introModels');
  if(!container)return;
