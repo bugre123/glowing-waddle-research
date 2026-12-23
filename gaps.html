@@ -4,13 +4,68 @@
 h1,h2,h3{line-height:1.2;text-wrap:balance}h1{font-size:clamp(30px,4vw,48px);letter-spacing:-.04em}h2{margin-top:6px;font-size:1.35rem}p{color:#c0d0e8;max-width:80ch}b{color:#f2f7ff}section,article{background:#101e36;border:1px solid #304561;border-radius:18px;padding:clamp(15px,2vw,26px);margin:16px 0;min-width:0}summary{font-weight:700;padding:9px 0}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(275px,100%),1fr));gap:14px}.tiles article{margin:0}select,button{background:#192c49;color:white;font:inherit;padding:9px;border-radius:9px;border:1px solid #596f91;max-width:100%}small{color:#bdcee5}.tag{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:#64eac7}footer{margin:32px auto;color:#bdcee5}.bar{height:8px;background:#233954;border-radius:7px;overflow:hidden}.bar i{display:block;height:100%;background:#69e3c4}label{display:inline-grid;gap:5px;max-width:100%;margin:4px 10px 10px 0}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #ffd578}details{margin:12px 0}strong.big{display:block;font-size:1.55rem;margin:10px 0}nav a{font-size:.92rem}article p:last-child,section p:last-child{margin-bottom:0}
 nav .guest{background:#62e5c8;color:#08162a;text-decoration:none;padding:8px 14px;border-radius:10px;font-weight:750;text-align:center}nav .guest:hover,nav .guest:focus-visible{background:#9cffe7;text-decoration:underline}
 @media(max-width:740px){nav .guest{grid-column:1/-1}nav{display:grid;grid-template-columns:1fr 1fr;gap:8px}nav strong{grid-column:1/-1}body{font-size:15px}nav a{font-size:.85rem}}
+</style><meta name="gw-template" content="v2"><style>:root{color-scheme:dark;--v2mint:#62e9cb;--v2gold:#ffcf67;--v2blue:#9bc7ff;--v2muted:#b5c9e3}
+html{scroll-padding-top:90px}
+body nav a[aria-current=page]{color:var(--v2mint);text-decoration:underline;text-underline-offset:6px}
+body :is(a,button,select,summary,input):focus-visible{outline:3px solid var(--v2gold);outline-offset:3px}
+.v2,.v2 *{box-sizing:border-box;min-width:0}
+.v2{color:#f1f6ff;font:15px/1.5 system-ui,sans-serif;margin:18px 0;overflow-wrap:anywhere}
+.v2 :is(h2,h3,p){max-width:none;margin:6px 0 12px}
+.v2 h2{letter-spacing:-.035em;font-size:clamp(23px,3vw,34px);line-height:1.14}
+.v2 :is(p,small,label),#plainHome .v2 p{color:var(--v2muted)}
+.v2 small{font-size:13px;display:block}
+.v2 .eye{font-size:12px;text-transform:uppercase;letter-spacing:.09em;font-weight:800;color:var(--v2mint)}
+.v2 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+.v2 .tile{background:linear-gradient(155deg,color-mix(in srgb,var(--tone) 9%,#101e35),#0b172a);border:1px solid #37516e;border-radius:15px;padding:clamp(11px,1.3vw,18px);font-variant-numeric:tabular-nums}
+.v2 .tile.gold{border-color:var(--v2gold);box-shadow:inset 0 2px var(--v2gold)}
+.v2 .tile strong{display:block;font-weight:760;letter-spacing:-.03em;font-size:clamp(18px,2vw,28px);margin:6px 0}
+.v2 .tile .eye{color:var(--tone);letter-spacing:.035em}
+.v2 .links2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.v2 .links2 a,.v2 .links2 button{background:#172d48;color:#c9e2ff;padding:9px 14px;border:1px solid #406189;border-radius:10px;font:700 14px system-ui;text-decoration:none}
+.v2 .links2 a:first-child,.v2 .links2 button:hover{background:var(--v2mint);color:#082237}
+.v2 .links2 a:hover{text-decoration:underline}
+#compareV2{padding:clamp(12px,2vw,24px);border:1px solid #355575;border-radius:20px;background:radial-gradient(ellipse at 100% 0,#203956,transparent 55%),#0e1b30}
+#compareV2 select{width:100%;max-width:100%;border:1px solid #486389;border-radius:9px;background:#162b47;color:#edf5ff;font:600 14px system-ui;padding:10px 6px;display:block;margin-top:4px}
+#compareV2 canvas{display:block;width:100%;height:310px;touch-action:pan-y}
+#compareV2 .read{background:#162a42;border-left:3px solid var(--v2mint);padding:10px 14px;margin:10px 0;border-radius:6px}
+#compareV2 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,177px),1fr));gap:8px}
+#compareV2 .tile{padding:12px}
+#compareV2 .tile strong{font-size:clamp(17px,1.6vw,23px)}
+#compareV2 .tile:hover,#compareV2 .tile.active{background:#203851}
+#compareV2 .track{height:7px;border-radius:6px;background:#263b55;margin:7px 0 12px;overflow:hidden}
+#compareV2 .track i{display:block;height:100%;background:var(--tone)}
+.v2 summary{color:var(--v2blue);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.v2 .pill2{padding:6px 10px;border-radius:7px;background:#17304a;color:#d3e6ff;display:inline-block;font-size:13px;margin:4px}
+.v2 .pass2{background:#123934;color:#8ff5df}
+.v2 .warn2{background:#392c22;color:#ffd689}
+#plainHome .v2 .tile b{display:block;margin-top:6px}
+#plainHome .v2 .tile .gwKey{color:var(--tone)}
+#plainHome #overallPoints{margin-top:8px}
+#plainHome h1{font-size:clamp(28px,3.4vw,43px)}
+#plainHome .v2 small{font-size:13px}
+@media(max-width:940px){.v2 .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.v2 .tiles{gap:6px}.v2 .tile .eye{font-size:11px}.v2 .tile{padding:9px}.v2 .links2 a{font-size:13px;padding:8px}#compareV2 canvas{height:275px}#compareV2 .cards{grid-template-columns:1fr 1fr}#compareV2 .tile{padding:9px}#compareV2 .cards .tile:first-child{grid-column:1/-1}}
+
+#compareV2 .tile>b{display:flex;align-items:start;min-height:5em}
+#compareV2 .tile .gwCode{font-size:12px}
+#compareV2 .links2 h3{margin:0 auto 0 0}
+#compareV2 .links2 button[aria-pressed=true]{border-color:#61ebd9;color:#84fbea;background:#14364a}
+#compareV2 .tile .eye{color:var(--tone)}
+#compareV2 .tile.gold .eye{color:#ffd36e}
+#compareV2 .gwKey{text-align:left}
+#plainHome .v2 .tile b{min-height:4.5em}
+#plainHome .v2 .tile .gwKey{text-align:left}
+#plainHome .v2 .tile .gwCode{font-size:12px}
+#plainHome .v2 .tile.gold .gwKey{color:#ffda89}
+#plainHome .v2 .tile small{font-size:13px}
+@media(max-width:520px){#compareV2 .cards .tile:first-child>b{min-height:auto}#compareV2 .tile>b{min-height:5.4em}}
 </style></head><body><nav> <strong>Glowing Waddle</strong><a href="index.html">Overview</a><a href="tests.html">Model Tests</a><a href="history.html">Research History</a><a href="gaps.html" aria-current="page">Gaps & Next Steps</a><a class="guest" href="https://glowing-waddle-guest.tmpir-3xetn.workers.dev/" referrerpolicy="no-referrer">Guest sign in <span aria-hidden="true">→</span></a><a class="guest" href="https://glowing-waddle-guest.tmpir-3xetn.workers.dev/#request" referrerpolicy="no-referrer">Request guest access</a></nav><main><span class="tag">Gaps &amp; next steps</span><h1>How much confidence should we have?</h1><aside class="gwStart">
 <strong>What am I comparing?</strong>
 <p id="introScope"></p>
 <div id="introModels"></div>
 <small>Tap an underlined code for details. Model numbers identify versions, not expected returns.</small>
 </aside>
-<section id="recentNotes" style="background:#10213b;color:#eff6ff;border:1px solid #365577;border-radius:16px;padding:20px;margin:18px 0"><h2>How close did we get to a 15% decline?</h2><p>2006–2025 · $10,000 at the start and $500 each month. Each group has its own leader.</p><h3>Batch 82 · Review frequency and weights</h3><p>R82-MD2 led this group with $858,097, $254,830 ahead of SPY. Its largest drop was 24.96%. R82-PC1 had the smallest drop at 23.71% and finished with $848,604.</p><p>R82-MD2 beat SPY on growth and downside across all 11 overlapping decades in 536 of 536 trading conditions.</p><p>The smallest drop was still 8.71 percentage points above our goal.</p><p><b>Next check</b> · Find the largest decline for R82-MD2 and test whether reducing risk earlier would have protected gains without missing the recovery.</p><p>These periods share many of the same years. Only days recorded after a model joins the paper test count as new evidence.</p><a href="tests.html#recentLab" style="color:#93ccff">Compare these results with SPY →</a></section><style>
+<div class="v2"><div class="links2"><a href="tests.html#compareV2">Compare models ↗</a><a href="index.html#promotedPaper">Paper testing</a></div></div><section id="recentNotes" style="background:#10213b;color:#eff6ff;border:1px solid #365577;border-radius:16px;padding:20px;margin:18px 0"><h2>How close did we get to a 15% decline?</h2><p>2006–2025 · $10,000 at the start and $500 each month. Each group has its own leader.</p><h3>Batch 83 · Checking how many stocks are rising</h3><p>R83-MD10 led this group with $840,030, $236,763 ahead of SPY. Its largest drop was 24.94%. R83-PC15 had the smallest drop at 23.55% and finished with $803,310.</p><p>R83-MD10 beat SPY on growth and downside across all 11 overlapping decades in 536 of 536 trading conditions.</p><p>The smallest drop was still 8.55 percentage points above our goal.</p><p><b>Next check</b> · Find the largest decline for R83-MD10 and test whether reducing risk earlier would have protected gains without missing the recovery.</p><p>These periods share many of the same years. Only days recorded after a model joins the paper test count as new evidence.</p><a href="tests.html#recentLab" style="color:#93ccff">Compare these results with SPY →</a></section><style>
 .paperClock{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:10px;margin:14px 0}
 .paperClock>div{padding:12px 15px;border-radius:12px;background:#172c49;border:1px solid #345579;color:#d1e0f4;font-size:.9rem;line-height:1.55}
 .paperClock b{color:#67e5ce;display:block}
@@ -39,6 +94,13 @@ window.paperClock=(node,g,date,next)=>{
  const bar=add('span','');bar.className='steps';bar.setAttribute('aria-hidden','true');
  for(let i=0;i<5;i++)bar.appendChild(document.createElement('i')).className=i<elapsed?'done':'';
  add('strong',n+' market day'+(n===1?'':'s')+' completed');
+ const milestones=add('div','');milestones.className='v2';
+ milestones.setAttribute('aria-label','Forward sessions since registration');
+ for(const days of [30,90,180,365]){
+   const tag=document.createElement('span');tag.className='pill2'+(n>=days?' pass2':'');
+   tag.textContent=(n>=days?'✓ ':'')+days+' days';milestones.append(tag);
+ }
+ add('small','Milestones count new sessions since registration, including the trade delay. Replay days do not count.');
  add('span','Start date · '+format(g.start));
  add('span','Earliest trade · '+format(g.first));
  add('small','Data through '+format(date)+(next?' · Next decision '+format(next):''));
@@ -201,10 +263,10 @@ load();setInterval(load,300000)
 <script>for(let row=0;row<2;row++)for(let i=0;i<11;i++){const bar=document.createElement('span');bar.style.cssText='height:22px;border-radius:4px;background:'+(i>=row&&i<10+row?(row?'#67e7ce':'#98baff'):'#233956');bar.title=String(2006+i);document.getElementById('overlap').append(bar)}</script>
 
 <footer>Research only · No real trades · Historical results cannot predict future returns.<br>Updated 2026-12-23 · <a href="history.html#sources">Research sources</a></footer></main>
-<script id="snapshot" type="application/json">{"generated": "2026-12-23T02:09:01+00:00", "format": "aggregate-v1"}</script>
+<script id="snapshot" type="application/json">{"generated": "2026-12-23T02:31:07+00:00", "format": "aggregate-v1"}</script>
 <script>
-document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797991741000);a.href=u.href});
-setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797991741000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
+document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797993067000);a.href=u.href});
+setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797993067000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
 </script><style>
 #plainHome #readerCards button.gwKey{line-height:1.35}
 @media(max-width:680px){#plainHome #readerCards>div{grid-template-columns:minmax(0,1fr) auto;column-gap:10px}#plainHome #readerCards small{font-size:.77rem}}
@@ -309,7 +371,7 @@ function describe(id){
 }
 const ids=/\b(?:Mix2C|PM20C|SPY|Mix2|BP2|P13|K03|(?:R\d+|FT|FG|FS|FP|FB|FA|FX|RS|HT|TW|DS|DX)-[MP][A-Za-z0-9]+)\b/g;
 function open(id){
- const [name,what,why,risk,key]=describe(id);
+ const [,what,why,risk,key]=describe(id),name=plain(id);
  box.querySelector('strong').textContent=id;
  box.querySelector('h2').textContent=name;
  box.querySelectorAll('p').forEach((p,i)=>p.textContent=[what,why,risk][i]);
@@ -318,6 +380,8 @@ function open(id){
 }
 box.onclick=e=>{if(e.target===box){const r=box.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)box.close()}};
 function plain(id){
+ const nickname={'FB-MI4':'Momentum Growth','FB-MI18':'Balanced Momentum','FB-MD3':'Diversified Growth','FB-MN4':'Selective Defense',SPY:'US Market'};
+ if(Object.hasOwn(nickname,id))return nickname[id];
  if(id==='R12-MD2')return 'Small shift away from tech';
  if(id==='R11-MD15')return 'Larger shift away from tech';
  const d=describe(id);
@@ -337,14 +401,14 @@ function link(id,full){
  b.onclick=e=>{e.preventDefault();e.stopPropagation();open(id)};return b;
 }
 const root=document.querySelector('main');
-const initial={"best": "FB-MI4", "other": "R82-MD2", "high": "R82-MD2", "low": "R82-PC1", "title": "Batch 82 \u00b7 Review frequency and weights"};
+const initial={"best": "FB-MI4", "other": "R83-MD10", "high": "R83-MD10", "low": "R83-PC15", "title": "Batch 83 \u00b7 Checking how many stocks are rising"};
 window.refreshIntro=()=>{
  const container=document.getElementById('introModels');
  if(!container)return;
  const state=window.gwOverview||window.gwExperiment;
  const keys=state?.keys||['SPY',initial.best,initial.other];
  document.getElementById('introScope').textContent=window.gwOverview?
-   'These three plans use the same deposits over '+state.years+' years. Change the calculator below to compare other plans.':
+   'These three plans use the same deposits over '+state.years+' years. Change the calculator to compare other plans.':
    window.gwExperiment?'These are the plans shown in the selected comparison below.':
    initial.title+' · '+initial.high+' led this batch over 20 years. '+initial.best+' led the models in the overview with standard deposits.';
  container.replaceChildren(...keys.map(id=>{
@@ -365,15 +429,15 @@ function scan(n){
  for(const m of s.matchAll(ids)){
  if(n.parentElement.closest('#introScope,#introModels'))continue;
  if(!n.parentElement.closest('.gwStart')&&m[0]==='SPY'&&s.trim()!=='SPY'&&!n.parentElement.matches('b,strong,span,td,label'))continue;
- parts.push(s.slice(i,m.index),link(m[0],s.trim()===m[0]&&!!n.parentElement.closest('#readerCards,#promoGrid,#labPair,#labOutput')));i=m.index+m[0].length;
+ parts.push(s.slice(i,m.index),link(m[0],s.trim()===m[0]&&!!n.parentElement.closest('#readerCards,#promoGrid,#labPair,#labOutput,#leadersV2,#vCards')));i=m.index+m[0].length;
  }
  if(i)n.replaceWith(...parts,s.slice(i));
 }
 function annotate(){
- for(const menu of root.querySelectorAll('#homePick,#promoPick,#latestVariant,#peerA,#peerB')){
+ for(const menu of root.querySelectorAll('#homePick,#promoPick,#latestVariant,#peerA,#peerB,#vMenus select')){
  for(const o of menu.options){
  const d=describe(o.value);if(!d)continue;
- const label=o.textContent.replace(o.value,plain(o.value)+' · '+o.value);
+ const label=menu.closest('#vMenus')?o.value+' · '+plain(o.value)+(o.textContent.includes('Highest balance')?' ★':''):o.textContent.replace(o.value,plain(o.value)+' · '+o.value);
  if(o.label!==label)o.label=label;
  }
  }
