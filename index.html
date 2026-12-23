@@ -604,10 +604,10 @@ mode.onchange=()=>{manual=true;if(data)draw()};id("focus").onchange=menu.onchang
 </style>
 <p><a href="tests.html">Explore all model tests</a></p>
 <footer>Research only · No real trades · Historical results cannot predict future returns.<br>Updated 2026-12-23 · <a href="history.html#sources">Research sources</a></footer></main>
-<script id="research-data" type="application/json">{"generated": "2026-12-23T05:53:00+00:00", "format": "aggregate-v1"}</script>
+<script id="research-data" type="application/json">{"generated": "2026-12-23T05:56:02+00:00", "format": "aggregate-v1"}</script>
 <script>
-document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1798005180000);a.href=u.href});
-setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1798005180000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
+document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1798005362000);a.href=u.href});
+setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1798005362000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
 </script><style>
 #plainHome #readerCards button.gwKey{line-height:1.35}
 @media(max-width:680px){#plainHome #readerCards>div{grid-template-columns:minmax(0,1fr) auto;column-gap:10px}#plainHome #readerCards small{font-size:.77rem}}
@@ -638,13 +638,20 @@ body .gwKey:hover,#strategyLab button.gwKey:hover{color:#8ef5e2;text-decoration-
 #gwInfo h2{font-size:1.5rem;line-height:1.2;margin:12px 0}
 #gwInfo p{color:#deebff;font-size:1rem;margin:4px 0 14px}
 #gwInfo small{display:block;border-top:1px solid #425670;padding-top:12px;color:#bacde4}
+#gwInfo #gwBack[hidden]{display:none}
+#gwInfo #gwBack{margin-top:8px;color:#97ceff}
+#gwInfo button.gwRelated,body #introModels button.gwRelated{display:inline;background:transparent;color:#8cf4db;font:inherit;font-weight:750;cursor:pointer;text-decoration:underline;text-underline-offset:3px;border:none;padding:0}
 </style>
 <dialog id="gwInfo" aria-labelledby="gwName" aria-describedby="gwWhat"><form method="dialog"><strong></strong><button autofocus>Close</button></form>
-<h2 id="gwName"></h2><p id="gwWhat"></p><b style="color:#80efdc">When it can help</b><p></p><b style="color:#ffda94">What can go wrong</b><p></p><small></small></dialog>
+<button type="button" id="gwBack" hidden></button><h2 id="gwName"></h2><p id="gwWhat"></p><b style="color:#80efdc">When it can help</b><p></p><b style="color:#ffda94">What can go wrong</b><p></p><small></small></dialog>
 <script>
 (()=>{
 const box=document.getElementById('gwInfo');
 const profiles={
+ 'FB-MI4':['Momentum Growth','I4 looks for companies whose shares have been rising. It starts with D3 and puts more money into individual companies instead of keeping as much in a technology fund.','A company that keeps growing can make a bigger difference.','A reversal can hurt more. Buying and selling larger positions can also cost more.','I means the model gives individual stocks their own budget. 4 is a version number.'],
+ 'FB-MI18':['Balanced Momentum','I18 starts with D3 and makes smaller first purchases than I4. It can add money later if a company keeps doing well.','A false start costs less when the first purchase is small.','It can miss part of a fast rise.','I18 is version 18 of the stock budget tests.'],
+ 'FB-MJ9':['Cautious growth blend','J9 usually makes small purchases like I18. When technology stocks keep gaining strength, it moves a little toward I4 and buys more.','It can benefit from a rally without always making bigger bets.','It can still lose money when technology stocks fall together.','J means a blend of two stock budgets. 9 is the version.'],
+ 'FB-MD3':['Diversified Growth','D3 keeps money in funds and spreads part of the investment across individual companies whose shares are rising.','One company matters less when several share the investment.','Different companies can still fall together.','D3 is the starting model for several stock experiments.'],
  SPY:['Buy and hold','SPY is the short name you can use to buy a fund that follows the S&P 500. One purchase gives you a small stake in about 500 large US companies. In our tests, payments from those companies buy more of the fund.','It stays invested through a rally and makes few trades.','It also stays invested during a crash.','Use SPY to see whether changing investments helped compared with holding one broad fund.'],
  Mix2C:['Growth and recovery','Mix2C invests in broad US stocks and technology companies. It can move some money into gold when markets weaken and back into stocks as they recover.','If stocks keep falling and gold holds up, the account may lose less. It also skips small trades to save on costs.','Gold can fall too. If stocks bounce back quickly, the model may miss part of the rebound.','Mix 2 is the original blend. C marks the version designed to trade less.'],
  PM20C:['Calmer markets','This cousin of Mix2C adds a strategy that can put more money into stocks when big day-to-day price swings settle down.','It can capture more of a steady recovery after a selloff.','A quiet stretch can be a false alarm. Another drop could hit just as the model buys more stocks.','PM20 is a blend from an earlier comparison. C marks the lower-trading version. The number is a label, not a promised return.'],
@@ -662,7 +669,7 @@ function describe(id){
  const legend=(/^R\d/.test(batch)?'Research batch '+batch.slice(1):({FB:'Stock mix study',FA:'Deposit study',FX:'Variable position size',FP:'Patient stock test',FS:'Fast-rising stocks',FT:'Trade timing',FG:'Growth allocation',RS:'Reserve study',HT:'Holding period study',TW:'Tech weakness study',DS:'Stock selection study',DX:'Tech replacement study'})[batch])+' · '+base+' means '+parent+'. ';
  if(batch==='FB'&&/^Q([1-9]|1[0-8])$/.test(variant)){
    const i=Number(variant.slice(1))-1;
-   return ['Benchmark mix','Starts from '+['I4','I18','J9'][Math.floor(i/6)]+' and moves '+(i%6<3?'a smaller':'a larger')+' share of the stock funds into '+['all five benchmarks.','two growth funds.','the wider US market and Berkshire Hathaway.'][i%3],'Tests whether changing what we own improves growth or reduces losses.','Some funds hold many of the same companies.','Q identifies a benchmark mix experiment.'];
+   return ['Benchmark mix',['I4 buys larger amounts of rising stocks.','I18 starts with small purchases of rising stocks.','J9 buys a little more when technology stocks stay strong.'][Math.floor(i/6)]+' This version moves '+(i%6<3?'a smaller':'a larger')+' share of the stock funds into '+['all five benchmarks.','two growth funds.','the wider US market and Berkshire Hathaway.'][i%3],'Tests whether changing what we own improves growth or reduces losses.','Some funds hold many of the same companies.','Q identifies a benchmark mix experiment.'];
  }
  if(batch==='FB'&&/^J([1-9]|1[0-2])$/.test(variant)){
    const j=Number(variant.slice(1));
@@ -720,14 +727,36 @@ function describe(id){
  if(variant==='Cash'&&batch==='HT')return [parent+' with deposit buying',intro+'Uses new deposits to top up investments that have fallen below their intended share.','It can avoid selling one investment to buy another.','Small deposits may take a long time to restore the intended mix.',legend];
  return [parent+({HT:' · Patient stock picks',TW:' · Tech slowdown',DS:' · Defensive picks',DX:' · Less tech'})[batch],intro+({HT:'Tests how long to keep stocks chosen for their ability to hold up in a decline.',TW:'Waits for technology stocks to weaken before adding stocks that may hold up better.',DS:'Tests adding individual companies that may hold up better during a market decline.',DX:'Sells some technology holdings to buy other companies that may withstand a downturn.'})[batch],'Less reliance on one part of the market can soften a drop.','Other stocks may fall too or lag behind a technology rally.',legend+'The remaining characters identify the experiment.'];
 }
-const ids=/\b(?:Mix2C|PM20C|SPY|Mix2|BP2|P13|K03|(?:R\d+|FT|FG|FS|FP|FB|FA|FX|RS|HT|TW|DS|DX)-[MP][A-Za-z0-9]+)\b/g;
-function open(id){
- const [,what,why,risk,key]=describe(id),name=plain(id);
+const ids=/\b(?:I4|I18|J9|D3|Mix2C|PM20C|SPY|Mix2|BP2|P13|K03|(?:R\d+|FT|FG|FS|FP|FB|FA|FX|RS|HT|TW|DS|DX)-[MP][A-Za-z0-9]+)\b/g;
+const shortModels={I4:'FB-MI4',I18:'FB-MI18',J9:'FB-MJ9',D3:'FB-MD3'};
+function explainRefs(node,text,current,trail=[]){
+ const parts=text.split(/(\b(?:I4|I18|J9|D3|Mix2C|PM20C|FA-MA3|FP-MH2|FT-MSL)\b)/g);
+ node.replaceChildren(...parts.map((part,i)=>{
+   if(i%2===0)return part;
+   const ref=shortModels[part]||part;
+   if(ref===current||!describe(ref)||trail.includes(ref))return part;
+   const button=document.createElement('button');
+   button.type='button';button.className='gwRelated';button.textContent=part;
+   button.setAttribute('aria-label','Explain '+part+' · '+plain(ref));
+   button.onclick=e=>{e.stopPropagation();open(ref,node.closest('dialog')?[...trail,current]:[])};
+   return button;
+ }));
+}
+function open(id,trail=[]){
+ const [,what,why,risk,key]=describe(id);
  box.querySelector('strong').textContent=id;
- box.querySelector('h2').textContent=name;
- box.querySelectorAll('p').forEach((p,i)=>p.textContent=[what,why,risk][i]);
+ box.querySelector('h2').textContent=plain(id);
+ box.querySelectorAll('p').forEach((p,i)=>explainRefs(p,[what,why,risk][i],id,trail));
  box.querySelector('small').textContent=key||'The code identifies a research model. It does not predict performance.';
- box.showModal();box.scrollTop=0;
+ const back=box.querySelector('#gwBack');
+ back.hidden=!trail.length;
+ if(trail.length){
+   back.textContent='← Back to '+trail.at(-1);
+   back.onclick=()=>open(trail.at(-1),trail.slice(0,-1));
+ }
+ if(!box.open)box.showModal();
+ (trail.length?back:box.querySelector('form button')).focus();
+ box.scrollTop=0;
 }
 box.onclick=e=>{if(e.target===box){const r=box.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)box.close()}};
 function plain(id){
@@ -765,7 +794,8 @@ window.refreshIntro=()=>{
  container.replaceChildren(...keys.map(id=>{
    const item=document.createElement('section'),title=document.createElement('b'),copy=document.createElement('span');
    title.append(plain(id)+' · ',link(id));
-   copy.textContent=id==='SPY'?'One fund that follows the S&P 500, about 500 large US companies. We keep it through ups and downs to see if our plans do better.':describe(id)[1].replace(/^Starts with [^.]+[.] /,'').replace(/^Mix2C /,'This plan ').replace('This cousin of Mix2C','This plan');
+   const introCopy=id==='SPY'?'One fund that follows the S&P 500, about 500 large US companies. We keep it through ups and downs to see if our plans do better.':describe(id)[1].replace(/^Starts with [^.]+[.] /,'').replace(/^Mix2C /,'This plan ').replace('This cousin of Mix2C','This plan');
+   explainRefs(copy,introCopy,id);
    item.append(title,copy);return item;
  }));
 };
@@ -780,6 +810,7 @@ function scan(n){
  for(const m of s.matchAll(ids)){
  if(n.parentElement.closest('#introScope,#introModels'))continue;
  if(!n.parentElement.closest('.gwStart')&&m[0]==='SPY'&&s.trim()!=='SPY'&&!n.parentElement.matches('b,strong,span,td,label'))continue;
+ if(Object.hasOwn(shortModels,m[0])){const b=link(shortModels[m[0]]);b.textContent=m[0];parts.push(s.slice(i,m.index),b);i=m.index+m[0].length;continue}
  parts.push(s.slice(i,m.index),link(m[0],s.trim()===m[0]&&!!n.parentElement.closest('#readerCards,#promoGrid,#labPair,#labOutput,#leadersV2,#vCards')));i=m.index+m[0].length;
  }
  if(i)n.replaceWith(...parts,s.slice(i));
