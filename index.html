@@ -150,26 +150,49 @@ body:has(#plainHome) .benchmark-dock,body:has(#plainHome) .click-guide{display:n
 #plainHome #whyUs #crashCompare .crashCard{gap:9px}
 
 </style>
-<div id="plainHome">
+<style>
+#plainHome>details>summary,#guestTiming summary{color:#9fceff;cursor:pointer;font-weight:650}
+#guestTiming{margin-bottom:14px}
+#plainHome .readerTop:first-child,#plainHome .gwHint,#promotedPaper #familyNote{display:none}
+#plainHome #leadersV2 .tile b{min-height:0}
+#plainHome #leadersV2 .tile{display:flex;flex-direction:column}
+#plainHome #leadersV2 .tile strong{margin-top:auto}
+#plainHome #leadersV2 .tile b{margin-bottom:10px}
+#suggest{margin:6px 0 12px;padding-block:0}
+#suggest>summary{padding:9px 0}
+#plainHome #leadersV2 .tiles{align-items:stretch}
+#plainHome .gwStart{margin-block:12px}
+
+#promotedPaper .paperClock>div{padding:10px}
+#promotedPaper #trackButtons button{font-size:14px}
+
+@media(max-width:680px){
+ #plainHome #leadersV2 .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ #plainHome #leadersV2 .tile{padding:9px;overflow-wrap:anywhere}
+ #plainHome #leadersV2 .tile strong{font-size:clamp(16px,4vw,22px)}
+ #plainHome #leadersV2 .tile .eye{font-size:11px;letter-spacing:0}
+ #promotedPaper #trackButtons button{padding:9px}
+}
+</style><div id="plainHome">
 <div class="readerTop"><span class="readerTag">Our strategy</span><a href="#promotedPaper">Paper results ↓</a></div>
-<h1>How does our strategy compare with SPY?</h1>
+<h1>Our models vs. SPY</h1>
 <div class="v2" id="leadersV2">
 <div class="eye">20-year results · 2006–2025</div>
 <p>SPY is one fund that tracks about 500 large US companies. We compare our models with holding that fund and reinvesting dividends.</p>
-<div class="tiles"><div class="tile gold" style="--tone:#ffd36e"><div class="eye">★ Highest balance</div><b>FB-MQ5</b><strong>$915,481</strong><small>26.09% biggest drop</small><small>263/536 tests passed</small></div><div class="tile " style="--tone:#64e6c9"><div class="eye">Most consistent</div><b>FB-MJ9</b><strong>$884,744</strong><small>24.74% biggest drop</small><small>536/536 tests passed</small></div><div class="tile " style="--tone:#75dafa"><div class="eye">Smallest drop</div><b>FB-MF3</b><strong>$365,901</strong><small>17.38% biggest drop</small><small>0/536 tests passed</small></div><div class="tile " style="--tone:#9bc7ff"><div class="eye">US market</div><b>SPY</b><strong>$603,267</strong><small>55.48% biggest drop</small><small>Buy and hold</small></div></div>
+<div class="tiles"><div class="tile gold" style="--tone:#ffd36e"><div class="eye">★ Highest balance</div><b>FB-MQ5</b><strong>$915,481</strong><small>26.09% biggest drop</small><small>263/536 tests passed</small></div><div class="tile " style="--tone:#64e6c9"><div class="eye">Most consistent</div><b>FB-MJ9</b><strong>$884,744</strong><small>24.74% biggest drop</small><small>536/536 tests passed</small></div><div class="tile " style="--tone:#75dafa"><div class="eye">Smallest drop</div><b>FB-MF3</b><strong>$365,901</strong><small>17.38% biggest drop</small><small>0/536 tests passed</small></div><div class="tile " style="--tone:#9bc7ff"><div class="eye">Benchmark</div><b>SPY</b><strong>$603,267</strong><small>55.48% biggest drop</small><small>Buy and hold</small></div></div>
 <small>Fixed example · $10,000 upfront and $500 a month. Most consistent means the most settings passed across all 11 overlapping decades, with ties decided by ending balance.</small>
 <div class="links2"><a href="tests.html#compareV2">Compare models ↗</a><a href="#earnV2">Try your amounts</a><a href="#promotedPaper">Paper testing</a></div>
 <small>27,678,836 simulations on file, including repeats · Updated 2026-12-23 UTC</small>
 <details><summary>How much evidence do we have?</summary>
 <span class="pill2 pass2">✓ Historical tests</span><span class="pill2 pass2">✓ Cost and delay checks</span><span class="pill2 pass2">✓ Simulated shocks</span><span class="pill2 warn2">Above 15% drop goal · highest balance model</span>
 <p>These checks use familiar market history. The same crash can appear in several decades. Passing a check is no guarantee of future results. See the separate practice accounts for new market days.</p></details></div>
-<h2>What did the latest tests show?</h2><ul id="overallPoints">
+<details id="guestUpdates"><summary>Latest results and our risk goal</summary><ul id="overallPoints">
 <li><b>Our goal</b> is to grow your money more than buying and holding SPY, while keeping the biggest decline near 15%.</li>
 <li id="batchResult"></li>
 <li id="overallResult"></li>
 <li id="batchRisk"></li>
 </ul>
-<h2 id="earnV2">What would your investment be worth?</h2>
+</details><h2 id="earnV2">What would your investment be worth?</h2>
 <div class="readerTop" style="margin-top:14px"><div class="readerChoices"><button data-span="20" aria-pressed="true">20 years</button><button data-span="10" aria-pressed="false">10 years</button></div><small id="readerFunding"></small></div>
 <div id="funds"></div>
 <div class="readerTop"><label>Compare a model <select id="homePick"></select></label><button id="fundReset">Reset amounts</button></div>
@@ -183,7 +206,7 @@ body:has(#plainHome) .benchmark-dock,body:has(#plainHome) .click-guide{display:n
 </aside>
 <p hidden id="readerHeadline" aria-live="polite"></p><ul hidden id="modelPoints"></ul>
 <small>Custom amounts estimate past results after costs. The fixed ranking above stays at the original amounts. Deposit experiments (FA and FB) appear at the original funding ratio, such as $10,000 plus $500 monthly. Biggest drop uses the original funding. <a href="tests.html#recentLab">Full comparison →</a></small>
-<section id="whyUs" aria-labelledby="whyTitle">
+<details id="guestRecovery"><summary>How much could I lose? Compare crashes and recovery times</summary><section id="whyUs" aria-labelledby="whyTitle">
 <h2 id="whyTitle">Why choose us?</h2>
 <p><b>A smaller loss is easier to recover from.</b> Lose half your money and you need to double what’s left to get back to where you started. Lose a quarter and you need about a third more.</p>
 <p>Our models can move money out of stocks when markets weaken. That can help you stay invested through a downturn. Trading costs money, though, and moving out too soon can mean missing a rally. A simple fund can finish ahead.</p>
@@ -216,7 +239,7 @@ body:has(#plainHome) .benchmark-dock,body:has(#plainHome) .click-guide{display:n
 </details>
 </div>
 
-</section>
+</section></details>
 </div>
 <script>
 (()=>{
@@ -449,13 +472,13 @@ window.paperClock=(node,g,date,next)=>{
  const bar=add('span','');bar.className='steps';bar.setAttribute('aria-hidden','true');
  for(let i=0;i<5;i++)bar.appendChild(document.createElement('i')).className=i<elapsed?'done':'';
  add('strong',n+' market day'+(n===1?'':'s')+' completed');
- const milestones=add('div','');milestones.className='v2';
+ const more=add('details','');const title=document.createElement('summary');title.textContent='See milestones';more.append(title);const milestones=add('div','');milestones.className='v2';more.append(milestones);
  milestones.setAttribute('aria-label','Forward sessions since registration');
  for(const days of [30,90,180,365]){
    const tag=document.createElement('span');tag.className='pill2'+(n>=days?' pass2':'');
    tag.textContent=(n>=days?'✓ ':'')+days+' days';milestones.append(tag);
  }
- add('small','Milestones count new sessions since registration, including the trade delay. Replay days do not count.');
+ more.append(add('small','Only new sessions count, including the trade delay.'));
  add('span','Start date · '+format(g.start));
  add('span','Earliest trade · '+format(g.first));
  add('small','Data through '+format(date)+(next?' · Next decision '+format(next):''));
@@ -485,15 +508,15 @@ window.paperClock=(node,g,date,next)=>{
 </style>
 <section id="promotedPaper" hidden>
 <span class="tag">Paper trading · No real money</span>
-<h2>How are the practice accounts doing?</h2>
-<p>We use real market prices but spend no real money. Each account starts with $10,000 and gets $500 a month. SPY simply holds a fund of large US companies. Can our models finish with more money?</p>
-<label id="groupSwitch" hidden>Which accounts do you want to see?<select id="paperFamily"><option value="new">Same start · compare fairly</option><option value="original">Original accounts · keep tracking</option></select></label>
+<h2>Paper results</h2>
+<p>Each practice account starts with $10,000 and adds $500 a month. Compare the same dates to see who finished ahead.</p>
+<label id="groupSwitch" hidden>Accounts <select id="paperFamily"><option value="new">Same start · compare fairly</option><option value="original">Original accounts · keep tracking</option></select></label>
 <p id="familyNote"></p>
 <div id="paperTiming" class="paperClock" aria-label="Forward test progress">
 <div id="originalClock"></div><div id="newClock"></div>
 </div>
-<p>Why two clocks? The original accounts keep running. Each new group starts its own clock. We wait five market days after each decision before simulating a trade, so a day can count even when nothing has been bought yet.</p>
-<div id="newAccounts">
+<details id="guestTiming"><summary>Why do the accounts have different starts?</summary><p>Why two clocks? The original accounts keep running. Each new group starts its own clock. We wait five market days after each decision before simulating a trade, so a day can count even when nothing has been bought yet.</p>
+</details><div id="newAccounts">
 <div id="trackButtons" hidden>
 <button type="button" aria-pressed="true" id="qualifiedTrack">Qualified models</button>
 <button type="button" aria-pressed="false" id="experimentalTrack">Experimental Challengers</button>
@@ -798,10 +821,10 @@ mode.onchange=()=>{manual=true;if(data)draw()};id("focus").onchange=menu.onchang
 </style>
 <p><a href="tests.html">Explore all model tests</a></p>
 <footer>Research only · No real trades · Historical results cannot predict future returns.<br>Updated 2026-12-23 · <a href="history.html#sources">Research sources</a></footer></main>
-<script id="research-data" type="application/json">{"generated": "2026-12-23T07:05:26+00:00", "format": "aggregate-v1"}</script>
+<script id="research-data" type="application/json">{"generated": "2026-12-23T07:12:51+00:00", "format": "aggregate-v1"}</script>
 <script>
-document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1798009526000);a.href=u.href});
-setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1798009526000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
+document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1798009971000);a.href=u.href});
+setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1798009971000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
 </script><style>
 #plainHome #readerCards button.gwKey{line-height:1.35}
 @media(max-width:680px){#plainHome #readerCards>div{grid-template-columns:minmax(0,1fr) auto;column-gap:10px}#plainHome #readerCards small{font-size:.77rem}}
