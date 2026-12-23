@@ -181,8 +181,8 @@ body:has(#plainHome) .benchmark-dock,body:has(#plainHome) .click-guide{display:n
 <p>SPY is one fund that tracks about 500 large US companies. We compare our models with holding that fund and reinvesting dividends.</p>
 <div class="tiles"><div class="tile gold" style="--tone:#ffd36e"><div class="eye">★ Highest balance</div><b>FB-MQ5</b><strong>$915,481</strong><small>26.09% biggest drop</small><small>263/536 tests passed</small></div><div class="tile " style="--tone:#64e6c9"><div class="eye">Most consistent</div><b>FB-MJ9</b><strong>$884,744</strong><small>24.74% biggest drop</small><small>536/536 tests passed</small></div><div class="tile " style="--tone:#75dafa"><div class="eye">Smallest drop</div><b>FB-MF3</b><strong>$365,901</strong><small>17.38% biggest drop</small><small>0/536 tests passed</small></div><div class="tile " style="--tone:#9bc7ff"><div class="eye">Benchmark</div><b>SPY</b><strong>$603,267</strong><small>55.48% biggest drop</small><small>Buy and hold</small></div></div>
 <small>Fixed example · $10,000 upfront and $500 a month. Most consistent means the most settings passed across all 11 overlapping decades, with ties decided by ending balance.</small>
-<div class="links2"><a href="tests.html#compareV2">Compare models ↗</a><a href="#earnV2">Try your amounts</a><a href="#promotedPaper">Paper testing</a></div>
-<small>27,678,836 simulations on file, including repeats · Updated 2026-12-23 UTC</small>
+<div class="links2"><a href="tests.html#compareV2">Compare models ↗</a><a href="#earnV2">Try your amounts</a><a href="#promotedPaper">Paper testing</a><a href="tests.html#resilience">Tech risk tests ↗</a></div>
+<small>28,219,124 simulations on file, including repeats · Updated 2026-12-23 UTC</small>
 <details><summary>How much evidence do we have?</summary>
 <span class="pill2 pass2">✓ Historical tests</span><span class="pill2 pass2">✓ Cost and delay checks</span><span class="pill2 pass2">✓ Simulated shocks</span><span class="pill2 warn2">Above 15% drop goal · highest balance model</span>
 <p>These checks use familiar market history. The same crash can appear in several decades. Passing a check is no guarantee of future results. See the separate practice accounts for new market days.</p></details></div>
@@ -821,10 +821,10 @@ mode.onchange=()=>{manual=true;if(data)draw()};id("focus").onchange=menu.onchang
 </style>
 <p><a href="tests.html">Explore all model tests</a></p>
 <footer>Research only · No real trades · Historical results cannot predict future returns.<br>Updated 2026-12-23 · <a href="history.html#sources">Research sources</a></footer></main>
-<script id="research-data" type="application/json">{"generated": "2026-12-23T07:24:55+00:00", "format": "aggregate-v1"}</script>
+<script id="research-data" type="application/json">{"generated": "2026-12-23T07:29:39+00:00", "format": "aggregate-v1"}</script>
 <script>
-document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1798010695000);a.href=u.href});
-setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1798010695000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
+document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1798010979000);a.href=u.href});
+setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1798010979000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
 </script><style>
 #plainHome #readerCards button.gwKey{line-height:1.35}
 @media(max-width:680px){#plainHome #readerCards>div{grid-template-columns:minmax(0,1fr) auto;column-gap:10px}#plainHome #readerCards small{font-size:.77rem}}
