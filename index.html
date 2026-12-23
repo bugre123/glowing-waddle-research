@@ -139,13 +139,13 @@ body:has(#plainHome) .benchmark-dock,body:has(#plainHome) .click-guide{display:n
 <div id="funds"></div>
 <div class="readerTop"><label>Compare a model <select id="homePick"></select></label><button id="fundReset">Reset amounts</button></div>
 <div class="gwHint"><b>Model guide</b> · Tap an underlined model code to see what it invests in and what could go wrong.</div><div class="portfolio" id="readerCards"></div>
-<details class="v2"><summary>What do these three portfolios own?</summary><aside class="gwStart">
-<strong>What am I comparing?</strong>
+<aside class="gwStart">
+<strong>What do these three portfolios own?</strong>
 <p id="introScope"></p>
 <div id="introModels"></div>
 <small>Tap an underlined code for details. Model numbers identify versions, not expected returns.</small>
 </aside>
-</details><p hidden id="readerHeadline" aria-live="polite"></p><ul hidden id="modelPoints"></ul>
+<p hidden id="readerHeadline" aria-live="polite"></p><ul hidden id="modelPoints"></ul>
 <small>Custom amounts estimate past results after costs. The fixed ranking above stays at the original amounts. Deposit experiments (FA and FB) appear at the original funding ratio, such as $10,000 plus $500 monthly. Biggest drop uses the original funding. <a href="tests.html#recentLab">Full comparison →</a></small>
 </div>
 <script>
@@ -568,10 +568,10 @@ mode.onchange=()=>{manual=true;if(data)draw()};id("focus").onchange=menu.onchang
 </style>
 <p><a href="tests.html">Explore all model tests</a></p>
 <footer>Research only · No real trades · Historical results cannot predict future returns.<br>Updated 2026-12-23 · <a href="history.html#sources">Research sources</a></footer></main>
-<script id="research-data" type="application/json">{"generated": "2026-12-23T02:31:07+00:00", "format": "aggregate-v1"}</script>
+<script id="research-data" type="application/json">{"generated": "2026-12-23T02:33:40+00:00", "format": "aggregate-v1"}</script>
 <script>
-document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797993067000);a.href=u.href});
-setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797993067000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
+document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797993220000);a.href=u.href});
+setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797993220000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
 </script><style>
 #plainHome #readerCards button.gwKey{line-height:1.35}
 @media(max-width:680px){#plainHome #readerCards>div{grid-template-columns:minmax(0,1fr) auto;column-gap:10px}#plainHome #readerCards small{font-size:.77rem}}
