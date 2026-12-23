@@ -263,10 +263,10 @@ load();setInterval(load,300000)
 <script>for(let row=0;row<2;row++)for(let i=0;i<11;i++){const bar=document.createElement('span');bar.style.cssText='height:22px;border-radius:4px;background:'+(i>=row&&i<10+row?(row?'#67e7ce':'#98baff'):'#233956');bar.title=String(2006+i);document.getElementById('overlap').append(bar)}</script>
 
 <footer>Research only · No real trades · Historical results cannot predict future returns.<br>Updated 2026-12-23 · <a href="history.html#sources">Research sources</a></footer></main>
-<script id="snapshot" type="application/json">{"generated": "2026-12-23T05:56:02+00:00", "format": "aggregate-v1"}</script>
+<script id="snapshot" type="application/json">{"generated": "2026-12-23T06:06:28+00:00", "format": "aggregate-v1"}</script>
 <script>
-document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1798005362000);a.href=u.href});
-setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1798005362000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
+document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1798005988000);a.href=u.href});
+setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1798005988000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
 </script><style>
 #plainHome #readerCards button.gwKey{line-height:1.35}
 @media(max-width:680px){#plainHome #readerCards>div{grid-template-columns:minmax(0,1fr) auto;column-gap:10px}#plainHome #readerCards small{font-size:.77rem}}
@@ -326,6 +326,11 @@ function describe(id){
  const [,batch,base,variant]=m,parent=base==='M'?'Mix2C':'PM20C';
  const intro='Starts with '+parent+' ('+profiles[parent][0].toLowerCase()+'). ';
  const legend=(/^R\d/.test(batch)?'Research batch '+batch.slice(1):({FB:'Stock mix study',FA:'Deposit study',FX:'Variable position size',FP:'Patient stock test',FS:'Fast-rising stocks',FT:'Trade timing',FG:'Growth allocation',RS:'Reserve study',HT:'Holding period study',TW:'Tech weakness study',DS:'Stock selection study',DX:'Tech replacement study'})[batch])+' · '+base+' means '+parent+'. ';
+ if(batch==='FB'&&/^A([1-9]|1[0-9]|20)$/.test(variant)){
+   const a=Number(variant.slice(1)),n=a<=12?a-1:[0,4,8,9][(a-13)%4];
+   const funding=a<=12?'':a<=16?' It sells fund shares to start a stock position only during strong rallies.':' It waits for new deposits to start individual stock positions. Without deposits, it holds funds only.';
+   return [a<=12?'Adaptive growth mix':'Patient growth mix','J9 starts small when buying individual stocks. '+(n>=9?'This mix adds Q8, a modest growth tilt, only when technology shares stay strong.':'This mix also uses '+['a little','a moderate amount','a larger share'][Math.floor(n/3)]+' of Q8, which adds growth funds.')+' When technology shares stay strong it shifts '+['slightly','moderately','more heavily'][n%3]+' toward Q5, the more aggressive mix.'+funding,'It tries to capture a rally while keeping the original crash exits.','A sudden reversal can hit both the funds and the individual stocks. Switching investments costs money.','A marks an adaptive mix. The number identifies the experiment.'];
+ }
  if(batch==='FB'&&/^Q([1-9]|1[0-8])$/.test(variant)){
    const i=Number(variant.slice(1))-1;
    return ['Benchmark mix',['I4 buys larger amounts of rising stocks.','I18 starts with small purchases of rising stocks.','J9 buys a little more when technology stocks stay strong.'][Math.floor(i/6)]+' This version moves '+(i%6<3?'a smaller':'a larger')+' share of the stock funds into '+['all five benchmarks.','two growth funds.','the wider US market and Berkshire Hathaway.'][i%3],'Tests whether changing what we own improves growth or reduces losses.','Some funds hold many of the same companies.','Q identifies a benchmark mix experiment.'];
@@ -386,10 +391,10 @@ function describe(id){
  if(variant==='Cash'&&batch==='HT')return [parent+' with deposit buying',intro+'Uses new deposits to top up investments that have fallen below their intended share.','It can avoid selling one investment to buy another.','Small deposits may take a long time to restore the intended mix.',legend];
  return [parent+({HT:' · Patient stock picks',TW:' · Tech slowdown',DS:' · Defensive picks',DX:' · Less tech'})[batch],intro+({HT:'Tests how long to keep stocks chosen for their ability to hold up in a decline.',TW:'Waits for technology stocks to weaken before adding stocks that may hold up better.',DS:'Tests adding individual companies that may hold up better during a market decline.',DX:'Sells some technology holdings to buy other companies that may withstand a downturn.'})[batch],'Less reliance on one part of the market can soften a drop.','Other stocks may fall too or lag behind a technology rally.',legend+'The remaining characters identify the experiment.'];
 }
-const ids=/\b(?:I4|I18|J9|D3|Mix2C|PM20C|SPY|Mix2|BP2|P13|K03|(?:R\d+|FT|FG|FS|FP|FB|FA|FX|RS|HT|TW|DS|DX)-[MP][A-Za-z0-9]+)\b/g;
-const shortModels={I4:'FB-MI4',I18:'FB-MI18',J9:'FB-MJ9',D3:'FB-MD3'};
+const ids=/\b(?:A17|Q8|Q5|I4|I18|J9|D3|Mix2C|PM20C|SPY|Mix2|BP2|P13|K03|(?:R\d+|FT|FG|FS|FP|FB|FA|FX|RS|HT|TW|DS|DX)-[MP][A-Za-z0-9]+)\b/g;
+const shortModels={A17:"FB-MA17",Q8:'FB-MQ8',Q5:'FB-MQ5',I4:'FB-MI4',I18:'FB-MI18',J9:'FB-MJ9',D3:'FB-MD3'};
 function explainRefs(node,text,current,trail=[]){
- const parts=text.split(/(\b(?:I4|I18|J9|D3|Mix2C|PM20C|FA-MA3|FP-MH2|FT-MSL)\b)/g);
+ const parts=text.split(/(\b(?:A17|Q8|Q5|I4|I18|J9|D3|Mix2C|PM20C|FA-MA3|FP-MH2|FT-MSL)\b)/g);
  node.replaceChildren(...parts.map((part,i)=>{
    if(i%2===0)return part;
    const ref=shortModels[part]||part;
