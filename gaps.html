@@ -65,7 +65,7 @@ body :is(a,button,select,summary,input):focus-visible{outline:3px solid var(--v2
 <div id="introModels"></div>
 <small>Tap an underlined code for details. Model numbers identify versions, not expected returns.</small>
 </aside>
-<div class="v2"><div class="links2"><a href="tests.html#compareV2">Compare models ↗</a><a href="index.html#promotedPaper">Paper testing</a></div></div><section id="recentNotes" style="background:#10213b;color:#eff6ff;border:1px solid #365577;border-radius:16px;padding:20px;margin:18px 0"><h2>How close did we get to a 15% decline?</h2><p>2006–2025 · $10,000 at the start and $500 each month. Each group has its own leader.</p><h3>Batch 86 · Faster rebound after tech weakness</h3><p>R86-MD03 led this group with $854,920, $251,653 ahead of SPY. Its largest drop was 24.89%. R86-PC07 had the smallest drop at 23.86% and finished with $829,761.</p><p>R86-MD03 beat SPY on growth and downside across all 11 overlapping decades in 536 of 536 trading conditions.</p><p>The smallest drop was still 8.86 percentage points above our goal.</p><p><b>Next check</b> · Find the largest decline for R86-MD03 and test whether reducing risk earlier would have protected gains without missing the recovery.</p><p>These periods share many of the same years. Only days recorded after a model joins the paper test count as new evidence.</p><a href="tests.html#recentLab" style="color:#93ccff">Compare these results with SPY →</a></section><style>
+<div class="v2"><div class="links2"><a href="tests.html#compareV2">Compare models ↗</a><a href="index.html#promotedPaper">Paper testing</a></div></div><section id="recentNotes" style="background:#10213b;color:#eff6ff;border:1px solid #365577;border-radius:16px;padding:20px;margin:18px 0"><h2>How close did we get to a 15% decline?</h2><p>2006–2025 · $10,000 at the start and $500 each month. Each group has its own leader.</p><h3>Batch 87 · Checking how many stocks are rising</h3><p>R87-MD10 led this group with $838,155, $234,888 ahead of SPY. Its largest drop was 25.10%. R87-PC15 had the smallest drop at 23.89% and finished with $803,093.</p><p>R87-MD10 beat SPY on growth and downside across all 11 overlapping decades in 536 of 536 trading conditions.</p><p>The smallest drop was still 8.89 percentage points above our goal.</p><p><b>Next check</b> · Find the largest decline for R87-MD10 and test whether reducing risk earlier would have protected gains without missing the recovery.</p><p>These periods share many of the same years. Only days recorded after a model joins the paper test count as new evidence.</p><a href="tests.html#recentLab" style="color:#93ccff">Compare these results with SPY →</a></section><style>
 .paperClock{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:10px;margin:14px 0}
 .paperClock>div{padding:12px 15px;border-radius:12px;background:#172c49;border:1px solid #345579;color:#d1e0f4;font-size:.9rem;line-height:1.55}
 .paperClock b{color:#67e5ce;display:block}
@@ -263,10 +263,10 @@ load();setInterval(load,300000)
 <script>for(let row=0;row<2;row++)for(let i=0;i<11;i++){const bar=document.createElement('span');bar.style.cssText='height:22px;border-radius:4px;background:'+(i>=row&&i<10+row?(row?'#67e7ce':'#98baff'):'#233956');bar.title=String(2006+i);document.getElementById('overlap').append(bar)}</script>
 
 <footer>Research only · No real trades · Historical results cannot predict future returns.<br>Updated 2026-12-23 · <a href="history.html#sources">Research sources</a></footer></main>
-<script id="snapshot" type="application/json">{"generated": "2026-12-23T04:02:06+00:00", "format": "aggregate-v1"}</script>
+<script id="snapshot" type="application/json">{"generated": "2026-12-23T04:15:05+00:00", "format": "aggregate-v1"}</script>
 <script>
-document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797998526000);a.href=u.href});
-setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797998526000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
+document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1797999305000);a.href=u.href});
+setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1797999305000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
 </script><style>
 #plainHome #readerCards button.gwKey{line-height:1.35}
 @media(max-width:680px){#plainHome #readerCards>div{grid-template-columns:minmax(0,1fr) auto;column-gap:10px}#plainHome #readerCards small{font-size:.77rem}}
@@ -319,6 +319,12 @@ function describe(id){
  const [,batch,base,variant]=m,parent=base==='M'?'Mix2C':'PM20C';
  const intro='Starts with '+parent+' ('+profiles[parent][0].toLowerCase()+'). ';
  const legend=(/^R\d/.test(batch)?'Research batch '+batch.slice(1):({FB:'Stock mix study',FA:'Deposit study',FX:'Variable position size',FP:'Patient stock test',FS:'Fast-rising stocks',FT:'Trade timing',FG:'Growth allocation',RS:'Reserve study',HT:'Holding period study',TW:'Tech weakness study',DS:'Stock selection study',DX:'Tech replacement study'})[batch])+' · '+base+' means '+parent+'. ';
+ if(batch==='FB'&&/^J([1-9]|1[0-2])$/.test(variant)){
+   const j=Number(variant.slice(1));
+   return [j<3?'Steady stock mix':j>8?'Small stock budget changes':j>6?'Stock mix with extra protection':'Adaptive stock mix',
+   'Combines I18’s smaller purchases and I4’s larger stock budget. '+(j<3?'It keeps a fixed mix.':'It gives individual companies more room when technology stocks show lasting strength.')+(j>6&&j<9?' It also reduces the technology fund during weakness.':''),
+   'Smaller purchases can limit losses when a stock reverses.','Changing the mix can cost money or miss a recovery.','J identifies a stock budget blend. The number identifies the version.'];
+ }
  if(batch==='FB'&&/^I(1[3-9]|20)$/.test(variant)){
    const i=Number(variant.slice(1))-13;
    return ['Smaller first purchases','A D3 variation with a '+['small','moderate','larger','large'][Math.floor(i/2)]+' budget for individual stocks. It buys a little at first and uses a '+(i%2?'looser':'tighter')+' limit per stock.','Starting small limits exposure if the initial signal fails.','A stock may surge before the next deposit.','I marks an independent stock budget test.'];
@@ -401,7 +407,7 @@ function link(id,full){
  b.onclick=e=>{e.preventDefault();e.stopPropagation();open(id)};return b;
 }
 const root=document.querySelector('main');
-const initial={"best": "FB-MI4", "other": "R86-MD03", "high": "R86-MD03", "low": "R86-PC07", "title": "Batch 86 \u00b7 Faster rebound after tech weakness"};
+const initial={"best": "FB-MI4", "other": "R87-MD10", "high": "R87-MD10", "low": "R87-PC15", "title": "Batch 87 \u00b7 Checking how many stocks are rising"};
 window.refreshIntro=()=>{
  const container=document.getElementById('introModels');
  if(!container)return;
