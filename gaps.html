@@ -133,7 +133,7 @@ window.paperClock=(node,g,date,next)=>{
 <div id="originalClock"></div><div id="newClock"></div>
 </div>
 <p>Why two clocks? The original accounts keep running. Each new group starts its own clock. We wait five market days after each decision before simulating a trade, so a day can count even when nothing has been bought yet.</p>
-<div id="newAccounts">
+<div id="newAccounts"><p id="challengerNote"></p>
 <div class="paperFields">
 <label>Start date <select id="promoDate"></select></label>
 <label>What to show <select id="promoMode"><option value="paper">New days since the start</option><option value="replay">Replay past prices</option><option value="shock">Imagine a market shock</option></select></label>
@@ -175,6 +175,11 @@ function connect(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{if(feed)connect()});
 function show(){
+ const selectedGroup=feed.promotions.groups.find(x=>x.start===dates.value);
+ if(mode.value==='replay'&&!selectedGroup.accounts.length){
+   const replay=feed.promotions.groups.find(x=>x.accounts.length);
+   if(replay)dates.value=replay.start;else mode.value='paper';
+ }
  const f=feed.promotions,g=f.groups.find(x=>x.start===dates.value),past=mode.value==='replay',n=feed.sessions??feed.count;
  const selected=el('paper-group')?.value||el('winnerStart')?.value;
  const original=feed.winners.groups.find(x=>x.start===selected)||feed.winners.groups[0];
@@ -183,6 +188,10 @@ function show(){
  const shock=mode.value==='shock',idx=el('matchCase').selectedIndex,event=el('matchEvent').selectedIndex;
  el('matchCosts').hidden=past||shock;el('matchShocks').hidden=!shock;
  const matched=g.matched||[],accounts=past?g.accounts:matched;
+ const display=a=>a.name.replace(/^FB-M/,'');
+ const note=el('challengerNote');
+ note.textContent=g.sectorDate&&!past?'New research accounts include '+matched.filter(a=>/^F.-/.test(a.name)&&!a.prior).length+' challengers. Choose a model below to compare it with SPY and earlier leaders starting on the same day. We use one-minute prices for each simulated trade. Sector comparisons use data through '+g.sectorDate+'.':past?'Replay shows only earlier accounts with historical results. Choose new days and the latest start date to see new challengers.':'';
+ note.hidden=!note.textContent;
 
  const score=a=>past?a.replay:shock?(a.shocks?.length?[a.shocks[event]]:null):a.cases?.[idx];
  const val=a=>score(a)?.[0]??-Infinity;
@@ -195,15 +204,15 @@ function show(){
  el('promoCoverage').textContent=(f.total-f.missing)+' of '+f.total+' stock quotes available · '+f.covered+' stocks screened · '+(g.minuteGaps??'Unknown')+' missing matched minute bars · '+(feed.missing??'Unknown')+' missing original minute bars. Stock charges include the selected spread and slippage. Previous leaders are chosen before the start from prior results. A replay leader is not a forward winner.';
  grid.replaceChildren();
  const pick=el('promoPick'),old=pick.value,expand=el('matchExpand');
- pick.replaceChildren(new Option('Show leading models',''),...models.map(a=>new Option(a.name+(a.prior?' · Previous leader':'')+(top(a)?(shock?' ★ Best scenario result':' ★ Best model balance'):'')+(!shock&&ready&&score(a)?.[3]===low?' · Smallest drop':''),a.name)));
+ pick.replaceChildren(new Option('Show leading models',''),...models.map(a=>new Option(display(a)+(a.prior?' · Previous leader':'')+(top(a)?(shock?' ★ Best scenario result':' ★ Best model balance'):'')+(!shock&&ready&&score(a)?.[3]===low?' · Smallest drop':''),a.name)));
  if(models.some(a=>a.name===old))pick.value=old;
  const chosen=models.find(a=>a.name===pick.value);
  const focus=chosen||models[0];
- const visible=chosen?[chosen]:models.filter((a,i)=>a.prior||i<3||top(a));
+ const visible=chosen?[chosen,...(past||!g.sectorDate?[]:models.filter(a=>a.prior&&a!==chosen))]:models.filter((a,i)=>a.prior||i<3||top(a)||(!ready&&['J9','A17'].includes(display(a))));
  const unit=shock?' percentage points':'';
  const diff=focus&&Number.isFinite(val(focus))&&Number.isFinite(val(spy))?val(focus)-val(spy):null;
  const amount=diff===null?'':shock?Math.abs(diff).toFixed(2)+unit:Math.abs(diff).toLocaleString('en-US',{style:'currency',currency:'USD'});
- const compare=diff===null?'':focus.name+(Math.abs(diff)<.005?' is tied with SPY.':' is '+amount+(diff>0?' ahead of':' behind')+' SPY.');
+ const compare=diff===null?'':display(focus)+(Math.abs(diff)<.005?' is tied with SPY.':' is '+amount+(diff>0?' ahead of':' behind')+' SPY.');
  const intro=past?'Past prices from January 2026 helped us choose models. This replay is practice on familiar data and does not count toward the new test.':shock?'What if this happened in one day? '+cases[event]+'. We apply the same event to each starting investment, before trading costs. This is an example, not a prediction.':!matched.length?'We are still preparing these accounts.':!ready?'No winner yet. '+(g.count<5?'The first possible trade is '+g.first+'. Until then, there are no trades to score.':'Waiting for the first completed trades.'):'Only new market days count here. The balance includes deposits and trading costs. Return measures how the investments performed without counting deposits as gains.';
  el('promoClock').textContent=[compare,intro,shock?'':(past?'Replay data':'Market data')+' through '+f.through+'.'].filter(Boolean).join(' ');
  expand.hidden=!!chosen||visible.length===models.length;
@@ -211,7 +220,7 @@ function show(){
  expand.textContent=expand.dataset.all?'Show highlights':'Show all '+models.length+' models';
  for(const a of [spy,...(!chosen&&expand.dataset.all?models:visible)].filter(Boolean)){
  const box=document.createElement('div'),v=score(a),add=(tag,t)=>{const z=document.createElement(tag);z.textContent=t;box.append(z)};
- add('b',a.name);
+ add('b',display(a));
  if(a===chosen)box.classList.add('picked');
  if(a.prior)add('small','Previous leader · fresh start');
 
@@ -243,7 +252,8 @@ async function refresh(){
  if(!latest&&groups.some(g=>g.start===old))dates.value=old;
  show();if(document.readyState!=='loading')connect();el('promotedPaper').hidden=false;
 }
-el('promoPick').onchange=dates.onchange=mode.onchange=show;
+el('promoPick').onchange=mode.onchange=show;
+ dates.onchange=()=>{if(mode.value==='replay'&&!feed.promotions.groups.find(g=>g.start===dates.value).accounts.length)mode.value='paper';show()};
 const load=()=>refresh().catch(()=>console.warn('Paper update unavailable'));
 load();setInterval(load,300000)
 })();
@@ -263,10 +273,10 @@ load();setInterval(load,300000)
 <script>for(let row=0;row<2;row++)for(let i=0;i<11;i++){const bar=document.createElement('span');bar.style.cssText='height:22px;border-radius:4px;background:'+(i>=row&&i<10+row?(row?'#67e7ce':'#98baff'):'#233956');bar.title=String(2006+i);document.getElementById('overlap').append(bar)}</script>
 
 <footer>Research only · No real trades · Historical results cannot predict future returns.<br>Updated 2026-12-23 · <a href="history.html#sources">Research sources</a></footer></main>
-<script id="snapshot" type="application/json">{"generated": "2026-12-23T06:38:29+00:00", "format": "aggregate-v1"}</script>
+<script id="snapshot" type="application/json">{"generated": "2026-12-23T06:49:31+00:00", "format": "aggregate-v1"}</script>
 <script>
-document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1798007909000);a.href=u.href});
-setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1798007909000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
+document.querySelectorAll('nav a:not(.guest)').forEach(a=>{const u=new URL(a.href);u.searchParams.set('v',1798008571000);a.href=u.href});
+setInterval(async()=>{try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!document.getElementById("newData")&&Date.parse(v)>1798008571000){const a=document.createElement('a');a.textContent='New results available · refresh';a.href=location.pathname+'?v='+Date.parse(v)+location.hash;document.querySelector('nav').prepend(a);a.id='newData'}}catch{}},300000)
 </script><style>
 #plainHome #readerCards button.gwKey{line-height:1.35}
 @media(max-width:680px){#plainHome #readerCards>div{grid-template-columns:minmax(0,1fr) auto;column-gap:10px}#plainHome #readerCards small{font-size:.77rem}}
